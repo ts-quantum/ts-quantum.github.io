@@ -485,6 +485,7 @@ Across all three alkali series, the equilibrium supercell volume expands systema
             if (menuBtn && sidebar && backdrop) {
                 menuBtn.addEventListener('click', toggleSidebar);
                 backdrop.addEventListener('click', toggleSidebar);
+                sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', toggleSidebar));
             }
 
             // 2. Inline SMILES & Reaction Parser (HTML-Entity, Arrow & Plus Safe)

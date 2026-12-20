@@ -142,6 +142,7 @@ The following animation of an <b>HF Alkylation</b> reaction demonstrates the ful
             if (menuBtn && sidebar && backdrop) {
                 menuBtn.addEventListener('click', toggleSidebar);
                 backdrop.addEventListener('click', toggleSidebar);
+                sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', toggleSidebar));
             }
 
             // 2. Inline SMILES & Reaction Parser (HTML-Entity, Arrow & Plus Safe)

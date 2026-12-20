@@ -192,6 +192,7 @@ Below you will find a 3D electrostatic potential (ESP) isosurface mapping for th
             if (menuBtn && sidebar && backdrop) {
                 menuBtn.addEventListener('click', toggleSidebar);
                 backdrop.addEventListener('click', toggleSidebar);
+                sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', toggleSidebar));
             }
 
             // 2. Inline SMILES & Reaction Parser (HTML-Entity, Arrow & Plus Safe)

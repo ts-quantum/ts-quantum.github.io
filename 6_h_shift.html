@@ -200,6 +200,7 @@ To track the full 3D magnetic shielding tensor (anisotropy and principal axes) a
             if (menuBtn && sidebar && backdrop) {
                 menuBtn.addEventListener('click', toggleSidebar);
                 backdrop.addEventListener('click', toggleSidebar);
+                sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', toggleSidebar));
             }
 
             // 2. Inline SMILES & Reaction Parser (HTML-Entity, Arrow & Plus Safe)

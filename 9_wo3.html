@@ -33,9 +33,21 @@
         <span class="app-title">Bringing Chemistry To Life</span>
     </div>
 
+    <!-- Global Layout Top Header Bar -->
+    <div class="global-header">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menü öffnen">☰</button>
+        <!-- ++++++++ Site Logo +++++++++++++++++++ -->
+        <img src="./media/logo.png" alt="Site Logo" class="app-logo">
+        <!-- ++++++++ Site Main Title +++++++++++++++++++ -->
+        <span class="app-title">Bringing Chemistry To Life</span>
+    </div>
+
     <!-- Main Viewport Layout Component Flex Grid -->
     <div class="app-layout">
-        <div class="sidebar">
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menü öffnen">☰</button>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<div class="sidebar">
     <div class="sidebar-scroll-area">
         <div class="sidebar-title">Navigation</div>
         <div class="menu-category" onclick="toggleCategory('cat_general')">Introduction</div>
@@ -592,6 +604,22 @@ Exporting the electron density, electrostatic potential (ESP), and Bloch wavefun
                 if (state === "closed") submenu.style.display = "none";
                 else submenu.style.display = "flex";
             });
+
+            // 1b. Mobile Sidebar Drawer Toggle
+            const menuBtn = document.getElementById('mobileMenuBtn');
+            const sidebar = document.querySelector('.sidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+
+            function toggleSidebar() {
+                const isOpen = sidebar.classList.toggle('open');
+                backdrop.classList.toggle('open', isOpen);
+                menuBtn.textContent = isOpen ? '✕' : '☰';
+            }
+
+            if (menuBtn && sidebar && backdrop) {
+                menuBtn.addEventListener('click', toggleSidebar);
+                backdrop.addEventListener('click', toggleSidebar);
+            }
 
             // 2. Inline SMILES & Reaction Parser (HTML-Entity, Arrow & Plus Safe)
             if (typeof SmilesDrawer !== 'undefined') {

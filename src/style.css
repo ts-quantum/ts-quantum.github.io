@@ -158,42 +158,34 @@ body {
     display: none;
 }
 
-@media (max-width: 768px) {
-    /* Schwebender Hamburger-Button oben links */
-    .mobile-menu-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: fixed;
-        top: 12px;
-        left: 12px;
-        z-index: 1001;
-        width: 42px;
-        height: 42px;
-        background-color: #19135B;
-        color: #ecf0f1;
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        border-radius: 6px;
-        font-size: 1.4rem;
-        cursor: pointer;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 
-    /* mobile rule */
+@media (max-width: 768px) {
+    /* Hebt die starre Desktop-Höhe auf, damit mobil normal gescrollt wird */
+    html, body {
+        height: auto !important;
+        overflow-y: auto !important;
+    }
+
+    .app-layout {
+        height: auto !important;
+        overflow: visible !important;
+        display: block;
+    }
+
     .main-content {
-        padding-top: 64px;
+        width: 100%;
+        height: auto !important;
+        overflow: visible !important;
+        padding: 16px 16px 48px 16px; /* Extra Luft unten */
     }
+
+    /* Header bleibt oben sauber fixiert */
+    .global-header {
+        position: sticky;
+        top: 0;
+        z-index: 998;
     }
 
-    .mobile-menu-btn {
-    display: none;
-}
-
-.sidebar-backdrop {
-    display: none;
-}
-}
-
-@media (max-width: 768px) {
     .mobile-menu-btn {
         display: inline-flex;
         align-items: center;
@@ -233,12 +225,8 @@ body {
         background-color: rgba(0, 0, 0, 0.5);
         z-index: 999;
     }
-
-    .main-content {
-        width: 100%;
-        padding: 16px;
-    }
 }
+
 
 
 

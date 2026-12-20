@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{TS-Quantum}</title>
+    <link rel="stylesheet" href="./src/style.css">
+    
+    <!-- Local Prism.js CSS core library for code theme visualization -->
+    <link rel="stylesheet" href="./src/prism_coy.css">
+    <!-- Include MathJax for beautiful chemical and mathematical formulas -->
+    <!-- MathJax Configuration: Enables single dollar signs $...$ for inline math -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <!-- Link directly to your local mathjax.js file -->
+    <script id="MathJax-script" async src="./src/tex-chtml.js"></script>
+    <!-- Include SmilesDrawer for inline molecule rendering -->
+    <script src="./src/smiles-drawer.js"></script>
+
+</head>
+<body>
+
+    <!-- Global Layout Top Header Bar -->
+    <div class="global-header">
+        <!-- ++++++++ Site Logo +++++++++++++++++++ -->
+        <img src="./media/logo.png" alt="Site Logo" class="app-logo">
+        <!-- ++++++++ Site Main Title +++++++++++++++++++ -->
+        <span class="app-title">TS-Quantum</span>
+    </div>
+
+    <!-- Main Viewport Layout Component Flex Grid -->
+    <div class="app-layout">
+        <div class="sidebar">
+    <div class="sidebar-scroll-area">
+        <div class="sidebar-title">Navigation</div>
+        <div class="menu-category" onclick="toggleCategory('cat_general')">Introduction</div>
+        <div class="submenu" id="cat_general">
+            <a href="index.html" id="link-index">Motivation</a>
+            <a href="1_orbvista.html" id="link-1_orbvista">OrbVista</a>
+            <a href="2_batchmol.html" id="link-2_batchmol">BatchMol</a>
+            <a href="3_MolVista.html" id="link-3_MolVista">MolVista</a>
+            <a href="4_MolAlign.html" id="link-4_MolAlign">MolAlign</a>
+        </div>
+        <a href="5_Vit_D.html" id="link-5_Vit_D">Vitamin D</a>
+        <a href="6_h_shift.html" id="link-6_h_shift">1,5-H-Shift</a>
+        <div class="menu-category" onclick="toggleCategory('WO3')">Tungsten Bronze WO<sub>3</sub></div>
+        <div class="submenu" id="WO3">
+            <a href="7_wo3.html" id="link-7_wo3">Structure Optimization</a>
+            <a href="8_wo3.html" id="link-8_wo3">Reaction Path Modelling</a>
+            <a href="9_wo3.html" id="link-9_wo3">Electronic Structure</a>
+        </div>
+        <div class="menu-category" onclick="toggleCategory('ZrO2')">Yttrium Stabilized ZrO<sub>2</sub></div>
+        <div class="submenu" id="ZrO2">
+            <a href="10_zro2.html" id="link-10_zro2">Structure Optimization</a>
+            <a href="11_zro2.html" id="link-11_zro2">Reaction Path Modelling</a>
+            <a href="12_zro2.html" id="link-12_zro2">Electronic Structure</a>
+        </div>
+    </div>
+    <div class="sidebar-legal-area">
+        <a href="legal_notice.html" id="link-legal_notice">⚖️ Impressum</a>
+        <a href="privacy_policy.html" id="link-privacy_policy">🔒 Disclaimer</a>
+    </div>
+</div>
+
+        <div class="main-content">
+    <h1>Structure Optimization</h1>
+    <p class="running-text"><b><span style="font-size: 1.25em;">Tungsten Bronzes (M<sub>x</sub>WO<sub>3</sub>) — Structure Optimization &amp; Lattice Dynamics</span></b>
+
+The following animation illustrates the fundamental principles of solid-state density functional theory—bridging complex Bloch wavefunctions, total electron density integration, and energy optimization on a simplified analytical 3D grid model. The lattice-periodic part <i>u(<b>r</b>)</i> is constructed via trigonometric Fourier series to partition the wavefunction into atomic core regions and valence bonding states (including nodal planes for antibonding configurations). To visualize the total electron density, a full 3D Brillouin zone integration is carried out by coupling <i>u(<b>r</b>)</i> with complex plane waves <i>exp(i<b>k</b>&middot;<b>r</b>)</i> and averaging the phase-modulated densities across sampled Monkhorst&ndash;Pack <b>k</b>-points, using graphite as a showcase system to connect real space, reciprocal <b>k</b>-space, and electronic band structure:
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/NuGeEQGxTOs?si=nLjSJUILok98aocX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+Despite being invisible to the naked eye, solid-state ion mobility plays a crucial role in modern energy and optical technologies. For example, the reversible migration of alkali ions within a <b>WO<sub>3</sub></b> host framework enables electrochromic smart windows and serves as a model system for next-generation sodium-ion battery electrodes. The overview animation below demonstrates how these processes operate at the atomic scale—connecting optimized crystal structures, electronic band structures, and solid-state diffusion barriers:
+
+<b>Alkali Ion Intercalation (M<sub>x</sub>WO<sub>3</sub>):</b> A systematic comparison of <b>Li</b>, <b>Na</b>, and <b>K</b> migration within a nearly saturated tungsten trioxide lattice, complemented by a low-concentration sodium case study:
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/PBhaCSPWEUQ?si=ueZYXwV2RpRPImnX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<b>Computational Details (Solid-State DFT):</b>
+- <b>Quantum Chemistry Code:</b> <b>GPAW 25.7</b> &amp; <b>ASE</b> [1]
+- <b>Wavefunction Setup:</b> Plane-Wave Basis Set (<b>550 eV</b> cutoff)
+- <b>Exchange&ndash;Correlation Functional:</b> <b>PBE</b> (GGA)
+- <b>Brillouin-Zone Sampling:</b> <b>2 &times; 2 &times; 2</b> Monkhorst&ndash;Pack <b>k</b>-point grid
+- <i>Reference:</i> [1] J. J. Mortensen et al., <i>"GPAW: An open Python package for electronic structure calculations"</i>, <i>J. Chem. Phys.</i> <b>160</b>, 092503 (2024).
+
+<b>1. Host Lattice Optimization (2 &times; 2 &times; 2 WO<sub>3</sub> Supercell):</b>
+Starting from the cubic perovskite-like <b>WO<sub>3</sub></b> prototype, a <b>2 &times; 2 &times; 2</b> supercell (containing 8 formula units and 8 vacant interstitial A-sites) is relaxed in a two-stage protocol:
+- <b>Step A (Atomic Pre-Optimization):</b> Internal atomic coordinates are relaxed while keeping the cubic supercell dimensions fixed.
+- <b>Step B (Full Cell Relaxation):</b> Both ionic positions and lattice vectors are optimized simultaneously using ASE's <b>FrechetCellFilter</b>, allowing the corner-sharing <b>WO<sub>6</sub></b> octahedra to tilt and relax into the lower-symmetry ground state.
+</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">WO3.py</span>
+                        </span>
+                        <a href="./scripts_wo3/WO3.py" download="WO3.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">from ase import Atom, Atoms
+from ase.build import make_supercell
+import numpy as np
+from gpaw import GPAW, PW
+from ase.filters import FrechetCellFilter
+from ase.optimize import BFGS
+from ase.parallel import parprint as print
+
+#mpirun -np 8 gpaw python WO3.py &gt; WO3.log &amp;
+
+name = &#x27;WO3&#x27;
+
+# 1. Basis Unit Cell (WO3, cubic)
+print(&#x27;1: WO3 cubic basis cell&#x27;)
+a = 3.8
+unit_cell = Atoms(&#x27;WO3&#x27;,
+                  scaled_positions=[
+                      [0.0, 0.0, 0.0],  # W center 
+                      [0.5, 0.0, 0.0],  # O1 x axis
+                      [0.0, 0.5, 0.0],  # O2 y axis
+                      [0.0, 0.0, 0.5]   # O3 z axis
+                  ],
+                  cell=(a, a, a),
+                  pbc=True)
+
+# 2. Supercell (2x2x2), multiples atoms by a factor of 8 -&gt; W8 O24
+print(&#x27;2: set-up 2x2x2 super cell&#x27;)
+P = np.diag([2, 2, 2]) 
+supercell = make_supercell(unit_cell, P)
+
+# 4. Calculation settings
+print(&#x27;defince calculation settings&#x27;)
+supercell.rattle(stdev=0.02) # displace coordinates to break symmetry 
+
+calc = GPAW(mode=PW(550),
+            xc=&#x27;PBE&#x27;,
+            kpts={&#x27;size&#x27;: (2,2,2), &#x27;gamma&#x27;: True}, 
+            txt=f&#x27;{name}.txt&#x27;)
+
+supercell.calc = calc
+
+# PRE-OPTIMIZATION (Step A): Fix the cell, optimize only atom positions first
+print(&#x27;Step A: Optimizing atomic positions with fixed cell dimensions...&#x27;)
+opt_atoms = BFGS(supercell, trajectory=f&#x27;{name}_stepA_atoms.traj&#x27;)
+opt_atoms.run(fmax=0.10)  # Loose convergence criteria to clear the worst strain
+
+# FULL OPTIMIZATION (Step B): Release cell shape, volume, and angles
+print(&#x27;Step B: Releasing cell variables for full relaxation...&#x27;)
+ecf = FrechetCellFilter(supercell)
+
+opt_full = BFGS(ecf, trajectory=f&#x27;{name}_stepB_full.traj&#x27;)
+opt_full.run(fmax=0.05)  # Strict convergence to target criteria
+
+# Save final state
+calc.write(f&#x27;{name}.gpw&#x27;)
+print(&#x27;Triclinic/monoclinic WO3 supercell successfully optimized&#x27;)
+
+</code></pre>
+                </div>
+    <p class="running-text">Optimized tungsten oxide structure:</p>
+    <img src="./media/7_wo3.png" alt="wo3" class="responsive-img">
+    <p class="running-text"><b>2. Intercalation Stoichiometry &amp; Configurational Sampling (build.py):</b>
+The <b>2 &times; 2 &times; 2 WO<sub>3</sub></b> supercell provides <i>n = 8</i> interstitial cage sites available for alkali metal intercalation (<b>M = Li, Na, K</b>), yielding discrete stoichiometries from <i>x = 0.125</i> (<i>m = 1</i>) up to full saturation at <i>x = 1.000</i> (<i>m = 8</i>) in increments of <i>&Delta;x = 0.125</i>.
+
+In general, distributing $m$ alkali ions across $n = 8$ lattice sites yields $\binom{n}{m} = \frac{n!}{m!(n - m)!}$ distinct configurations:
+- For $m = 1$ ($x = 0.125$) and $m = 7$ ($x = 0.875$), all <b>8</b> configurations are symmetry-equivalent and energetically degenerate.
+- At half-filling ($m = 4$, $x = 0.500$), up to $\binom{8}{4} = \mathbf{70}$ combinations exist (including symmetry-degenerate arrangements).
+
+To keep the computational scope focused while minimizing electrostatic repulsion between intercalated cations, configurational statistics are simplified here by selecting a single high-symmetry representative structure per composition—placing alkali ions at maximum spatial separation (e.g., along the body diagonal for <i>m = 2</i>, <i>x = 0.250</i>, and in a tetrahedral arrangement for <i>m = 4</i>, <i>x = 0.500</i>). <i>(Note: For a rigorous thermodynamic treatment of disordered solid solutions, all non-equivalent configurations would need to be evaluated to compute Boltzmann-weighted averages for band gaps and migration barriers.)</i>
+
+The helper script below generates the initial intercalated supercells by populating the interstitial sites along maximum-distance body diagonals:
+</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">build.py</span>
+                        </span>
+                        <a href="./scripts_wo3/build.py" download="build.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">from ase import Atom, Atoms
+from ase.io import write
+from ase.visualize import view
+from gpaw import GPAW
+import numpy as np
+
+# python build.py
+
+# --- 1. Load the pre-optimized, distorted WO3 supercell from file ---
+calc_gs = GPAW(&#x27;WO3.gpw&#x27;)
+supercell = calc_gs.get_atoms()
+cell_vectors = supercell.get_cell()
+
+# --- 2. Define the Target Concentration ---
+na_frac = 0.875  # Choose: 0.125, 0.25, 0.50, 0.75, 1.00
+num_na = int(na_frac * 8)
+name = f&#x27;Na_{na_frac}_WO3&#x27;
+
+# --- 3. Hardcoded, Symmetrically Perfect Matrices ---
+# Matrix A: Optimized for x = 0.125 and x = 0.25 (Perfect long-distance pair)
+matrix_low_x = [
+    [0.75, 0.25, 0.25],  # Na 1 (exact start position)
+    [0.25, 0.75, 0.75],  # Na 2 (The true spatial diagonal to Na 1!)
+]
+
+# Matrix B: Optimized for x = 0.50, 0.75, 1.00 (perfect tetraeder base)
+matrix_high_x = [
+    [0.75, 0.25, 0.25],  # Na 1
+    [0.75, 0.75, 0.75],  # Na 2
+    [0.25, 0.25, 0.75],  # Na 3
+    [0.25, 0.75, 0.25],  # Na 4 -&gt; Up to here: perfect 0.50 tetraeder!
+    [0.25, 0.25, 0.25],  # Na 5
+    [0.75, 0.75, 0.25],  # Na 6
+    [0.75, 0.25, 0.75],  # Na 7
+    [0.25, 0.75, 0.75],  # Na 8
+]
+
+# --- 4. Conditional Selection based on Atom Count ---
+if num_na &lt;= 2:
+    chosen_matrix = matrix_low_x
+    print(f&quot;Using Matrix A (Max-Distance Mode) for x = {na_frac}&quot;)
+else:
+    chosen_matrix = matrix_high_x
+    print(f&quot;Using Matrix B (Tetrahedral/High-Symmetry Mode) for x = {na_frac}&quot;)
+
+# --- 5. Build the Sublattice ---
+bronze = supercell.copy()  # Copy to avoid altering the original object
+
+for i in range(num_na):
+    frac_coords = np.array(chosen_matrix[i])
+    
+    # Vector-matrix multiplication to get real Cartesian coordinates
+    real_pos = frac_coords @ cell_vectors
+    
+    # Append the single Na atom safely
+    bronze = bronze + Atoms(&#x27;Na&#x27;, positions=[real_pos])
+
+print(f&quot;Successfully generated: {bronze.get_chemical_formula()}&quot;)
+
+#view(bronze)
+#print(bronze.get_positions())
+
+write (f&#x27;{name}.traj&#x27;, bronze)
+</code></pre>
+                </div>
+    <p class="running-text"><b>3. Relaxation of Intercalated Tungsten Bronzes (e.g., Na<sub>0.25</sub>WO<sub>3</sub>):</b>
+Each intercalated supercell undergoes a controlled two-step geometry optimization to prevent artificial cell collapse prior to electronic convergence:
+- <b>Step A (Fixed-Cell Ionic Relaxation):</b> Atomic positions are relaxed with fixed lattice parameters until the maximum force drops below <b>f<sub>max</sub> = 0.02 eV/&Aring;</b>.
+- <b>Step B (Full Lattice &amp; Ionic Relaxation):</b> Cell dimensions and atomic coordinates are optimized simultaneously using ASE's <b>ExpCellFilter</b> down to <b>f<sub>max</sub> = 0.03 eV/&Aring;</b>.
+</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">Na_025_WO3.py</span>
+                        </span>
+                        <a href="./scripts_wo3/Na_025_WO3.py" download="Na_025_WO3.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">from ase import Atom, Atoms
+from ase.build import make_supercell
+from ase.io import read
+import numpy as np
+from gpaw import GPAW, PW
+from ase.filters import ExpCellFilter
+from ase.optimize import BFGS
+from ase.parallel import parprint as print
+
+#mpirun -np 8 gpaw python Na_025_WO3.py &gt; Na_025_WO3.log &amp;
+
+name = &#x27;Na_025_WO3&#x27;
+
+# 1./2. Load the pre-optimized, distorted WO3 supercell from file
+print(&#x27;1: Loading initial Na_x_WO3 structure from traj file&#x27;)
+supercell = read(&#x27;Na_0.25_WO3.traj&#x27;) 
+
+print(f&quot;Chemical Formula: {supercell.get_chemical_formula()}&quot;)
+
+# 3. Calculator settings (High accuracy to suppress grid fluctuations)
+print(&#x27;3: Defining calculation settings&#x27;)
+calc = GPAW(mode=PW(550),  # 550 eV prevents Pulay stress from breaking the cell filter
+            xc=&#x27;PBE&#x27;,
+            kpts={&#x27;size&#x27;: (2, 2, 2), &#x27;gamma&#x27;: True},
+            txt=f&#x27;{name}.txt&#x27;)
+
+supercell.calc = calc
+
+# 4. Structure Optimization (Two-step relaxation to ensure numerical stability)
+# Step A: Optimize atomic coordinates first while keeping the cell locked
+print(&#x27;Step A: Optimizing atomic positions with fixed cell dimensions...&#x27;)
+opt_atoms = BFGS(supercell, trajectory=f&#x27;{name}_stepA_atoms.traj&#x27;)
+opt_atoms.run(fmax=0.02)  # 
+
+# Step B: Release cell variables (lengths and angles) for full relaxation
+print(&#x27;Step B: Releasing cell variables for full relaxation...&#x27;)
+ecf = ExpCellFilter(supercell)
+opt_full = BFGS(ecf, trajectory=f&#x27;{name}_stepB_full.traj&#x27;, maxstep=0.05) 
+opt_full.run(fmax=0.03)   # 
+
+# 5. Save the optimized ground state
+calc.write(f&#x27;{name}.gpw&#x27;)
+print(&#x27;Intercalated Na_x_WO3 structure successfully optimized and saved.&#x27;)
+
+</code></pre>
+                </div>
+    <p class="running-text">Optimized Na<sub>0.25</sub>WO<sub>3</sub> structure (body-diagonal arrangement):</p>
+    <img src="./media/7_na_025.png" alt="na_025_wo3" class="responsive-img">
+    <p class="running-text"><b>4. Preparing the Displaced Endpoint Structure for NEB Migration Studies:</b>
+To investigate alkali-ion hopping between adjacent perovskite cages via Nudged Elastic Band (NEB) calculations, a second local-minimum endpoint geometry is required:
+- Starting from the converged <i>*.gpw</i> checkpoint of the ground-state optimization (where two Na<sup>+</sup> ions occupy body-diagonal cages at <i>x = 0.25</i>), one alkali ion is displaced by <b>0.5 fractional supercell units</b> along the <i>z</i>-axis into a neighboring cage, placing the two cations in a closer face-diagonal arrangement.
+- Only the internal atomic coordinates are relaxed (<b>f<sub>max</sub> = 0.03 eV/&Aring;</b>) while keeping the supercell vectors strictly fixed to the initial-state lattice parameters—ensuring identical periodic boundary conditions for the subsequent NEB interpolation.
+</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">Na_025_displ.py</span>
+                        </span>
+                        <a href="./scripts_wo3/Na_025_displ.py" download="Na_025_displ.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">import numpy as np
+from gpaw import GPAW, PW
+from ase.parallel import parprint as print
+
+# Run via: mpirun -np 8 gpaw python Na_025_displ.py &gt; Na_025_displ.log &amp;
+
+name_start = &#x27;Na_025_WO3&#x27;  # Your fully optimized gpw ground state for x=0.25
+name = &#x27;Na_025_displ&#x27;
+
+# 1. Load the pre-optimized starting configuration
+print(&quot;1: Loading optimized start state...&quot;)
+calc_start = GPAW(f&#x27;{name_start}.gpw&#x27;)
+atoms = calc_start.get_atoms()
+cell_vectors = atoms.get_cell()
+
+# 2. Identify indices of the intercalated Sodium atoms
+na_indices = [atom.index for atom in atoms if atom.symbol == &#x27;Na&#x27;]
+print(f&quot;Found Sodium atoms at indices: {na_indices}&quot;)
+
+# Select the second Sodium atom for the migration path
+moving_na_idx = na_indices[1]
+print(f&quot;Original position of Na {moving_na_idx}: {atoms[moving_na_idx].position}&quot;)
+
+# 3. Displace the selected Na atom by exactly one lattice vector step
+# In build.py, Na 2 was placed at [0.25, 0.75, 0.75] (the spatial diagonal pair).
+# We displace it by -0.5 fractional units along the z-axis (cell_vectors[2]).
+# This brings it into a face-diagonal configuration relative to Na 1 (0.75, 0.25, 0.25)!
+displacement_vector = -0.5 * cell_vectors[2] 
+atoms[moving_na_idx].position += displacement_vector
+
+print(f&quot;New target position of Na {moving_na_idx}: {atoms[moving_na_idx].position}&quot;)
+
+# --- 4. Crucial step: Full ATOMIC relaxation with a LOCKED cell ---
+print(&quot;2: Running atomic geometry optimization for the final state (fixed cell)...&quot;)
+calc_final = GPAW(mode=PW(550),
+                   xc=&#x27;PBE&#x27;,
+                   kpts={&#x27;size&#x27;: (2, 2, 2), &#x27;gamma&#x27;: True},
+                   txt=f&#x27;{name}_scf.txt&#x27;)
+
+atoms.calc = calc_final
+
+# Use BFGS to let the oxygen octehedra relax around the new Na position!
+from ase.optimize import BFGS
+opt_final = BFGS(atoms, trajectory=f&#x27;{name}_relax.traj&#x27;)
+opt_final.run(fmax=0.03) # Relax atoms until forces are below 0.03 eV/A
+
+# --- 5. Export the final state for the NEB script ---
+# mode=&#x27;all&#x27; ensures that wavefunctions are fully written to the file
+calc_final.write(f&#x27;{name}.gpw&#x27;, mode=&#x27;all&#x27;)
+print(f&quot;Successfully optimized and saved &#x27;{name}.gpw&#x27; for NEB calculations!&quot;)
+
+</code></pre>
+                </div>
+    <p class="running-text">Displaced endpoint geometry Na<sub>0.25</sub>WO<sub>3</sub> (face-diagonal arrangement):</p>
+    <img src="./media/7_na_025_displ.png" alt="displ structure" class="responsive-img">
+    <p class="running-text"><b>5. Lattice Expansion Trends Across Li<sub>x</sub>WO<sub>3</sub>, Na<sub>x</sub>WO<sub>3</sub>, and K<sub>x</sub>WO<sub>3</sub>:</b>
+Across all three alkali series, the equilibrium supercell volume expands systematically with increasing intercalation concentration <i>x</i> and increasing ionic radius (<b>Li<sup>+</sup> &lt; Na<sup>+</sup> &lt; K<sup>+</sup></b>):
+- <b>Small-Ion Contraction vs. Pure WO<sub>3</sub>:</b> Pure distorted tetragonal <b>WO<sub>3</sub></b> exhibits a calculated supercell volume of <b>432.813 &Aring;<sup>3</sup></b> due to cooperative octahedral tilting and second-order Jahn&ndash;Teller off-center W displacements. Upon <b>Li<sup>+</sup></b> intercalation, electron donation into the W <i>5d</i> conduction band suppresses octahedral distortion toward higher cubic symmetry, while strong electrostatic attraction between the compact Li<sup>+</sup> cations and surrounding O<sup>2&minus;</sup> anions pulls the corner-sharing octahedra inward—yielding slightly smaller cell volumes than pure <b>WO<sub>3</sub></b> with minimal structural distortion.
+- <b>Steric Expansion for Na<sup>+</sup> and K<sup>+</sup>:</b> Larger cations progressively expand the perovskite cages, reaching <b>471.185 &Aring;<sup>3</sup></b> for nearly saturated <b>K<sub>0.875</sub>WO<sub>3</sub></b>.
+</p>
+    <div class="table-container">
+        <div class="tab-caption">M<sub>x</sub>WO<sub>3</sub> Cell Volume [&Aring;<sup>3</sup>]</div>
+        <table class="science-table">
+            <thead>
+                <tr>
+                    <th>x</th>
+                    <th>Li</th>
+                    <th>Na</th>
+                    <th>K</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>0.125</td>
+                    <td></td>
+                    <td>387.827</td>
+                </tr>
+                <tr>
+                    <td>0.25</td>
+                    <td>383.274</td>
+                    <td>397.638</td>
+                </tr>
+                <tr>
+                    <td>0.5</td>
+                    <td>390.477</td>
+                    <td>424.637</td>
+                </tr>
+                <tr>
+                    <td>0.875</td>
+                    <td>391.068</td>
+                    <td>438.184</td>
+                    <td>471.185</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td></td>
+                    <td>442.502</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+    </div>
+
+    <!-- Core asset runtime engine script components execution -->
+    <script src="./src/prism_coy.js"></script>
+
+    
+    <!-- UI State Navigation Menu Interactivity Handling Engine -->
+    <script>
+        function toggleCategory(id) {
+            var submenu = document.getElementById(id);
+            var currentDisplay = window.getComputedStyle(submenu).display;
+            
+            if (currentDisplay === "flex" || currentDisplay === "block") {
+                submenu.style.display = "none";
+                localStorage.setItem(id, "closed");
+            } else {
+                submenu.style.display = "flex";
+                localStorage.setItem(id, "open");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Restore Sidebar State
+            var submenus = document.querySelectorAll('.submenu');
+            submenus.forEach(function(submenu) {
+                var state = localStorage.getItem(submenu.id);
+                if (state === "closed") submenu.style.display = "none";
+                else submenu.style.display = "flex";
+            });
+
+            // 2. Inline SMILES & Reaction Parser (HTML-Entity, Arrow & Plus Safe)
+            if (typeof SmilesDrawer !== 'undefined') {
+                var uniqueCounter = 0;
+                
+                // Helper function to build a single canvas string
+                function makeCanvas(smiles, prefix) {
+                    uniqueCounter++;
+                    let cleanSmiles = smiles.trim();
+                    let id = "inline-smiles-" + prefix + "-" + uniqueCounter;
+                    return '<canvas id="' + id + '" data-inline-smiles="' + cleanSmiles + '" class="inline-molecule"></canvas>';
+                }
+
+                // FIXED: Added 'td' so the parser inspects scientific table cells as well!
+                document.querySelectorAll('.running-text, td').forEach(function(paragraph) {
+                    let textContent = paragraph.innerHTML;
+                    let parts = textContent.split("[smiles:");
+                    
+                    if (parts.length > 1) {
+                        let newHtml = parts.slice(0, 1).join(""); 
+                        
+                        for (let i = 1; i < parts.length; i++) {
+                            let chunk = parts[i]; 
+                            let endIdx = -1;
+                            let depth = 1; // weil "[smiles:" bereits geöffnet hat
+                            for (let c = 0; c < chunk.length; c++) {
+                                if (chunk[c] === "[") {
+                                    depth++;
+                                } else if (chunk[c] === "]") {
+                                    depth--;
+                                    if (depth === 0) {
+                                        endIdx = c;
+                                        break;
+                                    }
+                                }
+                            }
+                            
+                            let raw_smiles_code = chunk.substring(0, endIdx);
+                            let remainingText = chunk.substring(endIdx + 1);
+                            
+                            // Clean HTML entities (convert &gt; back to >)
+                            let smiles_code = raw_smiles_code.split("&gt;").join(">");
+                            smiles_code = smiles_code.split("&lt;").join("<");
+                            
+                            let injection = "";
+                            
+                            // Check if it's a reaction containing ">>"
+                            if (smiles_code.includes(">>")) {
+                                let reactionParts = smiles_code.split(">>");
+                                let reactantPart = reactionParts.slice(0, 1).join("");
+                                let productPart = reactionParts.slice(1, 2).join("");
+                                
+                                // Process Reactants (check for a free "+")
+                                let reactantBlock = "";
+                                if (reactantPart.includes("+") && !reactantPart.includes("[") && !reactantPart.includes("]")) {
+                                    let items = reactantPart.split("+");
+                                    let subCanvases = [];
+                                    for(let j=0; j<items.length; j++) {
+                                        subCanvases.push(makeCanvas(items[j], "re-a"));
+                                    }
+                                    reactantBlock = subCanvases.join('<span class="reaction-operator">+</span>');
+                                } else {
+                                    reactantBlock = makeCanvas(reactantPart, "re-a");
+                                }
+                                
+                                // Process Products (check for a free "+")
+                                let productBlock = "";
+                                if (productPart.includes("+") && !productPart.includes("[") && !productPart.includes("]")) {
+                                    let items = productPart.split("+");
+                                    let subCanvases = [];
+                                    for(let j=0; j<items.length; j++) {
+                                        subCanvases.push(makeCanvas(items[j], "re-b"));
+                                    }
+                                    productBlock = subCanvases.join('<span class="reaction-operator">+</span>');
+                                } else {
+                                    productBlock = makeCanvas(productPart, "re-b");
+                                }
+                                
+                                injection = reactantBlock + '<span class="reaction-arrow">➔</span>' + productBlock;
+                                
+                            } else if (smiles_code.includes("+") && !smiles_code.includes("[") && !smiles_code.includes("]")) {
+                                // Standalone list of molecules separated by a plus (outside reactions)
+                                let items = smiles_code.split("+");
+                                let subCanvases = [];
+                                for(let j=0; j<items.length; j++) {
+                                    subCanvases.push(makeCanvas(items[j], "mo"));
+                                }
+                                injection = subCanvases.join('<span class="reaction-operator">+</span>');
+                            } else {
+                                // Regular standalone single molecule
+                                injection = makeCanvas(smiles_code, "mo");
+                            }
+                            
+                            newHtml += injection + remainingText;
+                        }
+                        paragraph.innerHTML = newHtml;
+                    }
+                });
+                // 3. Dynamically measure, scale and render each canvas node proportionally
+                document.querySelectorAll('canvas[data-inline-smiles]').forEach(function(canvas) {
+                    let code = canvas.getAttribute('data-inline-smiles');
+                    
+                    // Count ring closures (1..9) and heavy atoms (ignoring H, @, brackets)
+                    let ringMatches = code.match(/[1-9]/g);
+                    let ringClosures = ringMatches ? Math.floor(ringMatches.length / 2) : 0;
+                    let cleanAtoms = code.replace(/\[[^\]]*\]/g, 'C').replace(/[^A-Za-z]/g, '');
+                    let atomCount = Math.max(2, cleanAtoms.length);
+
+                    // Scale width and height dynamically for polycyclic / larger molecules
+                    let calculatedWidth = Math.max(60, Math.min(280, atomCount * 11 + 36));
+                    let calculatedHeight = 48;
+                    if (ringClosures >= 2 || atomCount > 12) {
+                        calculatedHeight = Math.max(85, Math.min(165, 48 + ringClosures * 24 + atomCount * 1.8));
+                    } else if (ringClosures === 1 || atomCount > 7) {
+                        calculatedHeight = 68;
+                    }
+
+                    let scaleFactor = 3;
+                    canvas.width = calculatedWidth * scaleFactor;
+                    canvas.height = calculatedHeight * scaleFactor;
+                    
+                    canvas.style.width = calculatedWidth + "px";
+                    canvas.style.height = calculatedHeight + "px";
+                    
+                    let localDrawer = new SmilesDrawer.Drawer({ 
+                        width: calculatedWidth * scaleFactor, 
+                        height: calculatedHeight * scaleFactor, 
+                        bondThickness: 1.2 * scaleFactor, 
+                        fontSizeLarge: 11 * scaleFactor,  
+                        fontSizeSmall: 7 * scaleFactor,
+                        compactNotations: true 
+                    });
+                    
+                    SmilesDrawer.parse(code, function(tree) {
+                        localDrawer.draw(tree, canvas.id, 'light', false);
+                    });
+                });
+
+            }
+        });
+    </script>
+</body>
+</html>

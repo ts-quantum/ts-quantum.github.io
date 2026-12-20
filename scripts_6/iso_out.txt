@@ -1,0 +1,6 @@
+# --- Processing of NICS calculations  ---
+--type nics-out       # Generate Rendering Output
+--nics_grid iso       # Bq probes on density isosurface
+--qc_target nwchem    # Target computational backend
+-o iso_output         # Base name for outputs
+--bdf_only            # only BDF output

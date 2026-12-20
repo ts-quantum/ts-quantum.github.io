@@ -1,0 +1,10 @@
+! OptTS PBE0 def2-SVP RIJCOSX TightSCF
+
+%maxcore 2048
+
+%pal
+   nprocs 8
+end
+
+* xyzfile 0 1 ts23.xyz
+

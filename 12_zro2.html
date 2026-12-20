@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{TS-Quantum}</title>
+    <link rel="stylesheet" href="./src/style.css">
+    
+    <!-- Local Prism.js CSS core library for code theme visualization -->
+    <link rel="stylesheet" href="./src/prism_coy.css">
+    <!-- Include MathJax for beautiful chemical and mathematical formulas -->
+    <!-- MathJax Configuration: Enables single dollar signs $...$ for inline math -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <!-- Link directly to your local mathjax.js file -->
+    <script id="MathJax-script" async src="./src/tex-chtml.js"></script>
+    <!-- Include SmilesDrawer for inline molecule rendering -->
+    <script src="./src/smiles-drawer.js"></script>
+
+</head>
+<body>
+
+    <!-- Global Layout Top Header Bar -->
+    <div class="global-header">
+        <!-- ++++++++ Site Logo +++++++++++++++++++ -->
+        <img src="./media/logo.png" alt="Site Logo" class="app-logo">
+        <!-- ++++++++ Site Main Title +++++++++++++++++++ -->
+        <span class="app-title">TS-Quantum</span>
+    </div>
+
+    <!-- Main Viewport Layout Component Flex Grid -->
+    <div class="app-layout">
+        <div class="sidebar">
+    <div class="sidebar-scroll-area">
+        <div class="sidebar-title">Navigation</div>
+        <div class="menu-category" onclick="toggleCategory('cat_general')">Introduction</div>
+        <div class="submenu" id="cat_general">
+            <a href="index.html" id="link-index">Motivation</a>
+            <a href="1_orbvista.html" id="link-1_orbvista">OrbVista</a>
+            <a href="2_batchmol.html" id="link-2_batchmol">BatchMol</a>
+            <a href="3_MolVista.html" id="link-3_MolVista">MolVista</a>
+            <a href="4_MolAlign.html" id="link-4_MolAlign">MolAlign</a>
+        </div>
+        <a href="5_Vit_D.html" id="link-5_Vit_D">Vitamin D</a>
+        <a href="6_h_shift.html" id="link-6_h_shift">1,5-H-Shift</a>
+        <div class="menu-category" onclick="toggleCategory('WO3')">Tungsten Bronze WO<sub>3</sub></div>
+        <div class="submenu" id="WO3">
+            <a href="7_wo3.html" id="link-7_wo3">Structure Optimization</a>
+            <a href="8_wo3.html" id="link-8_wo3">Reaction Path Modelling</a>
+            <a href="9_wo3.html" id="link-9_wo3">Electronic Structure</a>
+        </div>
+        <div class="menu-category" onclick="toggleCategory('ZrO2')">Yttrium Stabilized ZrO<sub>2</sub></div>
+        <div class="submenu" id="ZrO2">
+            <a href="10_zro2.html" id="link-10_zro2">Structure Optimization</a>
+            <a href="11_zro2.html" id="link-11_zro2">Reaction Path Modelling</a>
+            <a href="12_zro2.html" id="link-12_zro2">Electronic Structure</a>
+        </div>
+    </div>
+    <div class="sidebar-legal-area">
+        <a href="legal_notice.html" id="link-legal_notice">⚖️ Impressum</a>
+        <a href="privacy_policy.html" id="link-privacy_policy">🔒 Disclaimer</a>
+    </div>
+</div>
+
+        <div class="main-content">
+    <h1>Electronic Structure</h1>
+    <p class="running-text"><b><span style="font-size: 1.25em;">Yttrium-Stabilized Zirconia (YSZ) — Electronic Structure &amp; Pure Ionic Conductivity</span></b>
+
+For a material to function effectively as a solid electrolyte in fuel cells or lambda oxygen sensors, it must conduct ions rapidly while remaining a strict <b>electronic insulator</b> (preventing internal electronic short-circuiting across the membrane).
+
+<b>1. Density of States (DOS) — Pure Cubic Fluorite ZrO<sub>2</sub>:</b>
+Evaluating the electronic density of states from the converged <i>*.gpw</i> checkpoint of the high-temperature cubic fluorite <b>ZrO<sub>2</sub></b> supercell confirms its wide-band-gap insulating nature:</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">zro2_c_dos.py</span>
+                        </span>
+                        <a href="./scripts_zro2/zro2_c_dos.py" download="zro2_c_dos.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">import matplotlib.pyplot as plt
+from gpaw import GPAW
+import numpy as np
+
+# Base name of the ground-state file (without extension)
+name = &#x27;zro2_c&#x27;  # enter base_name
+
+# 1. Load the converged ground-state calculation
+calc = GPAW(f&#x27;{name}_opt.gpw&#x27;, txt=None)
+ef = calc.get_fermi_level()
+
+# 2. Compute the density of states (DOS) using GPAW&#x27;s default energy grid
+energies, dos_values = calc.get_dos(spin=0, width=0.1)
+
+# 3. Shift energies relative to the Fermi level (EF = 0 eV)
+energies = energies - ef
+
+# 4. Initialize the Matplotlib figure
+fig, ax = plt.subplots(figsize=(7, 5), dpi=150)
+
+# Plot the DOS curve and shade the area underneath
+ax.plot(energies, dos_values, color=&#x27;#2ca02c&#x27;, linewidth=2, label=&#x27;Total DOS&#x27;)
+ax.fill_between(energies, 0, dos_values, color=&#x27;#2ca02c&#x27;, alpha=0.15)
+
+# Add a vertical reference line at the Fermi level
+ax.axvline(0.0, color=&#x27;red&#x27;, linestyle=&#x27;--&#x27;, linewidth=1.2, label=&#x27;$E_F$&#x27;)
+
+# Extract the DOS value closest to the Fermi level (relevant for electronic conductivity)
+idx_ef = np.abs(energies).argmin()
+dos_at_ef = dos_values[idx_ef]
+
+# Configure axis limits and labels
+ax.set_xlim(-5.0, 5.0)  # Focus on the [-5, +5] eV window around EF
+ax.set_ylim(0, max(dos_values) * 1.05)
+
+ax.set_xlabel(&#x27;Energy ($E - E_F$, eV)&#x27;, fontsize=12)
+ax.set_ylabel(&#x27;Density of States (1/eV)&#x27;, fontsize=12)
+ax.set_title(f&#x27;Density of States - {name.replace(&quot;_&quot;, &quot; &quot;)}&#x27;, fontsize=13, pad=15)
+
+# Annotate the plot with the DOS value at the Fermi level
+ax.text(0.2, max(dos_values) * 0.8, f&#x27;DOS at $E_F$: {dos_at_ef:.2f} 1/eV&#x27;,
+        color=&#x27;red&#x27;, fontsize=11, fontweight=&#x27;bold&#x27;)
+
+ax.legend(loc=&#x27;upper left&#x27;)
+ax.grid(axis=&#x27;x&#x27;, color=&#x27;lightgray&#x27;, linestyle=&#x27;-&#x27;, linewidth=0.5)
+
+# Save the figure
+plt.savefig(f&#x27;{name}_dos.png&#x27;, bbox_inches=&#x27;tight&#x27;)
+print(f&quot;DOS plot saved to &#x27;{name}_dos.png&#x27;.&quot;)
+print(f&quot;DOS at Fermi level for {name}: {dos_at_ef:.4f} 1/eV&quot;)</code></pre>
+                </div>
+    <p class="running-text">The resulting DOS profile exhibits a wide forbidden band gap exceeding <b>4 eV</b>, with zero available electronic states around the Fermi level ($E_{\text{F}}$):</p>
+    <img src="./media/11_zro2_c_dos.png" alt="c-ZrO2 DOS" class="responsive-img">
+    <p class="running-text"><b>2. Real-Space Electronic &amp; Electrostatic Analysis in OrbVista (<i>c_nnn</i> Defect Structure):</b>
+Below you will find a 3D electrostatic potential (ESP) isosurface mapping for the relaxed initial geometry of the <b><i>c_nnn</i></b> dopant&ndash;vacancy configuration. The script <a href="./scripts_wo3/gpaw_to_cube.py"><b>gpaw_to_cube.py</b></a> was used to extract the required electron density and electrostatic potential Gaussian <i>.cube</i> grids directly from the converged <b>GPAW</b> <i>*.gpw</i> checkpoint files, while individual Bloch band cubes—such as the highest occupied band (<b>HOMO</b>), which is strongly dominated by <b>O 2p</b> valence orbitals—were generated via <a href="./scripts_wo3/wave_gen.py"><b>wave_gen.py</b></a>. The resulting volumetric grids were subsequently loaded into <a href="1_orbvista.html"><b>OrbVista</b></a> for 3D isosurface rendering and image export:</p>
+    <img src="./media/12_c_nnn_esp.png" alt="c_nnn ESP" class="responsive-img">
+    <img src="./media/12_c_nnn_band.png" alt="c_nnn Band" class="responsive-img">
+</div>
+
+    </div>
+
+    <!-- Core asset runtime engine script components execution -->
+    <script src="./src/prism_coy.js"></script>
+
+    
+    <!-- UI State Navigation Menu Interactivity Handling Engine -->
+    <script>
+        function toggleCategory(id) {
+            var submenu = document.getElementById(id);
+            var currentDisplay = window.getComputedStyle(submenu).display;
+            
+            if (currentDisplay === "flex" || currentDisplay === "block") {
+                submenu.style.display = "none";
+                localStorage.setItem(id, "closed");
+            } else {
+                submenu.style.display = "flex";
+                localStorage.setItem(id, "open");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Restore Sidebar State
+            var submenus = document.querySelectorAll('.submenu');
+            submenus.forEach(function(submenu) {
+                var state = localStorage.getItem(submenu.id);
+                if (state === "closed") submenu.style.display = "none";
+                else submenu.style.display = "flex";
+            });
+
+            // 2. Inline SMILES & Reaction Parser (HTML-Entity, Arrow & Plus Safe)
+            if (typeof SmilesDrawer !== 'undefined') {
+                var uniqueCounter = 0;
+                
+                // Helper function to build a single canvas string
+                function makeCanvas(smiles, prefix) {
+                    uniqueCounter++;
+                    let cleanSmiles = smiles.trim();
+                    let id = "inline-smiles-" + prefix + "-" + uniqueCounter;
+                    return '<canvas id="' + id + '" data-inline-smiles="' + cleanSmiles + '" class="inline-molecule"></canvas>';
+                }
+
+                // FIXED: Added 'td' so the parser inspects scientific table cells as well!
+                document.querySelectorAll('.running-text, td').forEach(function(paragraph) {
+                    let textContent = paragraph.innerHTML;
+                    let parts = textContent.split("[smiles:");
+                    
+                    if (parts.length > 1) {
+                        let newHtml = parts.slice(0, 1).join(""); 
+                        
+                        for (let i = 1; i < parts.length; i++) {
+                            let chunk = parts[i]; 
+                            let endIdx = -1;
+                            let depth = 1; // weil "[smiles:" bereits geöffnet hat
+                            for (let c = 0; c < chunk.length; c++) {
+                                if (chunk[c] === "[") {
+                                    depth++;
+                                } else if (chunk[c] === "]") {
+                                    depth--;
+                                    if (depth === 0) {
+                                        endIdx = c;
+                                        break;
+                                    }
+                                }
+                            }
+                            
+                            let raw_smiles_code = chunk.substring(0, endIdx);
+                            let remainingText = chunk.substring(endIdx + 1);
+                            
+                            // Clean HTML entities (convert &gt; back to >)
+                            let smiles_code = raw_smiles_code.split("&gt;").join(">");
+                            smiles_code = smiles_code.split("&lt;").join("<");
+                            
+                            let injection = "";
+                            
+                            // Check if it's a reaction containing ">>"
+                            if (smiles_code.includes(">>")) {
+                                let reactionParts = smiles_code.split(">>");
+                                let reactantPart = reactionParts.slice(0, 1).join("");
+                                let productPart = reactionParts.slice(1, 2).join("");
+                                
+                                // Process Reactants (check for a free "+")
+                                let reactantBlock = "";
+                                if (reactantPart.includes("+") && !reactantPart.includes("[") && !reactantPart.includes("]")) {
+                                    let items = reactantPart.split("+");
+                                    let subCanvases = [];
+                                    for(let j=0; j<items.length; j++) {
+                                        subCanvases.push(makeCanvas(items[j], "re-a"));
+                                    }
+                                    reactantBlock = subCanvases.join('<span class="reaction-operator">+</span>');
+                                } else {
+                                    reactantBlock = makeCanvas(reactantPart, "re-a");
+                                }
+                                
+                                // Process Products (check for a free "+")
+                                let productBlock = "";
+                                if (productPart.includes("+") && !productPart.includes("[") && !productPart.includes("]")) {
+                                    let items = productPart.split("+");
+                                    let subCanvases = [];
+                                    for(let j=0; j<items.length; j++) {
+                                        subCanvases.push(makeCanvas(items[j], "re-b"));
+                                    }
+                                    productBlock = subCanvases.join('<span class="reaction-operator">+</span>');
+                                } else {
+                                    productBlock = makeCanvas(productPart, "re-b");
+                                }
+                                
+                                injection = reactantBlock + '<span class="reaction-arrow">➔</span>' + productBlock;
+                                
+                            } else if (smiles_code.includes("+") && !smiles_code.includes("[") && !smiles_code.includes("]")) {
+                                // Standalone list of molecules separated by a plus (outside reactions)
+                                let items = smiles_code.split("+");
+                                let subCanvases = [];
+                                for(let j=0; j<items.length; j++) {
+                                    subCanvases.push(makeCanvas(items[j], "mo"));
+                                }
+                                injection = subCanvases.join('<span class="reaction-operator">+</span>');
+                            } else {
+                                // Regular standalone single molecule
+                                injection = makeCanvas(smiles_code, "mo");
+                            }
+                            
+                            newHtml += injection + remainingText;
+                        }
+                        paragraph.innerHTML = newHtml;
+                    }
+                });
+                // 3. Dynamically measure, scale and render each canvas node proportionally
+                document.querySelectorAll('canvas[data-inline-smiles]').forEach(function(canvas) {
+                    let code = canvas.getAttribute('data-inline-smiles');
+                    
+                    // Count ring closures (1..9) and heavy atoms (ignoring H, @, brackets)
+                    let ringMatches = code.match(/[1-9]/g);
+                    let ringClosures = ringMatches ? Math.floor(ringMatches.length / 2) : 0;
+                    let cleanAtoms = code.replace(/\[[^\]]*\]/g, 'C').replace(/[^A-Za-z]/g, '');
+                    let atomCount = Math.max(2, cleanAtoms.length);
+
+                    // Scale width and height dynamically for polycyclic / larger molecules
+                    let calculatedWidth = Math.max(60, Math.min(280, atomCount * 11 + 36));
+                    let calculatedHeight = 48;
+                    if (ringClosures >= 2 || atomCount > 12) {
+                        calculatedHeight = Math.max(85, Math.min(165, 48 + ringClosures * 24 + atomCount * 1.8));
+                    } else if (ringClosures === 1 || atomCount > 7) {
+                        calculatedHeight = 68;
+                    }
+
+                    let scaleFactor = 3;
+                    canvas.width = calculatedWidth * scaleFactor;
+                    canvas.height = calculatedHeight * scaleFactor;
+                    
+                    canvas.style.width = calculatedWidth + "px";
+                    canvas.style.height = calculatedHeight + "px";
+                    
+                    let localDrawer = new SmilesDrawer.Drawer({ 
+                        width: calculatedWidth * scaleFactor, 
+                        height: calculatedHeight * scaleFactor, 
+                        bondThickness: 1.2 * scaleFactor, 
+                        fontSizeLarge: 11 * scaleFactor,  
+                        fontSizeSmall: 7 * scaleFactor,
+                        compactNotations: true 
+                    });
+                    
+                    SmilesDrawer.parse(code, function(tree) {
+                        localDrawer.draw(tree, canvas.id, 'light', false);
+                    });
+                });
+
+            }
+        });
+    </script>
+</body>
+</html>

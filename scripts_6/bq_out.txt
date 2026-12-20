@@ -1,0 +1,7 @@
+# --- NICS Visualization ---
+--type nics-out       # generate output
+--nics_grid bq_zmat   # nics grid mode single bq points
+--qc_target nwchem    # Target computational backend
+-o bq_pts             # Base name for outputs
+--nics_type dumbbell  # Tensor representation, can be changed later
+--bdf_only            # no input for rendering engine

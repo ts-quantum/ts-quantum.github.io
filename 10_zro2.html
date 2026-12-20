@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{TS-Quantum}</title>
+    <link rel="stylesheet" href="./src/style.css">
+    
+    <!-- Local Prism.js CSS core library for code theme visualization -->
+    <link rel="stylesheet" href="./src/prism_coy.css">
+    <!-- Include MathJax for beautiful chemical and mathematical formulas -->
+    <!-- MathJax Configuration: Enables single dollar signs $...$ for inline math -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <!-- Link directly to your local mathjax.js file -->
+    <script id="MathJax-script" async src="./src/tex-chtml.js"></script>
+    <!-- Include SmilesDrawer for inline molecule rendering -->
+    <script src="./src/smiles-drawer.js"></script>
+
+</head>
+<body>
+
+    <!-- Global Layout Top Header Bar -->
+    <div class="global-header">
+        <!-- ++++++++ Site Logo +++++++++++++++++++ -->
+        <img src="./media/logo.png" alt="Site Logo" class="app-logo">
+        <!-- ++++++++ Site Main Title +++++++++++++++++++ -->
+        <span class="app-title">TS-Quantum</span>
+    </div>
+
+    <!-- Main Viewport Layout Component Flex Grid -->
+    <div class="app-layout">
+        <div class="sidebar">
+    <div class="sidebar-scroll-area">
+        <div class="sidebar-title">Navigation</div>
+        <div class="menu-category" onclick="toggleCategory('cat_general')">Introduction</div>
+        <div class="submenu" id="cat_general">
+            <a href="index.html" id="link-index">Motivation</a>
+            <a href="1_orbvista.html" id="link-1_orbvista">OrbVista</a>
+            <a href="2_batchmol.html" id="link-2_batchmol">BatchMol</a>
+            <a href="3_MolVista.html" id="link-3_MolVista">MolVista</a>
+            <a href="4_MolAlign.html" id="link-4_MolAlign">MolAlign</a>
+        </div>
+        <a href="5_Vit_D.html" id="link-5_Vit_D">Vitamin D</a>
+        <a href="6_h_shift.html" id="link-6_h_shift">1,5-H-Shift</a>
+        <div class="menu-category" onclick="toggleCategory('WO3')">Tungsten Bronze WO<sub>3</sub></div>
+        <div class="submenu" id="WO3">
+            <a href="7_wo3.html" id="link-7_wo3">Structure Optimization</a>
+            <a href="8_wo3.html" id="link-8_wo3">Reaction Path Modelling</a>
+            <a href="9_wo3.html" id="link-9_wo3">Electronic Structure</a>
+        </div>
+        <div class="menu-category" onclick="toggleCategory('ZrO2')">Yttrium Stabilized ZrO<sub>2</sub></div>
+        <div class="submenu" id="ZrO2">
+            <a href="10_zro2.html" id="link-10_zro2">Structure Optimization</a>
+            <a href="11_zro2.html" id="link-11_zro2">Reaction Path Modelling</a>
+            <a href="12_zro2.html" id="link-12_zro2">Electronic Structure</a>
+        </div>
+    </div>
+    <div class="sidebar-legal-area">
+        <a href="legal_notice.html" id="link-legal_notice">⚖️ Impressum</a>
+        <a href="privacy_policy.html" id="link-privacy_policy">🔒 Disclaimer</a>
+    </div>
+</div>
+
+        <div class="main-content">
+    <h1>Structure Optimization</h1>
+    <p class="running-text"><b><span style="font-size: 1.25em;">Yttrium-Stabilized Zirconia (YSZ) — Defect Engineering &amp; Structure Optimization</span></b>
+
+The following animation illustrates how oxygen-ion conductivity operates in solid electrolytes at the atomic scale—connecting aliovalent yttrium doping, oxygen vacancy formation, and oxide-ion hopping across the crystal lattice:
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/PBhaCSPWEUQ?si=ueZYXwV2RpRPImnX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<b>Computational Details (Solid-State DFT):</b>
+- <b>Quantum Chemistry Code:</b> <b>GPAW 25.7</b> &amp; <b>ASE</b> [1]
+- <b>Wavefunction Setup:</b> Plane-Wave Basis Set (<b>550 eV</b> cutoff for host cell relaxation; <b>400 eV</b> cutoff for doped defect supercells)
+- <b>Exchange&ndash;Correlation Functional:</b> <b>PBE</b> (GGA)
+- <b>Brillouin-Zone Sampling:</b> <b>1 &times; 1 &times; 1</b> ($\Gamma$-point) Monkhorst&ndash;Pack <b>k</b>-point grid
+- <i>Reference:</i> [1] J. J. Mortensen et al., <i>"GPAW: An open Python package for electronic structure calculations"</i>, <i>J. Chem. Phys.</i> <b>160</b>, 092503 (2024).
+
+<b>Physical Background — Aliovalent Doping &amp; Oxygen Vacancies:</b>
+Fast oxide-ion ($\text{O}^{2-}$) conductivity in <b>Yttrium-Stabilized Zirconia (YSZ)</b> forms the electrochemical foundation of automotive lambda (oxygen) sensors and solid-oxide fuel cells (SOFCs). Substituting two tetravalent $\text{Zr}^{4+}$ cations with two trivalent $\text{Y}^{3+}$ dopants introduces a charge-compensating <b>oxygen vacancy</b> ($V_{\text{O}}^{\bullet\bullet}$ in Kr&ouml;ger&ndash;Vink notation: $2\,\text{Zr}_{\text{Zr}}^{\times} + \text{O}_{\text{O}}^{\times} \rightarrow 2\,\text{Y}_{\text{Zr}}' + V_{\text{O}}^{\bullet\bullet}$). This structural defect both stabilizes the high-temperature cubic fluorite phase down to ambient conditions and provides empty lattice sites through which neighboring $\text{O}^{2-}$ anions can hop.
+
+To examine how local dopant&ndash;vacancy ordering affects the migration energetics, three distinct $\text{Y}^{3+}$&ndash;$\text{Y}^{3+}$&ndash;vacancy configurations are constructed:
+- <b>Compact Nearest-Neighbor (<i>c_nn</i>):</b> Both $\text{Y}^{3+}$ dopants sit adjacent to one another near the hopping pathway.
+- <b>Stretched Nearest-Neighbor (<i>s_nn</i>):</b> The two $\text{Y}^{3+}$ cations are separated across the local coordination shell.
+- <b>Compact Next-Nearest-Neighbor (<i>c_nnn</i>):</b> The $\text{Y}^{3+}$ pair occupies next-nearest-neighbor cation positions relative to the vacancy trajectory.
+
+<b>1. Host Lattice Optimization (2 &times; 2 &times; 2 Cubic ZrO<sub>2</sub> Supercell):</b>
+First, the undoped <b>2 &times; 2 &times; 2</b> cubic fluorite <b>ZrO<sub>2</sub></b> supercell (96 atoms) is relaxed using a plane-wave cutoff of <b>550 eV</b>. Applying ASE's cell filter with <i>hydrostatic_strain=True</i> enforces $a = b = c$ and $\alpha = \beta = \gamma = 90^\circ$, preserving the ideal cubic fluorite symmetry while allowing the lattice constant to expand or contract freely:
+</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">zro2_c_opt.py</span>
+                        </span>
+                        <a href="./scripts_zro2/zro2_c_opt.py" download="zro2_c_opt.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">import numpy as np
+from ase.build import bulk, make_supercell
+from ase.filters import ExpCellFilter
+from ase.optimize import BFGS
+from gpaw import GPAW, PW
+
+# Run via: mpirun -np 8 gpaw python zro2_c_opt.py &gt; zro2_c_opt.log &amp;
+
+name = &#x27;zro2_c_opt&#x27;
+
+# 1. Build the 2x2x2 Supercell (96 atoms)
+primitive_cryst = bulk(&#x27;ZrO2&#x27;, &#x27;fluorite&#x27;, a=5.08, cubic=True)
+P = [[2, 0, 0],
+     [0, 2, 0],
+     [0, 0, 2]] 
+supercell = make_supercell(primitive_cryst, P)
+
+# 2. Break symmetry to let the oxygen ions find their real positions
+supercell.rattle(stdev=0.03, seed=42)
+
+# 3. High-accuracy calculator settings
+# PW(550) is highly recommended here, as a high cutoff prevents 
+# numerical grid fluctuations (Pulay stress) when the cell dimensions change!
+calc = GPAW(mode=PW(550),
+            xc=&#x27;PBE&#x27;,
+            kpts={&#x27;size&#x27;: (1, 1, 1), &#x27;gamma&#x27;: True},
+            txt=f&#x27;{name}.txt&#x27;)
+
+supercell.calc = calc
+
+# --- THE KEY STEP: Hydrostatic Volume Relaxation ---
+# hydrostatic_strain=True forces a=b=c and alpha=beta=gamma=90°
+# It locks the cubic symmetry but lets the cell &quot;breathe&quot; freely!
+cubic_cell_filter = ExpCellFilter(supercell, hydrostatic_strain=True)
+
+# 4. Run the relaxation on the FILTER instead of the atoms directly
+# This simultaneously optimizes atomic positions and the lattice parameter.
+relax = BFGS(cubic_cell_filter, trajectory=f&#x27;{name}.traj&#x27;)
+relax.run(fmax=0.03) # 0.03 eV/A ensures excellent convergence for cell parameters
+
+# 5. Export the fully relaxed state
+calc.write(f&#x27;{name}.gpw&#x27;, mode=&#x27;all&#x27;)
+
+# 6. Output the optimized lattice constant (Master only)
+from gpaw.mpi import world
+if world.rank == 0:
+    opt_cell = supercell.get_cell()
+    # Since it is a 2x2x2 supercell, we divide by 2 to get the standard cubic lattice parameter &#x27;a&#x27;
+    lattice_constant_a = opt_cell[0, 0] / 2.0
+    print(&quot;\n&quot; + &quot;=&quot;*50)
+    print(f&quot; HYDROSTATIC OPTIMIZATION COMPLETE&quot;)
+    print(f&quot; Optimized cubic cell length (Supercell): {opt_cell[0, 0]:.4f} Angstrom&quot;)
+    print(f&quot; Optimized standard lattice parameter &#x27;a&#x27;:  {lattice_constant_a:.4f} Angstrom&quot;)
+    print(f&quot; Final Cell Volume:                         {supercell.get_volume():.2f} Angstrom^3&quot;)
+    print(&quot;=&quot;*50 + &quot;\n&quot;)
+
+</code></pre>
+                </div>
+    <p class="running-text">The resulting relaxed cubic <b>ZrO<sub>2</sub></b> host supercell is shown below:</p>
+    <img src="./media/10_zro2.png" alt="ZrO2 c structure" class="responsive-img">
+    <p class="running-text"><b>2. Constructing &amp; Relaxing the Doped YSZ Defect Endpoint Structures:</b>
+Starting from the relaxed cubic <b>ZrO<sub>2</sub></b> supercell, the generator script creates initial and final endpoint geometries (<i>*_initial.traj</i> and <i>*_final.traj</i>) for all three dopant configurations (<i>c_nn</i>, <i>s_nn</i>, and <i>c_nnn</i>) by replacing two $\text{Zr}^{4+}$ ions with $\text{Y}^{3+}$ and removing one oxygen atom before and after the target hop:</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">gen_neb_input.py</span>
+                        </span>
+                        <a href="./scripts_zro2/gen_neb_input.py" download="gen_neb_input.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">import numpy as np
+import math
+from gpaw import GPAW
+from ase.io import write
+
+def generate_neb_images(gpw_filename, y_neighbor_order=0, o_vacancy_order=0):
+    &quot;&quot;&quot;
+    Generates initial and final images for a Nudged Elastic Band (NEB) calculation
+    by doping ZrO2 with two Yttrium atoms and creating an Oxygen vacancy diffusion path.
+    
+    Parameters:
+    y_neighbor_order (int): 0 for the closest Zr neighbor, 1 for the second closest, etc.
+    o_vacancy_order (int):  0 for the O vacancy closest to the Y-Y center, 1 for the next, etc.
+    &quot;&quot;&quot;
+    # 1. Load the optimized structure from the GPAW file
+    ipt = GPAW(gpw_filename)
+    atoms = ipt.get_atoms()
+    cell_vectors = atoms.get_cell()
+
+    # 2. Identify indices of all Zirconium (Zr) atoms
+    zr_idx = [atom.index for atom in atoms if atom.symbol == &#x27;Zr&#x27;]
+
+    # Calculate the exact geometric center of the simulation box
+    box_center = 0.5 * cell_vectors.sum(axis=0)
+
+    # 3. Find the Zr atom closest to the box center using a temporary dummy atom
+    atoms.append(&#x27;X&#x27;)
+    dummy_idx = len(atoms) - 1
+    atoms[dummy_idx].position = box_center
+
+    # Measure periodic distances from dummy atom to all Zr atoms
+    d_distances = atoms.get_distances(dummy_idx, zr_idx, mic=True)
+    
+    idx_min = np.argmin(d_distances)
+    zr_center_idx = zr_idx[idx_min]
+    
+    # Remove the dummy atom immediately to keep the structure clean
+    del atoms[dummy_idx]
+
+    # 4. Find the second Zr atom based on the requested neighbor distance order
+    x_distances = []
+    for j in zr_idx:
+        dist_to_zr1 = atoms.get_distance(j, zr_center_idx, mic=True)
+        x_distances.append((dist_to_zr1, j))
+    
+    # Sort by distance (the entry at index 0 will be the self-distance 0.0)
+    x_distances.sort()
+    
+    # Select the target Zr neighbor index based on the specified order
+    zr_2_idx = x_distances[y_neighbor_order + 1][1]
+
+    # 5. Replace both selected Zr atoms with Yttrium (Y)
+    for u in [zr_center_idx, zr_2_idx]:
+        atoms[u].symbol = &#x27;Y&#x27;
+
+    # 6. Identify indices of all Oxygen (O) atoms
+    o_idx = [atom.index for atom in atoms if atom.symbol == &#x27;O&#x27;]
+
+    # Calculate the barycenter (midpoint) between the two Yttrium dopants
+    y_y_barycenter = (atoms[zr_center_idx].position + atoms[zr_2_idx].position) * 0.5
+
+    # 7. Find the Oxygen atom chosen to be the initial vacancy using the dummy atom trick
+    atoms.append(&#x27;X&#x27;)
+    dummy_idx = len(atoms) - 1
+    atoms[dummy_idx].position = y_y_barycenter
+
+    y_distances = []
+    for k in o_idx:
+        dist_to_barycenter = atoms.get_distances(dummy_idx, [k], mic=True)[0]
+        y_distances.append((dist_to_barycenter, k))
+        
+    y_distances.sort()
+    del atoms[dummy_idx] # Remove the dummy atom
+
+    # Select the specific Oxygen atom index to be removed for the initial state
+    o_start_vacancy_idx = y_distances[o_vacancy_order][1]
+
+    # 8. Find the nearest neighbor Oxygen atom that will hop into the vacancy
+    o_neighbor_distances = []
+    for k in o_idx:
+        if k != o_start_vacancy_idx:
+            dist_to_vac = atoms.get_distance(k, o_start_vacancy_idx, mic=True)
+            o_neighbor_distances.append((dist_to_vac, k))
+            
+    o_neighbor_distances.sort()
+    
+    # The closest Oxygen atom defines the new vacancy position in the final state
+    o_final_vacancy_idx = o_neighbor_distances[0][1]
+
+    # 9. Create the INITIAL IMAGE (Remove the starting vacancy Oxygen)
+    initial_image = atoms.copy()
+    # safe absolute position of the target oxygen (empty lattice site)
+    target_position = initial_image[o_start_vacancy_idx].position.copy()
+    del initial_image[o_start_vacancy_idx]
+
+    # 10. create FINAL IMAGE directly from INITIAL IMAGE (identical indices)
+    final_image = initial_image.copy()
+
+    # determine correct index of moving atom in new image
+    if o_final_vacancy_idx &gt; o_start_vacancy_idx:
+        hopping_atom_new_idx = o_final_vacancy_idx - 1
+    else:
+        hopping_atom_new_idx = o_final_vacancy_idx
+
+    # calculate vector from initial to target position (moving atom)
+    raw_vector = target_position - final_image[hopping_atom_new_idx].position
+
+    # --- NumPy-MIC (Minimum Image Convention) ---
+    # Retrieve lattice vectors (cell matrix)
+    cell_matrix = final_image.get_cell()
+
+    # Transform the vector into fractional (lattice) coordinates
+    fractional_vector = np.linalg.solve(cell_matrix.T, raw_vector)
+
+    # Wrap to the nearest periodic image (shifts values into the [-0.5, 0.5] interval)
+    fractional_vector -= np.round(fractional_vector)
+
+    # Transform the corrected vector back into Cartesian coordinates
+    displacement = np.dot(fractional_vector, cell_matrix)
+    # ----------------------------------------------------
+
+    # Move the hopping atom in the final image to the vacancy site
+    final_image[hopping_atom_new_idx].position += displacement
+
+    return initial_image, final_image
+ 
+
+# --- Execution and File Output ---
+if __name__ == &quot;__main__&quot;:
+    input_file = &#x27;zro2_c_opt.gpw&#x27;
+
+    #compact nn: y_n_o=0, o_v_o=0
+    #stretched nn: y_n_o=1, o_v_o=0
+    #compact nnn: y_n_o=0, o_v_o=1
+
+    # 1. Define the parameters for the 3 variants
+    names = [&#x27;c_nn&#x27;, &#x27;s_nn&#x27;, &#x27;c_nnn&#x27;]
+    y_neighbor_orders = [0, 1, 0]  # 0=compact, 1=stretched, 0=compact
+    o_vacancy_orders = [0, 0, 1]   # 0=closest vacancy (NN), 1=next vacancy (NNN)
+   
+    # 2. Loop through all lists simultaneously using zip()
+    for name, y_no, o_vo in zip(names, y_neighbor_orders, o_vacancy_orders):
+        print(f&quot;\nGenerating variant: {name} (Y-neighbor: {y_no}, O-vacancy: {o_vo})...&quot;)
+
+        # Pass the loop variables to the function
+        initial_img, final_img = generate_neb_images(
+                input_file,
+                y_neighbor_order=y_no,
+                o_vacancy_order=o_vo
+                 )
+
+        # Save structures to disk with the dynamic variant name
+        write(f&#x27;{name}_initial.traj&#x27;, initial_img)
+        write(f&#x27;{name}_final.traj&#x27;, final_img)
+
+        print(f&quot;-&gt; {name} NEB images successfully generated and saved!&quot;)
+        print(f&quot;   Initial State Formula: {initial_img.get_chemical_formula()}&quot;)
+        print(f&quot;   Final State Formula:   {final_img.get_chemical_formula()}&quot;)
+
+</code></pre>
+                </div>
+    <p class="running-text">All six endpoint geometries are subsequently relaxed at a plane-wave cutoff of <b>400 eV</b> until the maximum atomic force drops below <b>f<sub>max</sub> = 0.03 eV/&Aring;</b>. During defect relaxation, only the internal atomic coordinates are optimized while keeping the supercell dimensions strictly fixed to the host lattice parameters (preventing cell-vector drift prior to NEB path interpolation)—shown below for the <i>c_nn</i> initial state:</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">c_nn_initial_opt.py</span>
+                        </span>
+                        <a href="./scripts_zro2/c_nn_initial_opt.py" download="c_nn_initial_opt.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">from ase.io import read, write
+from ase.optimize import BFGS
+from gpaw import GPAW, PW
+
+# Run via: mpirun -np 8 gpaw python c_nn_initial_opt.py &gt; c_nn_initial_opt.log &amp;
+
+# Load the unrelaxed initial image generated by your build script
+output = &#x27;c_nn_initial_opt&#x27;
+
+atoms = read(&#x27;c_nn_initial.traj&#x27;)
+
+# Fast but accurate calculator for position relaxation (fixed cell)
+calc = GPAW(mode=PW(400), # 400 eV is sufficient since cell is fixed
+            xc=&#x27;PBE&#x27;,
+            kpts={&#x27;size&#x27;: (1, 1, 1), &#x27;gamma&#x27;: True},
+            txt=f&#x27;{output}.txt&#x27;)
+
+atoms.calc = calc
+
+# Optimize ONLY atomic positions (No ExpCellFilter!)
+relax = BFGS(atoms, trajectory=f&#x27;{output}.traj&#x27;)
+relax.run(fmax=0.03)
+
+# Save the final electronic state
+calc.write(f&#x27;{output}.gpw&#x27;, mode=&#x27;all&#x27;)
+
+</code></pre>
+                </div>
+    <p class="running-text">The relaxed <b>YSZ (<i>c_nn</i>)</b> initial defect structure—highlighting the two substitutional yttrium centers and the adjacent oxygen vacancy—is depicted below:</p>
+    <img src="./media/10_c_nn_init.png" alt="c_nn init" class="responsive-img">
+</div>
+
+    </div>
+
+    <!-- Core asset runtime engine script components execution -->
+    <script src="./src/prism_coy.js"></script>
+
+    
+    <!-- UI State Navigation Menu Interactivity Handling Engine -->
+    <script>
+        function toggleCategory(id) {
+            var submenu = document.getElementById(id);
+            var currentDisplay = window.getComputedStyle(submenu).display;
+            
+            if (currentDisplay === "flex" || currentDisplay === "block") {
+                submenu.style.display = "none";
+                localStorage.setItem(id, "closed");
+            } else {
+                submenu.style.display = "flex";
+                localStorage.setItem(id, "open");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Restore Sidebar State
+            var submenus = document.querySelectorAll('.submenu');
+            submenus.forEach(function(submenu) {
+                var state = localStorage.getItem(submenu.id);
+                if (state === "closed") submenu.style.display = "none";
+                else submenu.style.display = "flex";
+            });
+
+            // 2. Inline SMILES & Reaction Parser (HTML-Entity, Arrow & Plus Safe)
+            if (typeof SmilesDrawer !== 'undefined') {
+                var uniqueCounter = 0;
+                
+                // Helper function to build a single canvas string
+                function makeCanvas(smiles, prefix) {
+                    uniqueCounter++;
+                    let cleanSmiles = smiles.trim();
+                    let id = "inline-smiles-" + prefix + "-" + uniqueCounter;
+                    return '<canvas id="' + id + '" data-inline-smiles="' + cleanSmiles + '" class="inline-molecule"></canvas>';
+                }
+
+                // FIXED: Added 'td' so the parser inspects scientific table cells as well!
+                document.querySelectorAll('.running-text, td').forEach(function(paragraph) {
+                    let textContent = paragraph.innerHTML;
+                    let parts = textContent.split("[smiles:");
+                    
+                    if (parts.length > 1) {
+                        let newHtml = parts.slice(0, 1).join(""); 
+                        
+                        for (let i = 1; i < parts.length; i++) {
+                            let chunk = parts[i]; 
+                            let endIdx = -1;
+                            let depth = 1; // weil "[smiles:" bereits geöffnet hat
+                            for (let c = 0; c < chunk.length; c++) {
+                                if (chunk[c] === "[") {
+                                    depth++;
+                                } else if (chunk[c] === "]") {
+                                    depth--;
+                                    if (depth === 0) {
+                                        endIdx = c;
+                                        break;
+                                    }
+                                }
+                            }
+                            
+                            let raw_smiles_code = chunk.substring(0, endIdx);
+                            let remainingText = chunk.substring(endIdx + 1);
+                            
+                            // Clean HTML entities (convert &gt; back to >)
+                            let smiles_code = raw_smiles_code.split("&gt;").join(">");
+                            smiles_code = smiles_code.split("&lt;").join("<");
+                            
+                            let injection = "";
+                            
+                            // Check if it's a reaction containing ">>"
+                            if (smiles_code.includes(">>")) {
+                                let reactionParts = smiles_code.split(">>");
+                                let reactantPart = reactionParts.slice(0, 1).join("");
+                                let productPart = reactionParts.slice(1, 2).join("");
+                                
+                                // Process Reactants (check for a free "+")
+                                let reactantBlock = "";
+                                if (reactantPart.includes("+") && !reactantPart.includes("[") && !reactantPart.includes("]")) {
+                                    let items = reactantPart.split("+");
+                                    let subCanvases = [];
+                                    for(let j=0; j<items.length; j++) {
+                                        subCanvases.push(makeCanvas(items[j], "re-a"));
+                                    }
+                                    reactantBlock = subCanvases.join('<span class="reaction-operator">+</span>');
+                                } else {
+                                    reactantBlock = makeCanvas(reactantPart, "re-a");
+                                }
+                                
+                                // Process Products (check for a free "+")
+                                let productBlock = "";
+                                if (productPart.includes("+") && !productPart.includes("[") && !productPart.includes("]")) {
+                                    let items = productPart.split("+");
+                                    let subCanvases = [];
+                                    for(let j=0; j<items.length; j++) {
+                                        subCanvases.push(makeCanvas(items[j], "re-b"));
+                                    }
+                                    productBlock = subCanvases.join('<span class="reaction-operator">+</span>');
+                                } else {
+                                    productBlock = makeCanvas(productPart, "re-b");
+                                }
+                                
+                                injection = reactantBlock + '<span class="reaction-arrow">➔</span>' + productBlock;
+                                
+                            } else if (smiles_code.includes("+") && !smiles_code.includes("[") && !smiles_code.includes("]")) {
+                                // Standalone list of molecules separated by a plus (outside reactions)
+                                let items = smiles_code.split("+");
+                                let subCanvases = [];
+                                for(let j=0; j<items.length; j++) {
+                                    subCanvases.push(makeCanvas(items[j], "mo"));
+                                }
+                                injection = subCanvases.join('<span class="reaction-operator">+</span>');
+                            } else {
+                                // Regular standalone single molecule
+                                injection = makeCanvas(smiles_code, "mo");
+                            }
+                            
+                            newHtml += injection + remainingText;
+                        }
+                        paragraph.innerHTML = newHtml;
+                    }
+                });
+                // 3. Dynamically measure, scale and render each canvas node proportionally
+                document.querySelectorAll('canvas[data-inline-smiles]').forEach(function(canvas) {
+                    let code = canvas.getAttribute('data-inline-smiles');
+                    
+                    // Count ring closures (1..9) and heavy atoms (ignoring H, @, brackets)
+                    let ringMatches = code.match(/[1-9]/g);
+                    let ringClosures = ringMatches ? Math.floor(ringMatches.length / 2) : 0;
+                    let cleanAtoms = code.replace(/\[[^\]]*\]/g, 'C').replace(/[^A-Za-z]/g, '');
+                    let atomCount = Math.max(2, cleanAtoms.length);
+
+                    // Scale width and height dynamically for polycyclic / larger molecules
+                    let calculatedWidth = Math.max(60, Math.min(280, atomCount * 11 + 36));
+                    let calculatedHeight = 48;
+                    if (ringClosures >= 2 || atomCount > 12) {
+                        calculatedHeight = Math.max(85, Math.min(165, 48 + ringClosures * 24 + atomCount * 1.8));
+                    } else if (ringClosures === 1 || atomCount > 7) {
+                        calculatedHeight = 68;
+                    }
+
+                    let scaleFactor = 3;
+                    canvas.width = calculatedWidth * scaleFactor;
+                    canvas.height = calculatedHeight * scaleFactor;
+                    
+                    canvas.style.width = calculatedWidth + "px";
+                    canvas.style.height = calculatedHeight + "px";
+                    
+                    let localDrawer = new SmilesDrawer.Drawer({ 
+                        width: calculatedWidth * scaleFactor, 
+                        height: calculatedHeight * scaleFactor, 
+                        bondThickness: 1.2 * scaleFactor, 
+                        fontSizeLarge: 11 * scaleFactor,  
+                        fontSizeSmall: 7 * scaleFactor,
+                        compactNotations: true 
+                    });
+                    
+                    SmilesDrawer.parse(code, function(tree) {
+                        localDrawer.draw(tree, canvas.id, 'light', false);
+                    });
+                });
+
+            }
+        });
+    </script>
+</body>
+</html>

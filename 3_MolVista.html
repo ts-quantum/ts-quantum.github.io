@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{TS-Quantum}</title>
+    <link rel="stylesheet" href="./src/style.css">
+    
+    <!-- Local Prism.js CSS core library for code theme visualization -->
+    <link rel="stylesheet" href="./src/prism_coy.css">
+    <!-- Include MathJax for beautiful chemical and mathematical formulas -->
+    <!-- MathJax Configuration: Enables single dollar signs $...$ for inline math -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <!-- Link directly to your local mathjax.js file -->
+    <script id="MathJax-script" async src="./src/tex-chtml.js"></script>
+    <!-- Include SmilesDrawer for inline molecule rendering -->
+    <script src="./src/smiles-drawer.js"></script>
+
+</head>
+<body>
+
+    <!-- Global Layout Top Header Bar -->
+    <div class="global-header">
+        <!-- ++++++++ Site Logo +++++++++++++++++++ -->
+        <img src="./media/logo.png" alt="Site Logo" class="app-logo">
+        <!-- ++++++++ Site Main Title +++++++++++++++++++ -->
+        <span class="app-title">TS-Quantum</span>
+    </div>
+
+    <!-- Main Viewport Layout Component Flex Grid -->
+    <div class="app-layout">
+        <div class="sidebar">
+    <div class="sidebar-scroll-area">
+        <div class="sidebar-title">Navigation</div>
+        <div class="menu-category" onclick="toggleCategory('cat_general')">Introduction</div>
+        <div class="submenu" id="cat_general">
+            <a href="index.html" id="link-index">Motivation</a>
+            <a href="1_orbvista.html" id="link-1_orbvista">OrbVista</a>
+            <a href="2_batchmol.html" id="link-2_batchmol">BatchMol</a>
+            <a href="3_MolVista.html" id="link-3_MolVista">MolVista</a>
+            <a href="4_MolAlign.html" id="link-4_MolAlign">MolAlign</a>
+        </div>
+        <a href="5_Vit_D.html" id="link-5_Vit_D">Vitamin D</a>
+        <a href="6_h_shift.html" id="link-6_h_shift">1,5-H-Shift</a>
+        <div class="menu-category" onclick="toggleCategory('WO3')">Tungsten Bronze WO<sub>3</sub></div>
+        <div class="submenu" id="WO3">
+            <a href="7_wo3.html" id="link-7_wo3">Structure Optimization</a>
+            <a href="8_wo3.html" id="link-8_wo3">Reaction Path Modelling</a>
+            <a href="9_wo3.html" id="link-9_wo3">Electronic Structure</a>
+        </div>
+        <div class="menu-category" onclick="toggleCategory('ZrO2')">Yttrium Stabilized ZrO<sub>2</sub></div>
+        <div class="submenu" id="ZrO2">
+            <a href="10_zro2.html" id="link-10_zro2">Structure Optimization</a>
+            <a href="11_zro2.html" id="link-11_zro2">Reaction Path Modelling</a>
+            <a href="12_zro2.html" id="link-12_zro2">Electronic Structure</a>
+        </div>
+    </div>
+    <div class="sidebar-legal-area">
+        <a href="legal_notice.html" id="link-legal_notice">⚖️ Impressum</a>
+        <a href="privacy_policy.html" id="link-privacy_policy">🔒 Disclaimer</a>
+    </div>
+</div>
+
+        <div class="main-content">
+    <h1>MolVista</h1>
+    <p class="running-text"><b><span style="font-size: 1.25em;">MolVista — Interactive Reaction Path Alignment &amp; Splicing</span></b>
+
+<b>MolVista</b> is a Python-based graphical suite designed for the visualization, alignment, and splicing of chemical reaction paths (such as multi-segment IRC trajectories). It comes paired with <a href="4_molalign.html"><b>MolAlign</b></a>, its command-line engine for automated batch processing of complex multi-step reactions.
+
+<b>Key Features:</b>
+- <b>Robust Alignment:</b> Utilizes the Kabsch algorithm for minimal-RMSD overlays of rigid molecular anchors.
+- <b>Automated Atom Mapping:</b> Resolves inconsistent atom orderings between separate calculation files using distance-matrix signatures.
+- <b>Smart Splicing:</b> Creates seamless transitions between reaction segments with automated "Phase-In / Phase-Out" handling for moving or changing fragments.
+- <b>Trajectory Bridging:</b> Checks the junction between adjacent segments and interpolates intermediate bridging points whenever the RMSD exceeds a defined threshold to eliminate sudden jumps.
+- <b>Energy Stitching:</b> Automatically normalizes energy offsets between separate IRC calculations to construct a continuous reaction profile.
+- <b>High-End Export:</b> Integrated export for combined <i>.xyz</i> trajectories, <b>POV-Ray</b> (<i>.inc</i>), <b>Blender</b> (<i>.glb</i> + animation script), direct <i>.mp4</i> previews, and high-resolution energy plots.
+
+<b>The "Split &amp; Run" Quantum Chemistry Bridge:</b>
+After a successful alignment, <b>MolVista</b> can generate a ready-to-run workflow for downstream electronic structure calculations (supporting <b>ORCA</b>, <b>NWChem</b>, and <b>Psi4</b>):
+1. <b>Split Template:</b> A pre-configured <i>_split.py</i> script is generated alongside the aligned trajectory.
+2. <b>Customization:</b> Open <i>_split.py</i> to adjust the quantum chemical header (method, basis set, charge, multiplicity).
+3. <b>Batch Execution:</b> Run the script to generate individual input files and a <i>.sh</i> batch wrapper for cluster or workstation execution.
+4. <b>Electronic Property Animation:</b> Import the resulting <i>.molden</i> or <i>.fchk</i> sequence into <a href="2_batchmol.html"><b>BatchMol</b></a> to generate <b>Blender</b>, <b>POV-Ray</b>, or <b>OrbVista BDF Player</b> animations of MOs, ESP, spin densities, and NICS fields along the reaction path.
+
+<b>Using MolVista Exports in Blender:</b>
+1. <b>Import Assets:</b> Import the generated <i>.glb</i> file(s) into Blender—either as a single multi-frame file (<b>One-File Mode</b>) or a frame-by-frame sequence (<b>Multi-File Mode</b>).
+2. <b>Run Setup Script:</b> Switch to Blender's <b>Scripting</b> tab, open the generated <i>import_and_animate.py</i> script, and click <b>Run Script</b> to initialize timeline keyframes and material links.
+3. <b>Playback &amp; Customization:</b> Press <b>Space</b> to play the reaction path. Use the <b>Dummy_mol</b> object to adjust surface shader properties (Metallic, Roughness, Transmission) globally, and use the <b>Trajectory_Control</b> empty to move, rotate, or scale the entire animated molecule chain.
+
+<b>Download &amp; Installation:</b>
+A ready-to-run application bundle for <b>macOS</b> can be obtained from the Releases section of <a href="https://github.com/ts-quantum/MolVista" target="_blank" rel="noopener noreferrer"><b>GitHub (MolVista)</b></a>. Standalone pre-packaged bundles for <b>Linux (x86_64 &amp; ARM64)</b> and <b>Windows (x64)</b>—including a fully isolated Python environment—are available via <a href="https://github.com/ts-quantum/MolSuite" target="_blank" rel="noopener noreferrer"><b>GitHub (MolSuite)</b></a>.
+</p>
+    <img src="./media/3_molvista.jpg" alt="MolVista GUI" class="responsive-img">
+</div>
+
+    </div>
+
+    <!-- Core asset runtime engine script components execution -->
+    <script src="./src/prism_coy.js"></script>
+
+    
+    <!-- UI State Navigation Menu Interactivity Handling Engine -->
+    <script>
+        function toggleCategory(id) {
+            var submenu = document.getElementById(id);
+            var currentDisplay = window.getComputedStyle(submenu).display;
+            
+            if (currentDisplay === "flex" || currentDisplay === "block") {
+                submenu.style.display = "none";
+                localStorage.setItem(id, "closed");
+            } else {
+                submenu.style.display = "flex";
+                localStorage.setItem(id, "open");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Restore Sidebar State
+            var submenus = document.querySelectorAll('.submenu');
+            submenus.forEach(function(submenu) {
+                var state = localStorage.getItem(submenu.id);
+                if (state === "closed") submenu.style.display = "none";
+                else submenu.style.display = "flex";
+            });
+
+            // 2. Inline SMILES & Reaction Parser (HTML-Entity, Arrow & Plus Safe)
+            if (typeof SmilesDrawer !== 'undefined') {
+                var uniqueCounter = 0;
+                
+                // Helper function to build a single canvas string
+                function makeCanvas(smiles, prefix) {
+                    uniqueCounter++;
+                    let cleanSmiles = smiles.trim();
+                    let id = "inline-smiles-" + prefix + "-" + uniqueCounter;
+                    return '<canvas id="' + id + '" data-inline-smiles="' + cleanSmiles + '" class="inline-molecule"></canvas>';
+                }
+
+                // FIXED: Added 'td' so the parser inspects scientific table cells as well!
+                document.querySelectorAll('.running-text, td').forEach(function(paragraph) {
+                    let textContent = paragraph.innerHTML;
+                    let parts = textContent.split("[smiles:");
+                    
+                    if (parts.length > 1) {
+                        let newHtml = parts.slice(0, 1).join(""); 
+                        
+                        for (let i = 1; i < parts.length; i++) {
+                            let chunk = parts[i]; 
+                            let endIdx = -1;
+                            let depth = 1; // weil "[smiles:" bereits geöffnet hat
+                            for (let c = 0; c < chunk.length; c++) {
+                                if (chunk[c] === "[") {
+                                    depth++;
+                                } else if (chunk[c] === "]") {
+                                    depth--;
+                                    if (depth === 0) {
+                                        endIdx = c;
+                                        break;
+                                    }
+                                }
+                            }
+                            
+                            let raw_smiles_code = chunk.substring(0, endIdx);
+                            let remainingText = chunk.substring(endIdx + 1);
+                            
+                            // Clean HTML entities (convert &gt; back to >)
+                            let smiles_code = raw_smiles_code.split("&gt;").join(">");
+                            smiles_code = smiles_code.split("&lt;").join("<");
+                            
+                            let injection = "";
+                            
+                            // Check if it's a reaction containing ">>"
+                            if (smiles_code.includes(">>")) {
+                                let reactionParts = smiles_code.split(">>");
+                                let reactantPart = reactionParts.slice(0, 1).join("");
+                                let productPart = reactionParts.slice(1, 2).join("");
+                                
+                                // Process Reactants (check for a free "+")
+                                let reactantBlock = "";
+                                if (reactantPart.includes("+") && !reactantPart.includes("[") && !reactantPart.includes("]")) {
+                                    let items = reactantPart.split("+");
+                                    let subCanvases = [];
+                                    for(let j=0; j<items.length; j++) {
+                                        subCanvases.push(makeCanvas(items[j], "re-a"));
+                                    }
+                                    reactantBlock = subCanvases.join('<span class="reaction-operator">+</span>');
+                                } else {
+                                    reactantBlock = makeCanvas(reactantPart, "re-a");
+                                }
+                                
+                                // Process Products (check for a free "+")
+                                let productBlock = "";
+                                if (productPart.includes("+") && !productPart.includes("[") && !productPart.includes("]")) {
+                                    let items = productPart.split("+");
+                                    let subCanvases = [];
+                                    for(let j=0; j<items.length; j++) {
+                                        subCanvases.push(makeCanvas(items[j], "re-b"));
+                                    }
+                                    productBlock = subCanvases.join('<span class="reaction-operator">+</span>');
+                                } else {
+                                    productBlock = makeCanvas(productPart, "re-b");
+                                }
+                                
+                                injection = reactantBlock + '<span class="reaction-arrow">➔</span>' + productBlock;
+                                
+                            } else if (smiles_code.includes("+") && !smiles_code.includes("[") && !smiles_code.includes("]")) {
+                                // Standalone list of molecules separated by a plus (outside reactions)
+                                let items = smiles_code.split("+");
+                                let subCanvases = [];
+                                for(let j=0; j<items.length; j++) {
+                                    subCanvases.push(makeCanvas(items[j], "mo"));
+                                }
+                                injection = subCanvases.join('<span class="reaction-operator">+</span>');
+                            } else {
+                                // Regular standalone single molecule
+                                injection = makeCanvas(smiles_code, "mo");
+                            }
+                            
+                            newHtml += injection + remainingText;
+                        }
+                        paragraph.innerHTML = newHtml;
+                    }
+                });
+                // 3. Dynamically measure, scale and render each canvas node proportionally
+                document.querySelectorAll('canvas[data-inline-smiles]').forEach(function(canvas) {
+                    let code = canvas.getAttribute('data-inline-smiles');
+                    
+                    // Count ring closures (1..9) and heavy atoms (ignoring H, @, brackets)
+                    let ringMatches = code.match(/[1-9]/g);
+                    let ringClosures = ringMatches ? Math.floor(ringMatches.length / 2) : 0;
+                    let cleanAtoms = code.replace(/\[[^\]]*\]/g, 'C').replace(/[^A-Za-z]/g, '');
+                    let atomCount = Math.max(2, cleanAtoms.length);
+
+                    // Scale width and height dynamically for polycyclic / larger molecules
+                    let calculatedWidth = Math.max(60, Math.min(280, atomCount * 11 + 36));
+                    let calculatedHeight = 48;
+                    if (ringClosures >= 2 || atomCount > 12) {
+                        calculatedHeight = Math.max(85, Math.min(165, 48 + ringClosures * 24 + atomCount * 1.8));
+                    } else if (ringClosures === 1 || atomCount > 7) {
+                        calculatedHeight = 68;
+                    }
+
+                    let scaleFactor = 3;
+                    canvas.width = calculatedWidth * scaleFactor;
+                    canvas.height = calculatedHeight * scaleFactor;
+                    
+                    canvas.style.width = calculatedWidth + "px";
+                    canvas.style.height = calculatedHeight + "px";
+                    
+                    let localDrawer = new SmilesDrawer.Drawer({ 
+                        width: calculatedWidth * scaleFactor, 
+                        height: calculatedHeight * scaleFactor, 
+                        bondThickness: 1.2 * scaleFactor, 
+                        fontSizeLarge: 11 * scaleFactor,  
+                        fontSizeSmall: 7 * scaleFactor,
+                        compactNotations: true 
+                    });
+                    
+                    SmilesDrawer.parse(code, function(tree) {
+                        localDrawer.draw(tree, canvas.id, 'light', false);
+                    });
+                });
+
+            }
+        });
+    </script>
+</body>
+</html>

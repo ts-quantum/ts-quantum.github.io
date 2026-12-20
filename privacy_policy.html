@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{TS-Quantum}</title>
+    <link rel="stylesheet" href="./src/style.css">
+    
+    <!-- Local Prism.js CSS core library for code theme visualization -->
+    <link rel="stylesheet" href="./src/prism_coy.css">
+    <!-- Include MathJax for beautiful chemical and mathematical formulas -->
+    <!-- MathJax Configuration: Enables single dollar signs $...$ for inline math -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <!-- Link directly to your local mathjax.js file -->
+    <script id="MathJax-script" async src="./src/tex-chtml.js"></script>
+    <!-- Include SmilesDrawer for inline molecule rendering -->
+    <script src="./src/smiles-drawer.js"></script>
+
+</head>
+<body>
+
+    <!-- Global Layout Top Header Bar -->
+    <div class="global-header">
+        <!-- ++++++++ Site Logo +++++++++++++++++++ -->
+        <img src="./media/logo.png" alt="Site Logo" class="app-logo">
+        <!-- ++++++++ Site Main Title +++++++++++++++++++ -->
+        <span class="app-title">TS-Quantum</span>
+    </div>
+
+    <!-- Main Viewport Layout Component Flex Grid -->
+    <div class="app-layout">
+        <div class="sidebar">
+    <div class="sidebar-scroll-area">
+        <div class="sidebar-title">Navigation</div>
+        <div class="menu-category" onclick="toggleCategory('cat_general')">Introduction</div>
+        <div class="submenu" id="cat_general">
+            <a href="index.html" id="link-index">Motivation</a>
+            <a href="1_orbvista.html" id="link-1_orbvista">OrbVista</a>
+            <a href="2_batchmol.html" id="link-2_batchmol">BatchMol</a>
+            <a href="3_MolVista.html" id="link-3_MolVista">MolVista</a>
+            <a href="4_MolAlign.html" id="link-4_MolAlign">MolAlign</a>
+        </div>
+        <a href="5_Vit_D.html" id="link-5_Vit_D">Vitamin D</a>
+        <a href="6_h_shift.html" id="link-6_h_shift">1,5-H-Shift</a>
+        <div class="menu-category" onclick="toggleCategory('WO3')">Tungsten Bronze WO<sub>3</sub></div>
+        <div class="submenu" id="WO3">
+            <a href="7_wo3.html" id="link-7_wo3">Structure Optimization</a>
+            <a href="8_wo3.html" id="link-8_wo3">Reaction Path Modelling</a>
+            <a href="9_wo3.html" id="link-9_wo3">Electronic Structure</a>
+        </div>
+        <div class="menu-category" onclick="toggleCategory('ZrO2')">Yttrium Stabilized ZrO<sub>2</sub></div>
+        <div class="submenu" id="ZrO2">
+            <a href="10_zro2.html" id="link-10_zro2">Structure Optimization</a>
+            <a href="11_zro2.html" id="link-11_zro2">Reaction Path Modelling</a>
+            <a href="12_zro2.html" id="link-12_zro2">Electronic Structure</a>
+        </div>
+    </div>
+    <div class="sidebar-legal-area">
+        <a href="legal_notice.html" id="link-legal_notice">⚖️ Impressum</a>
+        <a href="privacy_policy.html" id="link-privacy_policy">🔒 Disclaimer</a>
+    </div>
+</div>
+
+        <div class="main-content">
+    <h1>Privacy Policy & Disclaimer</h1>
+    <p class="running-text"><b><span style="font-size: 1.25em;">Datenschutzerkl&auml;rung &amp; Haftungsausschluss</span></b>
+
+<b>1. Allgemeiner Hinweis &amp; Verantwortlicher:</b>
+Die Nutzung dieser Website sowie der darin vorgestellten Software-Werkzeuge (<b>OrbVista</b>, <b>BatchMol</b>, <b>MolVista</b>, <b>MolAlign</b>) ist grunds&auml;tzlich ohne Angabe personenbezogener Daten m&ouml;glich. Verantwortlich f&uuml;r die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist die im <a href="legal_notice.html"><b>Impressum</b></a> genannte Person.
+
+<b>2. Webhosting &amp; Server-Logfiles (bplaced.net):</b>
+Diese Website wird bei dem Webspace-Provider <b>bplaced</b> (bplaced.net) gehostet. Beim Aufruf der Seiten erhebt und speichert der Provider automatisiert sogenannte Server-Logfiles, die Ihr Browser automatisch &uuml;bermittelt. Dies umfasst insbesondere Browsertyp und Browserversion, verwendetes Betriebssystem, Referrer-URL, Hostname des zugreifenden Rechners, Uhrzeit der Serveranfrage sowie die IP-Adresse. Eine Zusammenf&uuml;hrung dieser Daten mit anderen Datenquellen wird nicht vorgenommen; die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO zur Gew&auml;hrleistung der technischen Stabilit&auml;t und Sicherheit des Webservers.
+
+<b>3. Lokale Speicherung im Browser (LocalStorage):</b>
+Diese Website verwendet keine Tracking-Cookies und keine Werbe- oder Analyse-Dienste. Zur Verbesserung der Benutzerfreundlichkeit wird lediglich der ge&ouml;ffnete bzw. geschlossene Zustand der Navigationsmen&uuml;s lokal im <i>LocalStorage</i> Ihres Browsers gespeichert. Diese Daten verlassen Ihr Endger&auml;t nicht und k&ouml;nnen jederzeit &uuml;ber die Browser-Einstellungen gel&ouml;scht werden.
+
+<b>4. Eingebettete YouTube-Videos &amp; Externe Links (GitHub, YouTube):</b>
+Auf mehreren Unterseiten dieser Website sind Videos der Plattform <b>YouTube</b> (Google Ireland Limited / Google LLC) eingebettet, und es befinden sich externe Links zu <b>GitHub</b> (GitHub Inc. / Microsoft) sowie <b>YouTube</b>. Beim Aufruf einer Seite mit eingebettetem YouTube-Player oder beim Anklicken externer Links baut Ihr Browser eine direkte Verbindung zu den Servern der jeweiligen Anbieter auf. Dabei werden technische Verbindungsdaten (wie Ihre IP-Adresse und die aufgerufene Seite) an die Server des Drittanbieters &uuml;bertragen und ggf. Ihrem dortigen Benutzerkonto zugeordnet, sofern Sie eingeloggt sind. Wenn Sie dies verhindern m&ouml;chten, loggen Sie sich vor dem Besuch aus Ihren entsprechenden Benutzerkonten aus. Weitere Informationen finden Sie in den Datenschutzerkl&auml;rungen von Google/YouTube und GitHub.
+
+<b>5. Ihre Rechte als betroffene Person (DSGVO):</b>
+Im Rahmen der geltenden gesetzlichen Bestimmungen haben Sie jederzeit das Recht auf unentgeltliche Auskunft &uuml;ber Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empf&auml;nger und den Zweck der Datenverarbeitung sowie ggf. ein Recht auf Berichtigung, Einschr&auml;nkung oder L&ouml;schung dieser Daten sowie ein Beschwerderecht bei der zust&auml;ndigen Datenschutz-Aufsichtsbeh&ouml;rde. Hierzu k&ouml;nnen Sie sich jederzeit unter der im <a href="legal_notice.html"><b>Impressum</b></a> angegebenen Kontaktadresse an mich wenden.
+
+<b>6. Haftung f&uuml;r wissenschaftliche Inhalte &amp; Programmcode:</b>
+S&auml;mtliche auf dieser Website bereitgestellten Python-Skripte, Input-Dateien (z.&nbsp;B. f&uuml;r ORCA, NWChem, Psi4, PySCF oder GPAW/ASE), mathematischen Formeln und quantenchemischen Erl&auml;uterungen dienen ausschlie&szlig;lich Informations-, Forschungs- und Bildungszwecken. Ich &uuml;bernehme keinerlei Gew&auml;hr f&uuml;r die Aktualit&auml;t, Korrektheit, Vollst&auml;ndigkeit oder Qualit&auml;t der bereitgestellten Informationen und Rechenbeispiele. Haftungsanspr&uuml;che gegen mich, welche sich auf Sch&auml;den materieller oder ideeller Art beziehen, die durch die Nutzung oder Nichtnutzung der dargebotenen Informationen bzw. durch die Nutzung fehlerhafter oder unvollst&auml;ndiger Skripte verursacht wurden, sind grunds&auml;tzlich ausgeschlossen, sofern meinerseits kein nachweislich vors&auml;tzliches oder grob fahrl&auml;ssiges Verschulden vorliegt.
+
+<b><span style="font-size: 1.25em;">Privacy Policy &amp; Scientific Disclaimer (English)</span></b>
+
+<b>1. General Information &amp; Controller:</b>
+The use of this website and the open-source software tools presented herein (<b>OrbVista</b>, <b>BatchMol</b>, <b>MolVista</b>, <b>MolAlign</b>) is generally possible without providing any personal data. The data controller responsible for this website within the meaning of the General Data Protection Regulation (GDPR) is the individual listed in the <a href="legal_notice.html"><b>Legal Notice / Impressum</b></a>.
+
+<b>2. Web Hosting &amp; Server Log Files (bplaced.net):</b>
+This website is hosted by the webspace provider <b>bplaced</b> (bplaced.net). When you access pages on this site, the hosting provider automatically collects and stores standard server log files transmitted by your browser. This includes your browser type and version, operating system, referrer URL, hostname of the accessing device, time of the server request, and IP address. These data are not merged with other data sources and are processed solely on the basis of Art. 6(1)(f) GDPR to ensure the technical stability and security of the web server.
+
+<b>3. Local Browser Storage (LocalStorage):</b>
+This website does not use tracking cookies, advertising networks, or third-party analytics tools. Solely to improve navigation usability, the collapsed/expanded state of the sidebar submenus is stored locally in your browser's <i>LocalStorage</i>. This information never leaves your device and can be cleared at any time via your browser settings.
+
+<b>4. Embedded YouTube Videos &amp; External Links (GitHub, YouTube):</b>
+Several pages on this website embed videos hosted on <b>YouTube</b> (Google Ireland Limited / Google LLC) and contain external links to <b>GitHub</b> (GitHub Inc. / Microsoft) and <b>YouTube</b>. When loading a page with an embedded YouTube player or clicking an external link, your browser establishes a direct connection to the servers of the respective third-party provider. In doing so, technical connection data (such as your IP address and the referring page) are transmitted to the provider and may be associated with your user account if you are logged in. To prevent this, please log out of your respective accounts beforehand. Further details can be found in the privacy policies of Google/YouTube and GitHub.
+
+<b>5. Your Rights Under the GDPR:</b>
+Under applicable data protection laws, you have the right at any time to obtain free information about any stored personal data, its origin, recipients, and purpose of processing, as well as the right to rectification, restriction, or erasure of such data and the right to lodge a complaint with a competent supervisory authority. For any privacy-related inquiries, please contact me via the details provided in the <a href="legal_notice.html"><b>Legal Notice / Impressum</b></a>.
+
+<b>6. Disclaimer for Scientific Content &amp; Source Code:</b>
+All Python scripts, quantum chemical input files (e.g., for ORCA, NWChem, Psi4, PySCF, or GPAW/ASE), mathematical formulas, and scientific explanations provided on this website are intended strictly for informational, educational, and research purposes. I make no warranties regarding the accuracy, completeness, reliability, or suitability of the provided data and code. Any liability claims against me for material or immaterial damages resulting from the use or non-use of the presented information, or from the use of erroneous or incomplete scripts, are fundamentally excluded unless willful intent or gross negligence on my part is proven.
+</p>
+</div>
+
+    </div>
+
+    <!-- Core asset runtime engine script components execution -->
+    <script src="./src/prism_coy.js"></script>
+
+    
+    <!-- UI State Navigation Menu Interactivity Handling Engine -->
+    <script>
+        function toggleCategory(id) {
+            var submenu = document.getElementById(id);
+            var currentDisplay = window.getComputedStyle(submenu).display;
+            
+            if (currentDisplay === "flex" || currentDisplay === "block") {
+                submenu.style.display = "none";
+                localStorage.setItem(id, "closed");
+            } else {
+                submenu.style.display = "flex";
+                localStorage.setItem(id, "open");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Restore Sidebar State
+            var submenus = document.querySelectorAll('.submenu');
+            submenus.forEach(function(submenu) {
+                var state = localStorage.getItem(submenu.id);
+                if (state === "closed") submenu.style.display = "none";
+                else submenu.style.display = "flex";
+            });
+
+            // 2. Inline SMILES & Reaction Parser (HTML-Entity, Arrow & Plus Safe)
+            if (typeof SmilesDrawer !== 'undefined') {
+                var uniqueCounter = 0;
+                
+                // Helper function to build a single canvas string
+                function makeCanvas(smiles, prefix) {
+                    uniqueCounter++;
+                    let cleanSmiles = smiles.trim();
+                    let id = "inline-smiles-" + prefix + "-" + uniqueCounter;
+                    return '<canvas id="' + id + '" data-inline-smiles="' + cleanSmiles + '" class="inline-molecule"></canvas>';
+                }
+
+                // FIXED: Added 'td' so the parser inspects scientific table cells as well!
+                document.querySelectorAll('.running-text, td').forEach(function(paragraph) {
+                    let textContent = paragraph.innerHTML;
+                    let parts = textContent.split("[smiles:");
+                    
+                    if (parts.length > 1) {
+                        let newHtml = parts.slice(0, 1).join(""); 
+                        
+                        for (let i = 1; i < parts.length; i++) {
+                            let chunk = parts[i]; 
+                            let endIdx = -1;
+                            let depth = 1; // weil "[smiles:" bereits geöffnet hat
+                            for (let c = 0; c < chunk.length; c++) {
+                                if (chunk[c] === "[") {
+                                    depth++;
+                                } else if (chunk[c] === "]") {
+                                    depth--;
+                                    if (depth === 0) {
+                                        endIdx = c;
+                                        break;
+                                    }
+                                }
+                            }
+                            
+                            let raw_smiles_code = chunk.substring(0, endIdx);
+                            let remainingText = chunk.substring(endIdx + 1);
+                            
+                            // Clean HTML entities (convert &gt; back to >)
+                            let smiles_code = raw_smiles_code.split("&gt;").join(">");
+                            smiles_code = smiles_code.split("&lt;").join("<");
+                            
+                            let injection = "";
+                            
+                            // Check if it's a reaction containing ">>"
+                            if (smiles_code.includes(">>")) {
+                                let reactionParts = smiles_code.split(">>");
+                                let reactantPart = reactionParts.slice(0, 1).join("");
+                                let productPart = reactionParts.slice(1, 2).join("");
+                                
+                                // Process Reactants (check for a free "+")
+                                let reactantBlock = "";
+                                if (reactantPart.includes("+") && !reactantPart.includes("[") && !reactantPart.includes("]")) {
+                                    let items = reactantPart.split("+");
+                                    let subCanvases = [];
+                                    for(let j=0; j<items.length; j++) {
+                                        subCanvases.push(makeCanvas(items[j], "re-a"));
+                                    }
+                                    reactantBlock = subCanvases.join('<span class="reaction-operator">+</span>');
+                                } else {
+                                    reactantBlock = makeCanvas(reactantPart, "re-a");
+                                }
+                                
+                                // Process Products (check for a free "+")
+                                let productBlock = "";
+                                if (productPart.includes("+") && !productPart.includes("[") && !productPart.includes("]")) {
+                                    let items = productPart.split("+");
+                                    let subCanvases = [];
+                                    for(let j=0; j<items.length; j++) {
+                                        subCanvases.push(makeCanvas(items[j], "re-b"));
+                                    }
+                                    productBlock = subCanvases.join('<span class="reaction-operator">+</span>');
+                                } else {
+                                    productBlock = makeCanvas(productPart, "re-b");
+                                }
+                                
+                                injection = reactantBlock + '<span class="reaction-arrow">➔</span>' + productBlock;
+                                
+                            } else if (smiles_code.includes("+") && !smiles_code.includes("[") && !smiles_code.includes("]")) {
+                                // Standalone list of molecules separated by a plus (outside reactions)
+                                let items = smiles_code.split("+");
+                                let subCanvases = [];
+                                for(let j=0; j<items.length; j++) {
+                                    subCanvases.push(makeCanvas(items[j], "mo"));
+                                }
+                                injection = subCanvases.join('<span class="reaction-operator">+</span>');
+                            } else {
+                                // Regular standalone single molecule
+                                injection = makeCanvas(smiles_code, "mo");
+                            }
+                            
+                            newHtml += injection + remainingText;
+                        }
+                        paragraph.innerHTML = newHtml;
+                    }
+                });
+                // 3. Dynamically measure, scale and render each canvas node proportionally
+                document.querySelectorAll('canvas[data-inline-smiles]').forEach(function(canvas) {
+                    let code = canvas.getAttribute('data-inline-smiles');
+                    
+                    // Count ring closures (1..9) and heavy atoms (ignoring H, @, brackets)
+                    let ringMatches = code.match(/[1-9]/g);
+                    let ringClosures = ringMatches ? Math.floor(ringMatches.length / 2) : 0;
+                    let cleanAtoms = code.replace(/\[[^\]]*\]/g, 'C').replace(/[^A-Za-z]/g, '');
+                    let atomCount = Math.max(2, cleanAtoms.length);
+
+                    // Scale width and height dynamically for polycyclic / larger molecules
+                    let calculatedWidth = Math.max(60, Math.min(280, atomCount * 11 + 36));
+                    let calculatedHeight = 48;
+                    if (ringClosures >= 2 || atomCount > 12) {
+                        calculatedHeight = Math.max(85, Math.min(165, 48 + ringClosures * 24 + atomCount * 1.8));
+                    } else if (ringClosures === 1 || atomCount > 7) {
+                        calculatedHeight = 68;
+                    }
+
+                    let scaleFactor = 3;
+                    canvas.width = calculatedWidth * scaleFactor;
+                    canvas.height = calculatedHeight * scaleFactor;
+                    
+                    canvas.style.width = calculatedWidth + "px";
+                    canvas.style.height = calculatedHeight + "px";
+                    
+                    let localDrawer = new SmilesDrawer.Drawer({ 
+                        width: calculatedWidth * scaleFactor, 
+                        height: calculatedHeight * scaleFactor, 
+                        bondThickness: 1.2 * scaleFactor, 
+                        fontSizeLarge: 11 * scaleFactor,  
+                        fontSizeSmall: 7 * scaleFactor,
+                        compactNotations: true 
+                    });
+                    
+                    SmilesDrawer.parse(code, function(tree) {
+                        localDrawer.draw(tree, canvas.id, 'light', false);
+                    });
+                });
+
+            }
+        });
+    </script>
+</body>
+</html>

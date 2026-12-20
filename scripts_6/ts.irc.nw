@@ -1,0 +1,46 @@
+Title "TS"
+#nohup mpiexec -np 8 nwchem .nw > .out &
+echo
+start ts.irc 
+
+memory 10000 mb
+
+permanent_dir ./ts
+scratch_dir   ./scr
+
+geometry noautosym
+ C     0.911341     1.309377    -0.005825
+ H     1.216481    -0.003980    -0.483750
+ C     0.904261    -1.315410    -0.006288
+ C    -0.514160    -1.214688    -0.023239
+ C    -1.191542     0.002611     0.128143
+ C    -0.507530     1.216297    -0.022888
+ H     1.349830     2.174595    -0.505289
+ H     1.447495     1.066551     0.912329
+ H     1.441705    -1.075892     0.911994
+ H     1.337938    -2.182981    -0.505885
+ H    -1.093723    -2.051647    -0.411795
+ H    -2.275530     0.005549     0.054186
+ H    -1.082601     2.056536    -0.411014
+end
+
+basis
+ * library 6-31G
+end
+
+dft
+ xc b3lyp
+end
+
+task dft freq
+
+mepgs
+  xyz ts.irc
+  OPTTOL 1e-5
+  stride 0.05
+  maxmep 300
+  MAXITER 100
+end
+
+task dft mepgs ignore
+

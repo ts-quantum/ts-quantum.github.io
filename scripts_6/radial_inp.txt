@@ -1,0 +1,9 @@
+# --- Radial BQ Probe Pattern ---
+--type nics-inp      # Generate the input grids
+--nics_grid radial   # nics grid mode plane
+--qc_target nwchem   # Target computational backend
+-o radial     # Base name for outputs
+## Bq Parameters
+--nics_atoms 2 4 0
+--nics_pts "5 15"
+--padding 0

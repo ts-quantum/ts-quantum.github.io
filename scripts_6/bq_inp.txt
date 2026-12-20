@@ -1,0 +1,7 @@
+# --- ORBVISTA HIGH-THROUGHPUT CONFIGURATION ---
+--type nics-inp       # Generate the input grids
+--nics_grid bq_zmat   # nics grid mode single bq points
+--qc_target nwchem    # Target computational backend
+-o bq_zmat            # Base name for outputs
+## Bq Reference Pts and Parameters
+--zmat_pts="[[4, 5, 3, 1.25000, 60.00000, -0.00000], [4, 5, 3, 1.90000, 70.00000, -50.00000], [4, 5, 3, 1.90000, 65.00000, 45.00000]]"

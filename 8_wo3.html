@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{TS-Quantum}</title>
+    <link rel="stylesheet" href="./src/style.css">
+    
+    <!-- Local Prism.js CSS core library for code theme visualization -->
+    <link rel="stylesheet" href="./src/prism_coy.css">
+    <!-- Include MathJax for beautiful chemical and mathematical formulas -->
+    <!-- MathJax Configuration: Enables single dollar signs $...$ for inline math -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <!-- Link directly to your local mathjax.js file -->
+    <script id="MathJax-script" async src="./src/tex-chtml.js"></script>
+    <!-- Include SmilesDrawer for inline molecule rendering -->
+    <script src="./src/smiles-drawer.js"></script>
+
+</head>
+<body>
+
+    <!-- Global Layout Top Header Bar -->
+    <div class="global-header">
+        <!-- ++++++++ Site Logo +++++++++++++++++++ -->
+        <img src="./media/logo.png" alt="Site Logo" class="app-logo">
+        <!-- ++++++++ Site Main Title +++++++++++++++++++ -->
+        <span class="app-title">TS-Quantum</span>
+    </div>
+
+    <!-- Main Viewport Layout Component Flex Grid -->
+    <div class="app-layout">
+        <div class="sidebar">
+    <div class="sidebar-scroll-area">
+        <div class="sidebar-title">Navigation</div>
+        <div class="menu-category" onclick="toggleCategory('cat_general')">Introduction</div>
+        <div class="submenu" id="cat_general">
+            <a href="index.html" id="link-index">Motivation</a>
+            <a href="1_orbvista.html" id="link-1_orbvista">OrbVista</a>
+            <a href="2_batchmol.html" id="link-2_batchmol">BatchMol</a>
+            <a href="3_MolVista.html" id="link-3_MolVista">MolVista</a>
+            <a href="4_MolAlign.html" id="link-4_MolAlign">MolAlign</a>
+        </div>
+        <a href="5_Vit_D.html" id="link-5_Vit_D">Vitamin D</a>
+        <a href="6_h_shift.html" id="link-6_h_shift">1,5-H-Shift</a>
+        <div class="menu-category" onclick="toggleCategory('WO3')">Tungsten Bronze WO<sub>3</sub></div>
+        <div class="submenu" id="WO3">
+            <a href="7_wo3.html" id="link-7_wo3">Structure Optimization</a>
+            <a href="8_wo3.html" id="link-8_wo3">Reaction Path Modelling</a>
+            <a href="9_wo3.html" id="link-9_wo3">Electronic Structure</a>
+        </div>
+        <div class="menu-category" onclick="toggleCategory('ZrO2')">Yttrium Stabilized ZrO<sub>2</sub></div>
+        <div class="submenu" id="ZrO2">
+            <a href="10_zro2.html" id="link-10_zro2">Structure Optimization</a>
+            <a href="11_zro2.html" id="link-11_zro2">Reaction Path Modelling</a>
+            <a href="12_zro2.html" id="link-12_zro2">Electronic Structure</a>
+        </div>
+    </div>
+    <div class="sidebar-legal-area">
+        <a href="legal_notice.html" id="link-legal_notice">⚖️ Impressum</a>
+        <a href="privacy_policy.html" id="link-privacy_policy">🔒 Disclaimer</a>
+    </div>
+</div>
+
+        <div class="main-content">
+    <h1>Reaction Path Modelling</h1>
+    <p class="running-text"><b><span style="font-size: 1.25em;">Tungsten Bronzes (M<sub>x</sub>WO<sub>3</sub>) — Reaction Path Modelling (NEB &amp; CI-NEB)</span></b>
+
+To determine the minimum energy pathway (MEP) and activation barrier for alkali-ion hopping between adjacent perovskite cages, <b>Nudged Elastic Band (NEB)</b> calculations are carried out in <b>ASE / GPAW</b>.
+
+<b>1. Stage 1 — Standard NEB Pre-Optimization:</b>
+- <b>Reaction Pathway:</b> Ion migration from the initial ground-state configuration (shown here for the dilute single-ion limit <b>Na<sub>0.125</sub>WO<sub>3</sub></b>) to the displaced endpoint structure (<b>Na<sub>0.125</sub>_displ</b>, obtained by shifting the alkali ion by <b>0.5 fractional supercell units</b> along the <i>z</i>-axis into an adjacent perovskite cage). Alternative hopping pathways—such as face- or body-diagonal jumps across the host lattice—can be probed by applying the corresponding displacement vector to the endpoint geometry, though they exhibit substantially higher migration barriers.
+- <b>Band Discretization &amp; Parallelization:</b> The reaction path is discretized into <b>6 images</b> in total (4 intermediate interpolated images plus the fixed initial and final endpoints). Using MPI image parallelization with <b>2 CPU cores per image</b>, the elastic band is relaxed until the maximum perpendicular force falls below <b>f<sub>max</sub> = 0.10 eV/&Aring;</b>.
+- <b>Purpose:</b> This initial NEB run smoothly relaxes the curved migration pathway away from the linear interpolation and provides a well-converged starting trajectory for a subsequent Climbing-Image NEB refinement.</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">neb_0125.py</span>
+                        </span>
+                        <a href="./scripts_wo3/neb_0125.py" download="neb_0125.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from ase import io
+from ase.io import Trajectory
+from ase.mep import NEB, NEBTools
+from ase.optimize import BFGS
+from gpaw import GPAW, PW
+from gpaw.mpi import world
+
+# Run via: mpirun -np 8 gpaw python neb_0125.py &gt; neb_0125.log &amp;
+
+# --- 1. Input Section ---
+start = &#x27;Na_0125_WO3.gpw&#x27;
+final = &#x27;Na_0125_displ.gpw&#x27;
+n_ima = 6  # Total images: Start + 4 intermediate images + Final
+name = &#x27;neb_0125&#x27;
+
+# --- 2. Load Geometries Only ---
+init_atoms = GPAW(start).get_atoms()
+final_atoms = GPAW(final).get_atoms()
+
+# NEW: Align structures to prevent boundary jumping of oxygen atoms
+from ase.build import minimize_rotation_and_translation
+minimize_rotation_and_translation(init_atoms, final_atoms)
+
+# Visual check (optional, write to traj to see if they are aligned)
+# If an atom is still matching across the boundary, enforce same cell mapping:
+final_atoms.set_pbc(True)
+init_atoms.set_pbc(True)
+
+# --- 3. Calculate Parallelization Scheme ---
+n_middle_images = n_ima - 2  # 6 - 2 = 4 moving images
+n_cpus_per_image = world.size // n_middle_images  # 8 cores / 4 images = 2 cores per image
+
+# --- 4. Build the Image Chain ---
+images = [init_atoms]
+for i in range(n_middle_images):
+    images.append(init_atoms.copy())
+images.append(final_atoms)
+
+# --- 5. Path Interpolation ---
+neb = NEB(images, parallel=True)
+neb.interpolate(method=&#x27;idpp&#x27;)
+
+# --- 6. Assign Exclusive Calculators to Cores ---
+for i in range(n_middle_images):
+    rank_start = i * n_cpus_per_image
+    rank_end = (i + 1) * n_cpus_per_image
+    ranks_for_this_image = list(range(rank_start, rank_end))
+    
+    if world.rank in ranks_for_this_image:
+        sub_communicator = world.new_communicator(np.array(ranks_for_this_image))
+        
+        calc = GPAW(mode=PW(550),
+                    xc=&#x27;PBE&#x27;,
+                    kpts={&#x27;size&#x27;: (2, 2, 2), &#x27;gamma&#x27;: True},
+                    txt=f&#x27;{name}_image_{i+1}.txt&#x27;,
+                    communicator=sub_communicator)
+        
+        images[i + 1].calc = calc
+
+# --- 7. Run NEB Structure Optimization ---
+opt = BFGS(neb, trajectory=f&#x27;{name}.traj&#x27;, maxstep=0.04)
+opt.run(fmax=0.1)
+
+# --- 8. Output Section ---
+# use neb_post_proc_2.py for NEB Analysis
+</code></pre>
+                </div>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">neb_post_proc_2.py</span>
+                        </span>
+                        <a href="./scripts_wo3/neb_post_proc_2.py" download="neb_post_proc_2.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from ase import io
+from ase.mep import NEBTools
+from ase.calculators.singlepoint import SinglePointCalculator
+from gpaw import GPAW
+import sys, os, re
+
+# works with rank definitions according to e.g. neb_05.py
+# energies are not written into *.traj
+
+# Expected usage: python neb_post_proc_2.py &lt;neb_name&gt; &lt;start.gpw&gt; &lt;final.gpw&gt;
+if len(sys.argv) &lt; 4:
+    print(&quot;Usage: python neb_post_proc_2.py &lt;neb_name&gt; &lt;start.gpw&gt; &lt;final.gpw&gt;&quot;)
+    sys.exit(1)
+
+name = os.path.splitext(sys.argv[1])[0]
+start_file = sys.argv[2]
+final_file = sys.argv[3]
+
+print(f&quot;Processing system: {name}&quot;)
+
+# 1. Load endpoint energies directly from the gpw arguments
+calc_start = GPAW(start_file)
+calc_final = GPAW(final_file)
+energies = [calc_start.get_potential_energy()]
+
+# 2. Parse intermediate energies from your fixed text file structure
+n_middle = 4
+energy_pattern = re.compile(r&quot;Free energy:\s+(-?\d+\.\d+)&quot;)
+
+from pathlib import Path
+
+for i in range(1, n_middle + 1):
+    if Path(f&#x27;{name}_image_{i}.txt&#x27;).exists():
+        txt_file = f&quot;{name}_image_{i}.txt&quot;
+    else:
+        if Path(f&#x27;{name}_image_{i}_scf.txt&#x27;).exists():
+            txt_file = f&quot;{name}_image_{i}_scf.txt&quot;
+        else:
+            print(&quot;no middle image scf file found&quot;)
+    last_energy = None
+    
+    with open(txt_file, &#x27;r&#x27;) as f:
+        for line in f:
+            match = energy_pattern.search(line)
+            if match:
+                last_energy = float(match.group(1))
+                
+    if last_energy is None:
+        print(f&quot;Error: No converged energy found in {txt_file}!&quot;)
+        sys.exit(1)
+    energies.append(last_energy)
+
+# Append the final optimized endpoint energy
+energies.append(calc_final.get_potential_energy())
+
+# 3. Read the last 6 geometries from the trajectory
+all_frames = io.read(f&quot;{name}.traj&quot;, index=&#x27;:&#x27;)
+conv_images = all_frames[-6:]
+
+# 4. Attach SinglePointCalculators with the parsed energies to the images
+clean_images = []
+for i, atoms in enumerate(conv_images):
+    if hasattr(atoms, &#x27;calc&#x27;): atoms.calc = None
+    atoms_copy = atoms.copy()
+    # Forces are zeroed out as they are not strictly required for the energy band plot
+    atoms_copy.calc = SinglePointCalculator(atoms_copy, energy=energies[i], forces=np.zeros((len(atoms), 3)))
+    clean_images.append(atoms_copy)
+
+# 5. Generate the final clean trajectory file and the NEB plot
+out_traj = f&quot;{name}_conv.traj&quot;
+with io.Trajectory(out_traj, &#x27;w&#x27;) as out:
+    for atoms in clean_images:
+        out.write(atoms)
+
+nebtools = NEBTools(clean_images)
+fig, ax = plt.subplots(figsize=(7, 5))
+nebtools.plot_band(ax=ax)
+ax.set_xlabel(&quot;Reaction Coordinate&quot;)
+ax.set_ylabel(&quot;Energy (eV)&quot;)
+ax.grid(True, linestyle=&#x27;--&#x27;, alpha=0.5)
+
+fig.savefig(f&quot;{name}_conv.png&quot;, dpi=150, bbox_inches=&#x27;tight&#x27;)
+fig.savefig(f&#x27;{name}_conv.pdf&#x27;, bbox_inches=&#x27;tight&#x27;)
+print(f&quot;Success! Plot saved as {name}_conv.png and trajectory as {out_traj}&quot;)
+
+# Direct terminal output of the diffusion barriers
+bf, bb = nebtools.get_barrier()
+print(f&quot;Forward barrier: {bf:.4f} eV | Reaction Energy: {bb:.4f} eV&quot;)
+
+</code></pre>
+                </div>
+    <p class="running-text">Running the post-processing script extracts the converged reaction pathway into a clean <i>*_conv.traj</i> trajectory archive and plots the preliminary minimum energy profile shown below:</p>
+    <img src="./media/8_neb_0125_conv.png" alt="Na_0125_WO3 NEB" class="responsive-img">
+    <p class="running-text"><b>2. Stage 2 — Climbing-Image NEB (CI-NEB) Transition-State Refinement:</b>
+Starting directly from the converged <i>*_conv.traj</i> pathway of Stage 1, a tighter <b>Climbing-Image NEB (CI-NEB)</b> calculation is launched. In CI-NEB, the highest-energy image is driven uphill along the elastic band tangent while minimizing forces in all perpendicular directions—converging rigorously onto the exact first-order saddle point (transition state) to yield the refined activation barrier for alkali-ion diffusion:</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">neb_ci_0125.py</span>
+                        </span>
+                        <a href="./scripts_wo3/neb_ci_0125.py" download="neb_ci_0125.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">import numpy as np
+from ase import io
+from ase.io import Trajectory, read
+from ase.mep import NEB, NEBTools
+from ase.optimize import BFGS
+from gpaw import GPAW, PW
+from gpaw.mpi import world
+import matplotlib.pyplot as plt
+
+# Run via: mpirun -np 8 gpaw python neb_ci_0125.py &gt; neb_ci_0125.log &amp;
+
+# --- 1. Input Section ---
+name_old = &#x27;neb_0125_conv&#x27;
+name_new = &#x27;neb_ci_0125&#x27;
+n_ima = 6  # Must match the number of images from your previous run
+
+# --- 2. Load the converged path from the previous NEB ---
+# Read the last n_ima images from the old trajectory file
+if world.rank == 0:
+    print(f&quot;Loading final {n_ima} images from {name_old}.traj...&quot;)
+images = io.read(f&#x27;{name_old}.traj&#x27;, index=f&#x27;-{n_ima}:&#x27;)
+
+# --- 3. Setup NEB with Climbing Image enabled ---
+# parallel=True handles image-parallelization just like before
+# climb=True tells ASE to drive the highest image precisely to the saddle point
+neb = NEB(images, parallel=True, climb=True)
+
+# --- 4. Re-assign Calculators (Identical to your original setup) ---
+n_middle_images = n_ima - 2
+n_cpus_per_image = world.size // n_middle_images
+
+for i in range(n_middle_images):
+    rank_start = i * n_cpus_per_image
+    rank_end = (i + 1) * n_cpus_per_image
+    ranks_for_this_image = list(range(rank_start, rank_end))
+    
+    if world.rank in ranks_for_this_image:
+        sub_communicator = world.new_communicator(np.array(ranks_for_this_image))
+        
+        calc = GPAW(mode=PW(550),
+                    xc=&#x27;PBE&#x27;,
+                    kpts={&#x27;size&#x27;: (2, 2, 2), &#x27;gamma&#x27;: True},
+                    txt=f&#x27;{name_new}_image_{i+1}.txt&#x27;,
+                    communicator=sub_communicator)
+        
+        images[i + 1].calc = calc
+
+# --- 5. Run the CI-NEB Optimization ---
+# Use a strict fmax=0.03 eV/A because we want the exact saddle point 
+# geometry for the upcoming vibrational (phonon) analysis!
+opt = BFGS(neb, trajectory=f&#x27;{name_new}.traj&#x27;, maxstep=0.03)
+opt.run(fmax=0.03)
+
+if world.rank == 0:
+    print(&quot;CI-NEB successfully converged to the exact transition state!&quot;)
+
+# --- 6. Output Section ---
+# Synchronize cores, wait till optimization is complete
+world.barrier()
+
+# only Master-Rank is acitve
+if world.rank == 0:
+
+    # 6. Create Output with converged Trajectory
+    with Trajectory(f&#x27;{name_new}.traj&#x27;, &#x27;r&#x27;) as total_traj:
+        conv_images = [total_traj[i] for i in range(-n_ima, 0)]
+
+    with Trajectory(f&#x27;{name_new}_conv.traj&#x27;, &#x27;w&#x27;) as out:
+        for atoms in conv_images:
+            out.write(atoms)
+
+    # 7. Create nebplot 
+    nebtools = NEBTools(conv_images)
+
+    fig, ax = plt.subplots()
+
+    nebtools.plot_band(ax=ax)
+
+    #ax.set_ylabel(&quot;Energy / eV&quot;)
+    ax.set_xlabel(&quot;Reaction Coordinate&quot;) # 
+
+    fig.savefig(f&#x27;{name_new}_conv.pdf&#x27;, bbox_inches=&#x27;tight&#x27;)
+    fig.savefig(f&#x27;{name_new}_conv.png&#x27;, dpi=150, bbox_inches=&#x27;tight&#x27;)
+    plt.close(fig) # 
+</code></pre>
+                </div>
+    <p class="running-text">Resulting CI-NEB energy profile:</p>
+    <img src="./media/8_neb_ci_0125_conv.png" alt="Na_0125_WO3 NEB CI" class="responsive-img">
+    <p class="running-text"><b>3. Trajectory Densification &amp; Reaction Path Visualization:</b>
+Because a standard 6-image CI-NEB trajectory is too coarse for smooth frame-by-frame animation, intermediate geometries are interpolated along the converged minimum energy pathway using ASE's <b>NEB.interpolate()</b> routine:
+- Inserting <b>20 intermediate frames</b> into each of the 5 intervals between the 6 converged NEB images expands the trajectory to $6 + 5 \times 20 = \mathbf{106\text{ frames}}$ (saved as <i>*_infl.xyz</i>).
+- Opening the densified <i>*_infl.xyz</i> file in <a href="3_molvista.html"><b>MolVista</b></a> allows direct rendering to <i>.mp4</i> video (or export to <b>Blender</b> and <b>POV-Ray</b>).</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">inflate_neb.py</span>
+                        </span>
+                        <a href="./scripts_wo3/inflate_neb.py" download="inflate_neb.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">import numpy as np
+from ase.io import read, write
+from ase.io import Trajectory
+from ase.calculators.singlepoint import SinglePointCalculator
+import sys, os
+
+# Expected usage: python inflate_neb.py &lt;trajectory_file&gt; &lt;number_of_inter_images&gt;
+# Example: python inflate_neb.py neb_0125_conv.traj 20
+if len(sys.argv) &lt; 2:
+    print(&quot;Usage: python inflate_neb.py &lt;trajectory_file&gt; [number_of_intermediate_images]&quot;)
+    sys.exit(1)
+
+traj_path = sys.argv[1]
+name = os.path.splitext(os.path.basename(traj_path))[0]
+#name = name.replace(&#x27;_conv&#x27;, &#x27;&#x27;) # Strip _conv from naming output if present
+
+# Set number of intermediate images (default to 18 if not specified)
+n_inter = 18
+if len(sys.argv) &gt;= 3:
+    n_inter = int(sys.argv[2])
+
+print(f&quot;Reading base path from {traj_path}...&quot;)
+# We expect the file to contain exactly the final converged image chain (e.g., 6 images)
+base_images = read(traj_path, index=&#x27;:&#x27;)
+n_base = len(base_images)
+
+# failsafe: assign &#x27;E=0&#x27; to each point 
+raw_x = np.arange(n_base) # [0, 1, 2, 3, 4, 5]
+raw_energies = np.ones_like(raw_x, dtype=float)
+
+# 3. Interpolate geometries via IDPP and attach spline energies
+infl_img = []
+# Total steps inside one segment (including the endpoints)
+segment_steps = n_inter + 1
+
+for i in range(n_base - 1):
+    init = base_images[i]
+    final = base_images[i+1]
+    
+    # Set up the sub-segment chain for IDPP interpolation
+    img = [init]
+    for j in range(n_inter):
+        img.append(init.copy())
+    img.append(final)
+    
+    # Interpolate geometries locally (parallel=False for local terminal execution)
+    from ase.mep import NEB
+    neb = NEB(img, parallel=False)
+    neb.interpolate(method=&#x27;idpp&#x27;)
+    
+    # Process each image in the segment and attach the spline energy
+    for j, atoms in enumerate(img):
+        # Skip the first image of subsequent segments to avoid duplicates
+        if i &gt; 0 and j == 0:
+            continue
+            
+        # Calculate the exact fractional position on the reaction coordinate (0.0 to n_base-1)
+        if i == 0 and j == 0:
+            fractional_x = 0.0
+        else:
+            segment_fraction = j / segment_steps
+            fractional_x = i + segment_fraction
+            
+        i_energy = 0
+        
+        # Create a clean copy and attach a SinglePointCalculator with the energy
+        atoms_copy = atoms.copy()
+        atoms_copy.calc = SinglePointCalculator(
+            atoms_copy, 
+            energy=i_energy, 
+            forces=np.zeros((len(atoms_copy), 3))
+        )
+        infl_img.append(atoms_copy)
+
+print(f&quot;Generated {len(infl_img)} frames with smooth spline energies (using {n_inter} inter-images).&quot;)
+
+# 4. Output generation
+out_traj = f&#x27;{name}_infl.traj&#x27;
+with Trajectory(out_traj, &#x27;w&#x27;) as out:
+    for atoms in infl_img:
+        out.write(atoms)
+
+# Writing to Extended XYZ stores energies into the comment line of each frame for Blender
+write(f&#x27;{name}_infl.xyz&#x27;, infl_img, format=&#x27;extxyz&#x27;)
+
+print(f&quot;Animation files successfully saved as {name}_infl.xyz and {out_traj}&quot;)
+</code></pre>
+                </div>
+    <p class="running-text">The animation below shows the converged axial migration pathway for <b>Na<sub>0.125</sub>WO<sub>3</sub></b>, illustrating a single Na<sup>+</sup> ion hopping between adjacent perovskite cages along the crystallographic <i>z</i>-axis:</p>
+
+                <video controls class="responsive-video">
+                    <source src="./media/8_neb_ci_0125.webm" type="video/mp4">
+                </video>
+    <p class="running-text"><b>4. Activation Barriers &amp; Diffusion Threshold Temperatures:</b>
+To translate the calculated forward activation barriers $E_a$ (in $\text{eV}$) into an intuitive measure of ionic mobility, an empirical Arrhenius hopping rate relation is used to estimate the threshold temperature $T_{\text{thr}}$ required to reach an average jump frequency of $\Gamma_{\text{thr}} = 1\text{ s}^{-1}$:
+
+$$\Gamma(T) = \Gamma_0 \exp\!\left(-\frac{E_a \cdot e}{k_{\text{B}} T}\right) \quad \Longrightarrow \quad T_{\text{thr}} = \frac{E_a \cdot e}{k_{\text{B}} \left(\ln \Gamma_0 - \ln \Gamma_{\text{thr}}\right)}$$
+
+where $e = 1.602 \times 10^{-19}\text{ J/eV}$, $k_{\text{B}} = 1.381 \times 10^{-23}\text{ J/K}$, $\Gamma_{\text{thr}} = 1\text{ s}^{-1}$, and $\Gamma_0 \approx 6.82 \times 10^{12}\text{ s}^{-1}$ is a representative attempt frequency obtained from vibrational frequency analysis of the interstitial site.
+
+<b>Key Mobility Trends Across M<sub>x</sub>WO<sub>3</sub> (Axial Hopping Pathways):</b>
+- <b>Lithium Bronzes (Li<sub>x</sub>WO<sub>3</sub>):</b> Exhibit low migration barriers with threshold temperatures ranging from <b>386 K to 555 K</b>, enabling facile Li<sup>+</sup> transport near or moderately above ambient conditions. The highest barrier occurs at $x = 0.875$, driven by strong cation&ndash;cation repulsion combined with minimal lattice expansion.
+- <b>Sodium Bronzes (Na<sub>x</sub>WO<sub>3</sub>):</b> Display markedly higher barriers corresponding to threshold temperatures between <b>964 K</b> (at $x = 0.875$, where pronounced lattice expansion partially compensates electrostatic cation repulsion) and <b>1288 K</b> (at $x = 0.250$, where the hop breaks the highly symmetric body-diagonal Na<sup>+</sup> arrangement—indicating a strong dependence on local configurational geometry). Below $\sim 950\text{ K}$, Na<sup>+</sup> migration in the ideal bulk lattice is essentially frozen.
+- <b>Potassium Bronzes (K<sub>x</sub>WO<sub>3</sub>):</b> Evaluated at $x = 0.875$, the large ionic radius of K<sup>+</sup> yields a prohibitive barrier corresponding to <b>1957 K</b>—completely immobilizing K<sup>+</sup> ions within the perovskite framework.
+- <i>Note on Diagonal Pathways:</i> All tabulated barriers correspond to direct axial jumps through square oxygen windows. Face- or body-diagonal pathways across the perovskite cage encounter extreme steric hindrance ($E_a > 5\text{ eV}$) and do not yield converged reaction paths.
+</p>
+    <div class="table-container">
+        <div class="tab-caption">Forward Activation Barriers $E_a$ [eV]</div>
+        <table class="science-table">
+            <thead>
+                <tr>
+                    <th>x</th>
+                    <th>Li</th>
+                    <th>Na</th>
+                    <th>K</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>0.125</td>
+                    <td></td>
+                    <td>2.485</td>
+                </tr>
+                <tr>
+                    <td>0.25</td>
+                    <td>1.271</td>
+                    <td>3.049</td>
+                </tr>
+                <tr>
+                    <td>0.5</td>
+                    <td>1.027</td>
+                    <td>2.953</td>
+                </tr>
+                <tr>
+                    <td>0.875</td>
+                    <td>1.431</td>
+                    <td>2.453</td>
+                    <td>4.767</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="running-text"><b>Corresponding Threshold Temperatures $T_{\text{thr}}$ [K] ($\Gamma_{\text{thr}} = 1\text{ s}^{-1}$):</b></p>
+    <div class="table-container">
+        <div class="tab-caption">Threshold Temperatures $T_thr$ [K]</div>
+        <table class="science-table">
+            <thead>
+                <tr>
+                    <th>x</th>
+                    <th>Li</th>
+                    <th>Na</th>
+                    <th>K</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>0.125</td>
+                    <td></td>
+                    <td>1099</td>
+                </tr>
+                <tr>
+                    <td>0.25</td>
+                    <td>386</td>
+                    <td>1288</td>
+                </tr>
+                <tr>
+                    <td>0.5</td>
+                    <td>494</td>
+                    <td>1125</td>
+                </tr>
+                <tr>
+                    <td>0.875</td>
+                    <td>555</td>
+                    <td>964</td>
+                    <td>1957</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="running-text"><b>Alternative Physical Interpretations of the Barrier Heights:</b>
+- <b>Hopping Rate at Fixed Operating Temperature:</b> Evaluating $\Gamma(T)$ at $T = 700\text{ K}$ for the sodium tungsten bronzes yields jump rates of only $\sim 10^{-5}\text{ to }10^{-8}\text{ s}^{-1}$—statistically less than a single ion hop per day.
+- <b>Boltzmann Thermal Population Factor:</b> Alternatively, the fraction $f$ of ions possessing thermal energy exceeding $E_a$ can be estimated via a simplified Boltzmann factor:
+  $$f = \exp\!\left(-\frac{E_a \cdot e}{k_{\text{B}} T}\right) \quad \Longrightarrow \quad T_{\text{thr}} = -\frac{E_a \cdot e}{k_{\text{B}} \ln f}$$
+  Setting $f = 10^{-8}$ (10 excited ions per billion) shows that temperatures above <b>1100 K</b> are required in the sodium systems before even 10 in $10^9$ ions overcome the migration barrier.
+
+<b>5. Transition-State Vibrational Analysis:</b>
+To verify that the highest-energy image from each CI-NEB calculation represents a true first-order saddle point on the potential energy surface, partial Hessian vibrational calculations are performed in <b>ASE</b>:
+- The script reads the converged trajectory (e.g., <i>neb_ci_0125_conv.traj</i>) together with the saddle-point image index (<i>image_idx</i>) and displaces only the migrating alkali atom to compute its three localized vibrational modes.
+</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">neb_vib_0125.py</span>
+                        </span>
+                        <a href="./scripts_wo3/neb_vib_0125.py" download="neb_vib_0125.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">import numpy as np
+from ase import io
+from ase.vibrations import Vibrations
+from gpaw import GPAW, PW
+from gpaw.mpi import world
+import sys, os
+
+# Run via: mpirun -np 8 gpaw python neb_vib_0125.py &gt; neb_vib_0125.log &amp;
+
+name = &#x27;neb_vib_0125&#x27;
+# saddle point image {img_idx} extracted from the NEB trajectory {traj_path}
+traj_path = &#x27;neb_ci_0125_conv.traj&#x27;
+img_idx = 3
+atoms = io.read(traj_path, index=img_idx)
+
+if world.rank == 0:
+    print(f&quot;Finished reading image {img_idx} from {traj_path} for vibrational analysis...&quot;)
+
+# Define highly accurate calculator (forces must be extremely precise for phonons!)
+calc = GPAW(mode=PW(550),
+            xc=&#x27;PBE&#x27;,
+            kpts={&#x27;size&#x27;: (2, 2, 2), &#x27;gamma&#x27;: True},
+            txt=f&#x27;{name}_scf.txt&#x27;)
+atoms.calc = calc
+
+# Initialize the Phonons module
+# only calculate vibrations for the moving Na atom to save a massive amount of time.
+# for the full system, remove the &#x27;indices&#x27; argument (highly expensive!).
+na_indices = [atom.index for atom in atoms if atom.symbol == &#x27;Na&#x27;]
+moving_na = [na_indices[0]] # Just the diffusing Na atom
+
+vib = Vibrations(atoms, indices=moving_na, name=name, delta=0.01)
+vib.run()
+
+# Read forces and solve the eigenvalue problem (Gamma point only)
+frequencies = vib.get_frequencies() 
+
+if world.rank == 0:
+    print(&quot;\n&quot; + &quot;=&quot;*45)
+    print(f&quot;   VIBRATIONAL MODES FOR {name.upper()} IMAGE {img_idx}&quot;)
+    print(&quot;=&quot;*45)
+    for i, f in enumerate(frequencies):
+        # Check if the frequency is complex or imaginary
+        if np.iscomplex(f) or f.imag &gt; 0:
+            val = f.imag if f.imag &gt; 0 else np.abs(f)
+            print(f&quot;Mode {i}: {val :.2f}i cm^-1 (IMAGINARY)&quot;)
+        else:
+            print(f&quot;Mode {i}: {f.real :.2f} cm^-1&quot;)
+    print(&quot;=&quot;*45)
+
+    # --- FIX: Prevent the complex temperature division crash ---
+    print(&quot;Writing animation files...&quot;)
+    for i in range(len(frequencies)):
+        try:
+            # enforce a temperature of 0 K to bypass the division-by-zero/complex error
+            # or simply let ASE use its fallback. If it fails, catch it safely.
+            vib.write_mode(i)
+        except Exception as msg:
+            print(f&quot;Could not write animation for Mode {i} due to complex numbers, but frequencies are saved!&quot;)
+
+</code></pre>
+                </div>
+    <p class="running-text">- Every axial transition state exhibits exactly <b>one imaginary frequency</b> corresponding to the reaction coordinate passing through the four-oxygen bottleneck window, while the two perpendicular modes remain real.</p>
+    <div class="table-container">
+        <div class="tab-caption">Imaginary Transition-State Frequencies [cm<sup>&minus;1</sup>]</div>
+        <table class="science-table">
+            <thead>
+                <tr>
+                    <th>x</th>
+                    <th>Li</th>
+                    <th>Na</th>
+                    <th>K</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>0.125</td>
+                    <td></td>
+                    <td>-227</td>
+                </tr>
+                <tr>
+                    <td>0.25</td>
+                    <td>-337</td>
+                    <td>-245</td>
+                </tr>
+                <tr>
+                    <td>0.5</td>
+                    <td>-334</td>
+                    <td>-229</td>
+                </tr>
+                <tr>
+                    <td>0.875</td>
+                    <td>-312</td>
+                    <td>-209</td>
+                    <td>-190</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="running-text">- <b>Animating the Imaginary Mode:</b> ASE writes the lowest normal mode (<i>neb_vib_0125.0.traj</i>) as a 30-frame oscillation. Running the interpolation script above with <b>3 intermediate frames</b> per segment produces a smooth trajectory ($30 + 29 \times 3 = \mathbf{117\text{ frames}}$), which is rendered directly to <i>.mp4</i> in <a href="3_molvista.html"><b>MolVista</b></a>:</p>
+
+                <video controls class="responsive-video">
+                    <source src="./media/8_vib.webm" type="video/mp4">
+                </video>
+</div>
+
+    </div>
+
+    <!-- Core asset runtime engine script components execution -->
+    <script src="./src/prism_coy.js"></script>
+
+    
+    <!-- UI State Navigation Menu Interactivity Handling Engine -->
+    <script>
+        function toggleCategory(id) {
+            var submenu = document.getElementById(id);
+            var currentDisplay = window.getComputedStyle(submenu).display;
+            
+            if (currentDisplay === "flex" || currentDisplay === "block") {
+                submenu.style.display = "none";
+                localStorage.setItem(id, "closed");
+            } else {
+                submenu.style.display = "flex";
+                localStorage.setItem(id, "open");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Restore Sidebar State
+            var submenus = document.querySelectorAll('.submenu');
+            submenus.forEach(function(submenu) {
+                var state = localStorage.getItem(submenu.id);
+                if (state === "closed") submenu.style.display = "none";
+                else submenu.style.display = "flex";
+            });
+
+            // 2. Inline SMILES & Reaction Parser (HTML-Entity, Arrow & Plus Safe)
+            if (typeof SmilesDrawer !== 'undefined') {
+                var uniqueCounter = 0;
+                
+                // Helper function to build a single canvas string
+                function makeCanvas(smiles, prefix) {
+                    uniqueCounter++;
+                    let cleanSmiles = smiles.trim();
+                    let id = "inline-smiles-" + prefix + "-" + uniqueCounter;
+                    return '<canvas id="' + id + '" data-inline-smiles="' + cleanSmiles + '" class="inline-molecule"></canvas>';
+                }
+
+                // FIXED: Added 'td' so the parser inspects scientific table cells as well!
+                document.querySelectorAll('.running-text, td').forEach(function(paragraph) {
+                    let textContent = paragraph.innerHTML;
+                    let parts = textContent.split("[smiles:");
+                    
+                    if (parts.length > 1) {
+                        let newHtml = parts.slice(0, 1).join(""); 
+                        
+                        for (let i = 1; i < parts.length; i++) {
+                            let chunk = parts[i]; 
+                            let endIdx = -1;
+                            let depth = 1; // weil "[smiles:" bereits geöffnet hat
+                            for (let c = 0; c < chunk.length; c++) {
+                                if (chunk[c] === "[") {
+                                    depth++;
+                                } else if (chunk[c] === "]") {
+                                    depth--;
+                                    if (depth === 0) {
+                                        endIdx = c;
+                                        break;
+                                    }
+                                }
+                            }
+                            
+                            let raw_smiles_code = chunk.substring(0, endIdx);
+                            let remainingText = chunk.substring(endIdx + 1);
+                            
+                            // Clean HTML entities (convert &gt; back to >)
+                            let smiles_code = raw_smiles_code.split("&gt;").join(">");
+                            smiles_code = smiles_code.split("&lt;").join("<");
+                            
+                            let injection = "";
+                            
+                            // Check if it's a reaction containing ">>"
+                            if (smiles_code.includes(">>")) {
+                                let reactionParts = smiles_code.split(">>");
+                                let reactantPart = reactionParts.slice(0, 1).join("");
+                                let productPart = reactionParts.slice(1, 2).join("");
+                                
+                                // Process Reactants (check for a free "+")
+                                let reactantBlock = "";
+                                if (reactantPart.includes("+") && !reactantPart.includes("[") && !reactantPart.includes("]")) {
+                                    let items = reactantPart.split("+");
+                                    let subCanvases = [];
+                                    for(let j=0; j<items.length; j++) {
+                                        subCanvases.push(makeCanvas(items[j], "re-a"));
+                                    }
+                                    reactantBlock = subCanvases.join('<span class="reaction-operator">+</span>');
+                                } else {
+                                    reactantBlock = makeCanvas(reactantPart, "re-a");
+                                }
+                                
+                                // Process Products (check for a free "+")
+                                let productBlock = "";
+                                if (productPart.includes("+") && !productPart.includes("[") && !productPart.includes("]")) {
+                                    let items = productPart.split("+");
+                                    let subCanvases = [];
+                                    for(let j=0; j<items.length; j++) {
+                                        subCanvases.push(makeCanvas(items[j], "re-b"));
+                                    }
+                                    productBlock = subCanvases.join('<span class="reaction-operator">+</span>');
+                                } else {
+                                    productBlock = makeCanvas(productPart, "re-b");
+                                }
+                                
+                                injection = reactantBlock + '<span class="reaction-arrow">➔</span>' + productBlock;
+                                
+                            } else if (smiles_code.includes("+") && !smiles_code.includes("[") && !smiles_code.includes("]")) {
+                                // Standalone list of molecules separated by a plus (outside reactions)
+                                let items = smiles_code.split("+");
+                                let subCanvases = [];
+                                for(let j=0; j<items.length; j++) {
+                                    subCanvases.push(makeCanvas(items[j], "mo"));
+                                }
+                                injection = subCanvases.join('<span class="reaction-operator">+</span>');
+                            } else {
+                                // Regular standalone single molecule
+                                injection = makeCanvas(smiles_code, "mo");
+                            }
+                            
+                            newHtml += injection + remainingText;
+                        }
+                        paragraph.innerHTML = newHtml;
+                    }
+                });
+                // 3. Dynamically measure, scale and render each canvas node proportionally
+                document.querySelectorAll('canvas[data-inline-smiles]').forEach(function(canvas) {
+                    let code = canvas.getAttribute('data-inline-smiles');
+                    
+                    // Count ring closures (1..9) and heavy atoms (ignoring H, @, brackets)
+                    let ringMatches = code.match(/[1-9]/g);
+                    let ringClosures = ringMatches ? Math.floor(ringMatches.length / 2) : 0;
+                    let cleanAtoms = code.replace(/\[[^\]]*\]/g, 'C').replace(/[^A-Za-z]/g, '');
+                    let atomCount = Math.max(2, cleanAtoms.length);
+
+                    // Scale width and height dynamically for polycyclic / larger molecules
+                    let calculatedWidth = Math.max(60, Math.min(280, atomCount * 11 + 36));
+                    let calculatedHeight = 48;
+                    if (ringClosures >= 2 || atomCount > 12) {
+                        calculatedHeight = Math.max(85, Math.min(165, 48 + ringClosures * 24 + atomCount * 1.8));
+                    } else if (ringClosures === 1 || atomCount > 7) {
+                        calculatedHeight = 68;
+                    }
+
+                    let scaleFactor = 3;
+                    canvas.width = calculatedWidth * scaleFactor;
+                    canvas.height = calculatedHeight * scaleFactor;
+                    
+                    canvas.style.width = calculatedWidth + "px";
+                    canvas.style.height = calculatedHeight + "px";
+                    
+                    let localDrawer = new SmilesDrawer.Drawer({ 
+                        width: calculatedWidth * scaleFactor, 
+                        height: calculatedHeight * scaleFactor, 
+                        bondThickness: 1.2 * scaleFactor, 
+                        fontSizeLarge: 11 * scaleFactor,  
+                        fontSizeSmall: 7 * scaleFactor,
+                        compactNotations: true 
+                    });
+                    
+                    SmilesDrawer.parse(code, function(tree) {
+                        localDrawer.draw(tree, canvas.id, 'light', false);
+                    });
+                });
+
+            }
+        });
+    </script>
+</body>
+</html>

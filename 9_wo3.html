@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{TS-Quantum}</title>
+    <link rel="stylesheet" href="./src/style.css">
+    
+    <!-- Local Prism.js CSS core library for code theme visualization -->
+    <link rel="stylesheet" href="./src/prism_coy.css">
+    <!-- Include MathJax for beautiful chemical and mathematical formulas -->
+    <!-- MathJax Configuration: Enables single dollar signs $...$ for inline math -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <!-- Link directly to your local mathjax.js file -->
+    <script id="MathJax-script" async src="./src/tex-chtml.js"></script>
+    <!-- Include SmilesDrawer for inline molecule rendering -->
+    <script src="./src/smiles-drawer.js"></script>
+
+</head>
+<body>
+
+    <!-- Global Layout Top Header Bar -->
+    <div class="global-header">
+        <!-- ++++++++ Site Logo +++++++++++++++++++ -->
+        <img src="./media/logo.png" alt="Site Logo" class="app-logo">
+        <!-- ++++++++ Site Main Title +++++++++++++++++++ -->
+        <span class="app-title">TS-Quantum</span>
+    </div>
+
+    <!-- Main Viewport Layout Component Flex Grid -->
+    <div class="app-layout">
+        <div class="sidebar">
+    <div class="sidebar-scroll-area">
+        <div class="sidebar-title">Navigation</div>
+        <div class="menu-category" onclick="toggleCategory('cat_general')">Introduction</div>
+        <div class="submenu" id="cat_general">
+            <a href="index.html" id="link-index">Motivation</a>
+            <a href="1_orbvista.html" id="link-1_orbvista">OrbVista</a>
+            <a href="2_batchmol.html" id="link-2_batchmol">BatchMol</a>
+            <a href="3_MolVista.html" id="link-3_MolVista">MolVista</a>
+            <a href="4_MolAlign.html" id="link-4_MolAlign">MolAlign</a>
+        </div>
+        <a href="5_Vit_D.html" id="link-5_Vit_D">Vitamin D</a>
+        <a href="6_h_shift.html" id="link-6_h_shift">1,5-H-Shift</a>
+        <div class="menu-category" onclick="toggleCategory('WO3')">Tungsten Bronze WO<sub>3</sub></div>
+        <div class="submenu" id="WO3">
+            <a href="7_wo3.html" id="link-7_wo3">Structure Optimization</a>
+            <a href="8_wo3.html" id="link-8_wo3">Reaction Path Modelling</a>
+            <a href="9_wo3.html" id="link-9_wo3">Electronic Structure</a>
+        </div>
+        <div class="menu-category" onclick="toggleCategory('ZrO2')">Yttrium Stabilized ZrO<sub>2</sub></div>
+        <div class="submenu" id="ZrO2">
+            <a href="10_zro2.html" id="link-10_zro2">Structure Optimization</a>
+            <a href="11_zro2.html" id="link-11_zro2">Reaction Path Modelling</a>
+            <a href="12_zro2.html" id="link-12_zro2">Electronic Structure</a>
+        </div>
+    </div>
+    <div class="sidebar-legal-area">
+        <a href="legal_notice.html" id="link-legal_notice">⚖️ Impressum</a>
+        <a href="privacy_policy.html" id="link-privacy_policy">🔒 Disclaimer</a>
+    </div>
+</div>
+
+        <div class="main-content">
+    <h1>Electronic Structure</h1>
+    <p class="running-text"><b><span style="font-size: 1.25em;">Tungsten Bronzes (M<sub>x</sub>WO<sub>3</sub>) — Band Structure, DOS &amp; Electronic Grids</span></b>
+
+To understand how alkali-ion intercalation transforms tungsten trioxide from an insulating oxide into a metallic conductor, the electronic structure is analyzed by computing electronic band structures, band gaps, densities of states (DOS), 3D Bloch band isosurfaces, and 2D electron density / electron density / electrostatic potential (ESP) cross-sections.
+
+<b>1. Electronic Band Structure &amp; GLLBSC Band Gap — Pure Host Lattice (WO<sub>3</sub>):</b>
+- Starting from the converged ground-state checkpoint (<i>*.gpw</i>) of the relaxed <b>2 &times; 2 &times; 2 WO<sub>3</sub></b> supercell, the script automatically determines the number of occupied bands from the total valence electron count and adds a user-defined buffer of unoccupied conduction bands (e.g., <b>+30 bands</b>).
+- A high-symmetry <b>k</b>-point path through the Brillouin zone is generated automatically using <b>ASE</b>, followed by a non-self-consistent fixed-density band structure calculation centered around the Fermi level ($E_{\text{F}}$).
+- Because standard GGA functionals (such as PBE) systematically underestimate semiconductor band gaps, a subsequent <b>GLLBSC</b> calculation (including the derivative discontinuity $\Delta_{\text{xc}}$) is performed to obtain an accurate fundamental band gap of <b>3.4 eV</b> (compared to experimental values of $\sim 2.7\text{ eV}$ for monoclinic/tetragonal $\text{WO}_3$).
+</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">WO3_band.py</span>
+                        </span>
+                        <a href="./scripts_wo3/WO3_band.py" download="WO3_band.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">import numpy as np
+from gpaw import GPAW, PW, FermiDirac
+from ase.parallel import parprint as print
+import sys, time
+
+#mpirun -np 8 gpaw python WO3_band.py &gt;&amp; WO3_band.log &amp;
+
+start = time.time()
+
+# Input
+name = &#x27;WO3&#x27;
+n_points = 100
+up = 5.0 # space above highest band
+buffer_bands = 30
+e_min = -5.0
+
+origout=sys.stdout
+def print_out(text, file=f&#x27;{name}_band.out&#x27;):
+    with open(file,&#x27;a&#x27;) as fi:
+        sys.stdout=fi
+        print(text)
+        sys.stdout=origout
+
+# load GPAW calculator from file and extract atoms
+calc_gs = GPAW(f&#x27;{name}.gpw&#x27;)
+atoms = calc_gs.get_atoms()
+
+# get Fermi Level
+ef = calc_gs.get_fermi_level()
+print_out(f&#x27;Fermi Level: {ef:.4f} eV&#x27;)
+
+# read electrons
+n_el = calc_gs.get_number_of_electrons()
+occ_bands = int(np.ceil(n_el / 2.0))
+n_bands = occ_bands + buffer_bands
+print_out(f&#x27;number of electrons: {n_el}&#x27;)
+print_out(f&#x27;neccessary for ground state: {occ_bands}&#x27;)
+print_out(f&#x27;total number of bands: {n_bands}&#x27;)
+
+# generate path from ASE database
+bandpath = atoms.cell.bandpath(npoints=n_points)
+print_out(f&#x27;automatic k-path: {bandpath.path}&#x27;)
+
+# Fixed density band structure calculation:
+calc_band = calc_gs.fixed_density(
+    nbands=n_bands,
+    symmetry=&#x27;off&#x27;,
+    kpts=bandpath,
+    convergence={&#x27;bands&#x27;: occ_bands + int(buffer_bands // 3) })
+
+# plot band structure
+bs = calc_band.band_structure()
+bs = bs.subtract_reference()
+
+# automatic energy window
+energies = bs.energies
+e_max = np.max(energies)
+e_max_rel = e_max + up
+
+print_out(f&#x27;max Energy: {e_max:.4f} eV&#x27;)
+
+bs.plot(filename=f&#x27;{name}_band.png&#x27;, show=False,emin=e_min, emax=e_max_rel)
+bs.write(f&#x27;{name}_band.json&#x27;) # ase reciprocal *.json
+
+# GLLBSC Band Gap Analysis 
+print_out(&quot;--- Start Band Gap Discontinuity Calculation ---&quot;)
+calc_gap = GPAW(mode=PW(550),
+            xc=&#x27;GLLBSC&#x27;,
+            kpts={&#x27;size&#x27;: (2,2,2), &#x27;gamma&#x27;: True},
+            occupations=FermiDirac(0.01),
+            txt=f&#x27;{name}_band_gllbsc.txt&#x27;
+            )
+atoms.calc = calc_gap
+atoms.get_potential_energy()
+
+# calculate Homo, Lumo calculate quasi-particle gap (QP_gap)
+homo, lumo = calc_gap.get_homo_lumo()
+response = calc_gap.hamiltonian.xc.response
+dxc_pot = response.calculate_discontinuity_potential(homo, lumo)
+KS_gap, dxc = response.calculate_discontinuity(dxc_pot)
+
+QP_gap = KS_gap + dxc
+print_out(f&#x27;Kohn-Sham band gap (GLLBSC): {KS_gap:.2f} eV&#x27;)
+print_out(f&#x27;Derivative Discontinuity   : {dxc:.2f} eV&#x27;)
+print_out(f&#x27;Fundamental band gap (QP)  : {QP_gap:.2f} eV&#x27;)
+
+finish = time.time()
+print_out(f&#x27;total time[s]: {(finish-start):.3f}&#x27;)
+</code></pre>
+                </div>
+    <p class="running-text">The resulting electronic band structure ($E - E_{\text{F}}$ vs. high-symmetry <b>k</b>-points) clearly exhibits a wide, clean band gap with no crossing states around the Fermi level:</p>
+    <img src="./media/9_WO3_band.png" alt="WO3 band structure" class="responsive-img">
+    <p class="running-text"><b>2. Density of States (DOS) — Pure WO<sub>3</sub>:</b>
+Loading the converged <i>*.gpw</i> ground-state density, the electronic density of states (<i>spin = 0</i>) is evaluated across the valence and conduction manifolds:</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">WO3_dos.py</span>
+                        </span>
+                        <a href="./scripts_wo3/WO3_dos.py" download="WO3_dos.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">import matplotlib.pyplot as plt
+from gpaw import GPAW
+import numpy as np
+
+name = &#x27;WO3&#x27; # base name
+
+# 1. Load calculator from geometry optimization
+calc = GPAW(f&#x27;{name}.gpw&#x27;, txt=None)
+ef = calc.get_fermi_level()
+
+# 2. Calculate the DOS exactly following your working template
+# Do not pass manual axes – GPAW handles this completely on its own now!
+energies, dos_values = calc.get_dos(spin=0, width=0.1)
+
+# 3. Subtract the Fermi level directly so that EF lies exactly at 0 eV
+energies = energies - ef
+
+# 4. Set up Matplotlib plot
+fig, ax = plt.subplots(figsize=(7, 5), dpi=150)
+
+# Plot DOS curve and shade the area underneath
+ax.plot(energies, dos_values, color=&#x27;#2ca02c&#x27;, linewidth=2, label=&#x27;Total DOS&#x27;)
+ax.fill_between(energies, 0, dos_values, color=&#x27;#2ca02c&#x27;, alpha=0.15)
+
+# Draw Fermi level as a vertical reference line
+ax.axvline(0.0, color=&#x27;red&#x27;, linestyle=&#x27;--&#x27;, linewidth=1.2, label=&#x27;$E_F$&#x27;)
+
+# Extract the value right at the Fermi level (important for conductivity!)
+# Since the axis was now generated by GPAW, find the point closest to 0.0 eV
+idx_ef = np.abs(energies).argmin()
+dos_at_ef = dos_values[idx_ef]
+
+# Optimize axis limits and labels
+ax.set_xlim(-5.0, 5.0) # Focus on the window from -5 to +5 eV around EF
+ax.set_ylim(0, max(dos_values) * 1.05)
+
+ax.set_xlabel(&#x27;Energy ($E - E_F$, eV)&#x27;, fontsize=12)
+ax.set_ylabel(&#x27;Density of States (1/eV)&#x27;, fontsize=12)
+ax.set_title(f&#x27;Density of States - {name.replace(&quot;_&quot;, &quot; &quot;)}&#x27;, fontsize=13, pad=15)
+
+# Write information about metallicity directly into the plot
+ax.text(0.2, max(dos_values) * 0.8, f&#x27;DOS at $E_F$: {dos_at_ef:.2f} 1/eV&#x27;,
+        color=&#x27;red&#x27;, fontsize=11, fontweight=&#x27;bold&#x27;)
+
+ax.legend(loc=&#x27;upper left&#x27;)
+ax.grid(axis=&#x27;x&#x27;, color=&#x27;lightgray&#x27;, linestyle=&#x27;-&#x27;, linewidth=0.5)
+
+# Save figure
+plt.savefig(f&#x27;{name}_dos.png&#x27;, bbox_inches=&#x27;tight&#x27;)
+print(f&quot;DOS plot successfully saved as &#x27;{name}_dos.png&#x27;!&quot;)
+print(f&quot;DOS value at the Fermi level for {name}: {dos_at_ef:.4f} 1/eV&quot;)
+
+
+</code></pre>
+                </div>
+    <p class="running-text">Consistent with the band structure, the DOS profile confirms insulating behavior with zero available electronic states inside the forbidden gap surrounding $E_{	ext{F}}$:</p>
+    <img src="./media/9_WO3_dos.png" alt="WO3 DOS" class="responsive-img">
+    <p class="running-text"><b>3. Exporting Volumetric Grids &amp; Visualizing Wavefunctions in OrbVista:</b>
+To inspect the real-space distribution of valence electrons, electrostatic potentials, and individual crystal orbitals, volumetric Gaussian <i>.cube</i> files are extracted directly from the converged <b>GPAW</b> <i>*.gpw</i> checkpoints:
+- <b>Total Electron Density &amp; ESP Cubes:</b> Generated using <i>gpaw_to_cube.py</i>:</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">gpaw_to_cube.py</span>
+                        </span>
+                        <a href="./scripts_wo3/gpaw_to_cube.py" download="gpaw_to_cube.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">import numpy as np
+from gpaw import GPAW
+from ase.io import write
+from ase.parallel import parprint as print
+import sys, os
+
+# python gpaw_to_cube.py name[.gpw] 
+
+if len(sys.argv) &lt; 2:
+    print(&quot;no input &quot;)
+    sys.exit(1)
+
+path = sys.argv[1]
+system = os.path.splitext(os.path.basename(path))[0]
+
+print(f&quot;Processing system: {system}&quot;)
+   
+# 1. Load the optimized ground state
+calc = GPAW(f&#x27;{system}.gpw&#x27;)
+atoms = calc.get_atoms()
+   
+# 2. Extract Pseudo-Electron Density (Valence electrons driving the chemistry)
+print(f&quot; -&gt; Extracting pseudo electron density for {system}...&quot;)
+density = calc.get_pseudo_density()
+write(f&#x27;{system}_density.cube&#x27;, atoms, data=density)
+ 
+# 3. Extract Electrostatic Potential (ESP)
+print(f&quot; -&gt; Extracting electrostatic potential for {system}...&quot;)
+esp = calc.get_electrostatic_potential()
+write(f&#x27;{system}_esp.cube&#x27;, atoms, data=esp)
+print(&quot;Extraction finished successfully. Cube files are ready for VESTA.&quot;)
+</code></pre>
+                </div>
+    <p class="running-text">- <b>Individual Bloch Band Cubes:</b> Specific valence or conduction bands at chosen <b>k</b>-points are exported via <i>wave_gen.py</i>:</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">wave_gen.py</span>
+                        </span>
+                        <a href="./scripts_wo3/wave_gen.py" download="wave_gen.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">import sys
+import numpy as np
+from gpaw import GPAW
+from ase.io import write
+from ase.parallel import parprint as print
+
+# Terminal execution is now done as follows:
+# mpirun -np 8 gpaw python wave_gen.py base_name 0 1 -1 -2 &gt; wave_gen.log &amp;
+# (&#x27;base_name&#x27; is the name, and all numbers after it are the relative bands)
+
+if len(sys.argv) &lt; 3:
+    print(&quot;Missing arguments!&quot;)
+    print(&quot;Syntax: mpirun -np 8 gpaw python wave_gen.py {name} {rel_band1} {rel_band2} ...&quot;)
+    sys.exit(1)
+
+name = sys.argv[1]
+
+# Collect all arguments starting from index 2 and convert them to integers
+relative_bands = [int(x) for x in sys.argv[2:]]
+
+# 1. Load converged gpw file
+calc = GPAW(f&#x27;{name}.gpw&#x27;, txt=None)
+atoms = calc.get_atoms()
+
+fermi_level = calc.get_fermi_level()
+print(f&quot;Fermi level from file: {fermi_level:.4f} eV&quot;)
+
+# Dynamically read electrons and HOMO
+n_e = calc.get_number_of_electrons()
+homo_idx = int(n_e / 2) - 1
+
+print(f&quot;Number of valence electrons: {n_e}&quot;)
+print(f&quot;Highest occupied molecular orbital (HOMO) index: {homo_idx}&quot;)
+
+# Calculate safety buffer: 
+# If the user queries very high unoccupied bands, the buffer must be large enough
+max_rel_band = max(relative_bands)
+buffer = max(10, max_rel_band + 2) 
+band_no = homo_idx + 1 + buffer
+
+print(f&quot;Calculating a total of {band_no} bands in RAM (including unoccupied buffer)...&quot;)
+
+# 2. Clone calculator and relax convergence criteria for bands
+calc = calc.new(
+    maxiter=1,
+    nbands=band_no,
+    convergence={&#x27;bands&#x27;: &#x27;all&#x27;} # Allows calculating all bands without hard abort
+)
+atoms.calc = calc
+calc.initialize(atoms)
+
+print(&quot;Triggering step to reconstruct wave functions in RAM...&quot;)
+try:
+    atoms.get_potential_energy()
+except Exception:
+    print(&quot;Convergence message caught. Proceeding directly with orbital export...&quot;)
+
+# 3. Loop over all requested relative bands
+for rel_idx in relative_bands:
+
+    target_band = homo_idx + rel_idx
+    
+    # Safety check in case a band lies outside the calculated range
+    if target_band &lt; 0 or target_band &gt;= band_no:
+        print(f&quot;Error: Band index {target_band} (relative: {rel_idx}) is outside the calculated range!&quot;)
+        continue
+
+    # 4. Extract the pseudo-wave function
+    phi = calc.get_pseudo_wave_function(band=target_band, kpt=0, spin=0)
+    phi_squared = np.abs(phi)**2
+
+    phi_real = np.real(phi)
+
+    # 5. Save as Cube file for Orbvista/VESTA
+    output_filename = f&#x27;{name}_band_{target_band}&#x27;
+    write(f&#x27;{output_filename}_phi**2.cube&#x27;, atoms, data=phi_squared)
+    write(f&#x27;{output_filename}_phi.cube&#x27;, atoms, data=phi_real)
+
+    print(f&quot;Success! Relative band {rel_idx} (Absolute: {target_band}) was written to &#x27;{output_filename}_phi**2/phi.cube&#x27;.&quot;)</code></pre>
+                </div>
+    <p class="running-text">All exported <i>.cube</i> grids can be loaded directly into <a href="1_orbvista.html"><b>OrbVista</b></a> for 3D isosurface rendering, ESP surface mapping, and interactive 2D cross-section slicing:
+
+- <b>2D Electron Density Slice (WO<sub>3</sub>):</b> A cross-section through the corner-sharing octahedral network reveals pronounced covalent electron density accumulation along the bridging <b>W&ndash;O&ndash;W</b> bonds:</p>
+    <img src="./media/9_wo3_dens.jpg" alt="WO3 dens" class="responsive-img">
+    <p class="running-text">- <b>Highest Occupied Band (Band 127 — Valence Band Maximum):</b> The 3D Bloch isosurface confirms that the top of the valence band in pure <b>WO<sub>3</sub></b> is overwhelmingly dominated by non-bonding <b>O 2p</b> lone-pair orbitals:</p>
+    <img src="./media/9_wo3_band_127.png" alt="WO3 band" class="responsive-img">
+    <p class="running-text"><b>4. Insulator-to-Metal Transition — Tetrahedral Na<sub>0.5</sub>WO<sub>3</sub>:</b>
+Intercalating alkali metal atoms into the tungsten trioxide host fundamentally alters its electronic structure—transforming the wide-band-gap insulator into a metallic conductor (exemplified here by the tetrahedral <b>Na<sub>0.5</sub>WO<sub>3</sub></b> configuration).
+
+- Using the same fixed-density band structure workflow along the high-symmetry <b>k</b>-path, the calculated electronic structure confirms the complete closure of the band gap:</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">Na_05_WO3_band.py</span>
+                        </span>
+                        <a href="./scripts_wo3/Na_05_WO3_band.py" download="Na_05_WO3_band.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">import numpy as np
+from gpaw import GPAW, PW, FermiDirac
+from ase.parallel import parprint as print
+import sys, time
+
+#mpirun -np 8 gpaw python Na_05_WO3_band.py &gt;&amp; Na_05_WO3_band.log &amp;
+
+start = time.time()
+# Input
+n_points = 100
+up = 5.0 # space above highest band
+buffer_bands = 30
+e_min = -5.0
+name = &#x27;Na_05_WO3&#x27;
+
+origout=sys.stdout
+def print_out(text, file=f&#x27;{name}_band.out&#x27;):
+    with open(file,&#x27;a&#x27;) as fi:
+        sys.stdout=fi
+        print(text)
+        sys.stdout=origout
+
+# load GPAW calculator from file and extract atoms
+calc_gs = GPAW(f&#x27;{name}.gpw&#x27;)
+atoms = calc_gs.get_atoms()
+
+# get Fermi Level
+ef = calc_gs.get_fermi_level()
+print_out(f&#x27;Fermi Level: {ef:.4f} eV&#x27;)
+
+# read electrons
+n_el = calc_gs.get_number_of_electrons()
+occ_bands = int(np.ceil(n_el / 2.0))
+n_bands = occ_bands + buffer_bands
+print_out(f&#x27;number of electrons: {n_el}&#x27;)
+print_out(f&#x27;neccessary for ground state: {occ_bands}&#x27;)
+print_out(f&#x27;total number of bands: {n_bands}&#x27;)
+
+# generate path from ASE database
+bandpath = atoms.cell.bandpath(npoints=n_points)
+print_out(f&#x27;automatic k-path: {bandpath.path}&#x27;)
+
+# Fixed density band structure calculation:
+calc_band = calc_gs.fixed_density(
+    nbands=n_bands,
+    symmetry=&#x27;off&#x27;,
+    kpts=bandpath,
+    convergence={&#x27;bands&#x27;: occ_bands + int(buffer_bands // 3) })
+
+# plot band structure
+bs = calc_band.band_structure()
+bs = bs.subtract_reference()
+
+# automatic energy window
+energies = bs.energies
+e_max = np.max(energies)
+e_max_rel = e_max + up
+
+print_out(f&#x27;max Energy: {e_max:.4f} eV&#x27;)
+
+bs.plot(filename=f&#x27;{name}_band.png&#x27;, show=False,emin=e_min, emax=e_max_rel)
+bs.write(f&#x27;{name}_band.json&#x27;) # ase reciprocal *.json
+
+finish = time.time()
+print_out(f&#x27;total time[s]: {(finish-start)}&#x27;)
+</code></pre>
+                </div>
+    <p class="running-text">- <b>Conduction Band Filling:</b> Each intercalated sodium atom donates its $3s^1$ valence electron into the previously empty conduction bands of the <b>WO<sub>3</sub></b> host lattice. This upward shift places the Fermi level ($E_{	ext{F}}$) directly inside a manifold of partially occupied states, giving rise to metallic electrical conductivity:</p>
+    <img src="./media/9_na_05_wo3_band.png" alt="Na_05_WO3 band structure" class="responsive-img">
+    <p class="running-text"><b>5. Density of States (DOS) — Na<sub>0.5</sub>WO<sub>3</sub>:</b>
+Evaluating the electronic density of states from the converged <b>Na<sub>0.5</sub>WO<sub>3</sub></b> ground-state checkpoint illustrates the high availability of charge carriers at the Fermi edge:</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="code-title">
+                            
+                <svg class="python-svg-icon" viewBox="0 0 448 512" width="16" height="16">
+                    <path fill="#3776AB" d="M439.4 153.8c0-13.3-11.3-25.2-25.2-25.2H323.4v-31.9c0-33.1-27-60.1-60.1-60.1H153.8c-33.1 0-60.1 27-60.1 60.1v31.9H60.1C27 128.6 0 155.6 0 188.7V295c0 33.1 27 60.1 60.1 60.1H93.7v31.9c0 33.1 27 60.1 60.1 60.1H295c33.1 0 60.1-27 60.1-60.1v-31.9h33.6c33.1 0 60.1-27 60.1-60.1V153.8zM224 93.7c10.5 0 18.7 8.2 18.7 18.7s-8.2 18.7-18.7 18.7-18.7-8.2-18.7-18.7 8.2-18.7 18.7-18.7zm74.9 324.6c-10.5 0-18.7-8.2-18.7-18.7s8.2-18.7 18.7-18.7 18.7 8.2 18.7 18.7-8.2 18.7-18.7 18.7z"/>
+                </svg> 
+                            <span class="title-text">Na_05_WO3_dos.py</span>
+                        </span>
+                        <a href="./scripts_wo3/Na_05_WO3_dos.py" download="Na_05_WO3_dos.py" class="code-download-btn">Download .py</a>
+                    </div>
+                    <pre class="code-box"><code class="language-python">import matplotlib.pyplot as plt
+from gpaw import GPAW
+import numpy as np
+
+# Name of your ground-state file (without extension)
+name = &#x27;Na_05_WO3&#x27;  # Simply change to &#x27;Na_0125_WO3&#x27; later for the second plot
+
+# 1. Load the converged ground state
+calc = GPAW(f&#x27;{name}.gpw&#x27;, txt=None)
+ef = calc.get_fermi_level()
+
+# 2. Calculate the DOS exactly following your working template
+# Do not pass manual axes – GPAW handles this completely on its own now!
+energies, dos_values = calc.get_dos(spin=0, width=0.1)
+
+# 3. Subtract the Fermi level directly so that EF lies exactly at 0 eV
+energies = energies - ef
+
+# 4. Set up Matplotlib plot
+fig, ax = plt.subplots(figsize=(7, 5), dpi=150)
+
+# Plot DOS curve and shade the area underneath
+ax.plot(energies, dos_values, color=&#x27;#2ca02c&#x27;, linewidth=2, label=&#x27;Total DOS&#x27;)
+ax.fill_between(energies, 0, dos_values, color=&#x27;#2ca02c&#x27;, alpha=0.15)
+
+# Draw Fermi level as a vertical reference line
+ax.axvline(0.0, color=&#x27;red&#x27;, linestyle=&#x27;--&#x27;, linewidth=1.2, label=&#x27;$E_F$&#x27;)
+
+# Extract the value right at the Fermi level (important for conductivity!)
+# Since the axis was now generated by GPAW, find the point closest to 0.0 eV
+idx_ef = np.abs(energies).argmin()
+dos_at_ef = dos_values[idx_ef]
+
+# Optimize axis limits and labels
+ax.set_xlim(-5.0, 5.0)  # Focus on the window from -5 to +5 eV around EF
+ax.set_ylim(0, max(dos_values) * 1.05)
+
+ax.set_xlabel(&#x27;Energy ($E - E_F$, eV)&#x27;, fontsize=12)
+ax.set_ylabel(&#x27;Density of States (1/eV)&#x27;, fontsize=12)
+ax.set_title(f&#x27;Density of States - {name.replace(&quot;_&quot;, &quot; &quot;)}&#x27;, fontsize=13, pad=15)
+
+# Write information about metallicity directly into the plot
+ax.text(0.2, max(dos_values) * 0.8, f&#x27;DOS at $E_F$: {dos_at_ef:.2f} 1/eV&#x27;,
+        color=&#x27;red&#x27;, fontsize=11, fontweight=&#x27;bold&#x27;)
+
+ax.legend(loc=&#x27;upper left&#x27;)
+ax.grid(axis=&#x27;x&#x27;, color=&#x27;lightgray&#x27;, linestyle=&#x27;-&#x27;, linewidth=0.5)
+
+# Save figure
+plt.savefig(f&#x27;{name}_dos.png&#x27;, bbox_inches=&#x27;tight&#x27;)
+print(f&quot;DOS plot successfully saved as &#x27;{name}_dos.png&#x27;!&quot;)
+print(f&quot;DOS value at the Fermi level for {name}: {dos_at_ef:.4f} 1/eV&quot;)</code></pre>
+                </div>
+    <p class="running-text">- In sharp contrast to insulating <b>WO<sub>3</sub></b>, the Fermi level ($E_{	ext{F}}$) in <b>Na<sub>0.5</sub>WO<sub>3</sub></b> coincides directly with a pronounced peak in the electronic DOS, confirming a high density of mobile conduction electrons:</p>
+    <img src="./media/9_na_05_wo3_dos.png" alt="Na_05_WO3 DOS" class="responsive-img">
+    <p class="running-text"><b>6. Real-Space Electronic &amp; Electrostatic Analysis in OrbVista:</b>
+Exporting the electron density, electrostatic potential (ESP), and Bloch wavefunctions of <b>Na<sub>0.5</sub>WO<sub>3</sub></b> to Gaussian <i>.cube</i> files reveals the spatial origin of both ionic interactions and electronic conduction:
+
+- <b>3D Electrostatic Potential (ESP) Surface (Isovalue = 0.38):</b> Mapping the GPAW electrostatic potential onto the valence electron density isosurface clearly distinguishes occupied and vacant interstitial cages. While the regions surrounding the intercalated <b>Na</b> atoms (yellow spheres) appear in green/cyan (intermediate potential, ~35&ndash;45 a.u.), the <b>unoccupied perovskite voids</b> (where sodium ions are absent) stand out in deep red (~70&ndash;79 a.u.), reflecting the uncompensated local potential inside the empty cages of the host framework:</p>
+    <img src="./media/9_na_05_esp.png" alt="Na_05_WO3 ESP" class="responsive-img">
+    <p class="running-text">- <b>Highest Occupied Bloch Band (Band 141 — Conduction Band):</b> Unlike pure <b>WO<sub>3</sub></b> (whose valence band maximum is purely oxygen-centered), the highest occupied state at the Fermi level of <b>Na<sub>0.5</sub>WO<sub>3</sub></b> exhibits pronounced <b>W 5d (t<sub>2g</sub>)</b> orbital character hybridized with bridging oxygen orbitals—forming a continuous 3D $\pi^*$-like conduction network across the octahedral framework:</p>
+    <img src="./media/9_na_05_band_141.png" alt="Na_05_WO3 Band 141" class="responsive-img">
+</div>
+
+    </div>
+
+    <!-- Core asset runtime engine script components execution -->
+    <script src="./src/prism_coy.js"></script>
+
+    
+    <!-- UI State Navigation Menu Interactivity Handling Engine -->
+    <script>
+        function toggleCategory(id) {
+            var submenu = document.getElementById(id);
+            var currentDisplay = window.getComputedStyle(submenu).display;
+            
+            if (currentDisplay === "flex" || currentDisplay === "block") {
+                submenu.style.display = "none";
+                localStorage.setItem(id, "closed");
+            } else {
+                submenu.style.display = "flex";
+                localStorage.setItem(id, "open");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // 1. Restore Sidebar State
+            var submenus = document.querySelectorAll('.submenu');
+            submenus.forEach(function(submenu) {
+                var state = localStorage.getItem(submenu.id);
+                if (state === "closed") submenu.style.display = "none";
+                else submenu.style.display = "flex";
+            });
+
+            // 2. Inline SMILES & Reaction Parser (HTML-Entity, Arrow & Plus Safe)
+            if (typeof SmilesDrawer !== 'undefined') {
+                var uniqueCounter = 0;
+                
+                // Helper function to build a single canvas string
+                function makeCanvas(smiles, prefix) {
+                    uniqueCounter++;
+                    let cleanSmiles = smiles.trim();
+                    let id = "inline-smiles-" + prefix + "-" + uniqueCounter;
+                    return '<canvas id="' + id + '" data-inline-smiles="' + cleanSmiles + '" class="inline-molecule"></canvas>';
+                }
+
+                // FIXED: Added 'td' so the parser inspects scientific table cells as well!
+                document.querySelectorAll('.running-text, td').forEach(function(paragraph) {
+                    let textContent = paragraph.innerHTML;
+                    let parts = textContent.split("[smiles:");
+                    
+                    if (parts.length > 1) {
+                        let newHtml = parts.slice(0, 1).join(""); 
+                        
+                        for (let i = 1; i < parts.length; i++) {
+                            let chunk = parts[i]; 
+                            let endIdx = -1;
+                            let depth = 1; // weil "[smiles:" bereits geöffnet hat
+                            for (let c = 0; c < chunk.length; c++) {
+                                if (chunk[c] === "[") {
+                                    depth++;
+                                } else if (chunk[c] === "]") {
+                                    depth--;
+                                    if (depth === 0) {
+                                        endIdx = c;
+                                        break;
+                                    }
+                                }
+                            }
+                            
+                            let raw_smiles_code = chunk.substring(0, endIdx);
+                            let remainingText = chunk.substring(endIdx + 1);
+                            
+                            // Clean HTML entities (convert &gt; back to >)
+                            let smiles_code = raw_smiles_code.split("&gt;").join(">");
+                            smiles_code = smiles_code.split("&lt;").join("<");
+                            
+                            let injection = "";
+                            
+                            // Check if it's a reaction containing ">>"
+                            if (smiles_code.includes(">>")) {
+                                let reactionParts = smiles_code.split(">>");
+                                let reactantPart = reactionParts.slice(0, 1).join("");
+                                let productPart = reactionParts.slice(1, 2).join("");
+                                
+                                // Process Reactants (check for a free "+")
+                                let reactantBlock = "";
+                                if (reactantPart.includes("+") && !reactantPart.includes("[") && !reactantPart.includes("]")) {
+                                    let items = reactantPart.split("+");
+                                    let subCanvases = [];
+                                    for(let j=0; j<items.length; j++) {
+                                        subCanvases.push(makeCanvas(items[j], "re-a"));
+                                    }
+                                    reactantBlock = subCanvases.join('<span class="reaction-operator">+</span>');
+                                } else {
+                                    reactantBlock = makeCanvas(reactantPart, "re-a");
+                                }
+                                
+                                // Process Products (check for a free "+")
+                                let productBlock = "";
+                                if (productPart.includes("+") && !productPart.includes("[") && !productPart.includes("]")) {
+                                    let items = productPart.split("+");
+                                    let subCanvases = [];
+                                    for(let j=0; j<items.length; j++) {
+                                        subCanvases.push(makeCanvas(items[j], "re-b"));
+                                    }
+                                    productBlock = subCanvases.join('<span class="reaction-operator">+</span>');
+                                } else {
+                                    productBlock = makeCanvas(productPart, "re-b");
+                                }
+                                
+                                injection = reactantBlock + '<span class="reaction-arrow">➔</span>' + productBlock;
+                                
+                            } else if (smiles_code.includes("+") && !smiles_code.includes("[") && !smiles_code.includes("]")) {
+                                // Standalone list of molecules separated by a plus (outside reactions)
+                                let items = smiles_code.split("+");
+                                let subCanvases = [];
+                                for(let j=0; j<items.length; j++) {
+                                    subCanvases.push(makeCanvas(items[j], "mo"));
+                                }
+                                injection = subCanvases.join('<span class="reaction-operator">+</span>');
+                            } else {
+                                // Regular standalone single molecule
+                                injection = makeCanvas(smiles_code, "mo");
+                            }
+                            
+                            newHtml += injection + remainingText;
+                        }
+                        paragraph.innerHTML = newHtml;
+                    }
+                });
+                // 3. Dynamically measure, scale and render each canvas node proportionally
+                document.querySelectorAll('canvas[data-inline-smiles]').forEach(function(canvas) {
+                    let code = canvas.getAttribute('data-inline-smiles');
+                    
+                    // Count ring closures (1..9) and heavy atoms (ignoring H, @, brackets)
+                    let ringMatches = code.match(/[1-9]/g);
+                    let ringClosures = ringMatches ? Math.floor(ringMatches.length / 2) : 0;
+                    let cleanAtoms = code.replace(/\[[^\]]*\]/g, 'C').replace(/[^A-Za-z]/g, '');
+                    let atomCount = Math.max(2, cleanAtoms.length);
+
+                    // Scale width and height dynamically for polycyclic / larger molecules
+                    let calculatedWidth = Math.max(60, Math.min(280, atomCount * 11 + 36));
+                    let calculatedHeight = 48;
+                    if (ringClosures >= 2 || atomCount > 12) {
+                        calculatedHeight = Math.max(85, Math.min(165, 48 + ringClosures * 24 + atomCount * 1.8));
+                    } else if (ringClosures === 1 || atomCount > 7) {
+                        calculatedHeight = 68;
+                    }
+
+                    let scaleFactor = 3;
+                    canvas.width = calculatedWidth * scaleFactor;
+                    canvas.height = calculatedHeight * scaleFactor;
+                    
+                    canvas.style.width = calculatedWidth + "px";
+                    canvas.style.height = calculatedHeight + "px";
+                    
+                    let localDrawer = new SmilesDrawer.Drawer({ 
+                        width: calculatedWidth * scaleFactor, 
+                        height: calculatedHeight * scaleFactor, 
+                        bondThickness: 1.2 * scaleFactor, 
+                        fontSizeLarge: 11 * scaleFactor,  
+                        fontSizeSmall: 7 * scaleFactor,
+                        compactNotations: true 
+                    });
+                    
+                    SmilesDrawer.parse(code, function(tree) {
+                        localDrawer.draw(tree, canvas.id, 'light', false);
+                    });
+                });
+
+            }
+        });
+    </script>
+</body>
+</html>

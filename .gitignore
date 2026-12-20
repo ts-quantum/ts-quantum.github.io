@@ -1,0 +1,15 @@
+# content folder
+/content/
+
+# python system files and folders
+**__pycache__/
+*.pyc
+.DS_Store 
+
+# IDE settings
+.DS_Store
+.vscode/
+
+# dev files
+**.py
+**.jsonc

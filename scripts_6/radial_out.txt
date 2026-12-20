@@ -1,0 +1,6 @@
+# --- Processing of NICS calculations  ---
+--type nics-out       # Generate Rendering Output
+--nics_grid radial    # Bq probes on radial pattern
+--qc_target nwchem    # Target computational backend
+-o radial_output      # Base name for outputs
+--bdf_only            # only BDF output

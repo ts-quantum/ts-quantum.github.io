@@ -112,14 +112,14 @@ body {
     font-weight: bold;
     border-left: 4px solid #fff;
 }
-/* Styling für den Klick-Header der Kategorie */
+/* Styling for the category click-Header */
 .menu-category {
     padding: 12px 20px;
     color: #ecf0f1;
     cursor: pointer;
     font-size: 0.95rem;
     font-weight: 500;
-    user-select: none; /* Verhindert Textmarkierung beim Doppelklick */
+    user-select: none; /* prevents text marking upon double-click */
     transition: background 0.2s;
 }
 
@@ -127,15 +127,15 @@ body {
     background-color: #34495e;
 }
 
-/* Das eigentliche Untermenü-Behältnis */
+/* sub-menu container */
 .submenu {
     display: flex;
     flex-direction: column;
-    background-color: rgba(0, 0, 0, 0.15); /* Leicht dunkler abgesetzt */
-    padding-left: 15px; /* Rückt alle Unterlinks elegant nach rechts ein */
+    background-color: rgba(0, 0, 0, 0.15); /* slightly darker */
+    padding-left: 15px; /* Elegantly indents all sublinks to the right. */
 }
 
-/* Anpassung für Links innerhalb des Untermenüs */
+/* Adjustment for links within the submenu. */
 .submenu a {
     padding: 10px 20px;
     font-size: 0.9rem;
@@ -151,7 +151,7 @@ body {
 /* Mobile Navigation & Drawer */
 /**************************/
 .mobile-menu-btn {
-    display: none; /* Auf Desktop unsichtbar */
+    display: none; /* invisble on larger screens (desktop) */
 }
 
 .sidebar-backdrop {
@@ -160,7 +160,7 @@ body {
 
 
 @media (max-width: 768px) {
-    /* Hebt die starre Desktop-Höhe auf, damit mobil normal gescrollt wird */
+    /* Overrides the fixed desktop height to allow normal scrolling on mobile */
     html, body {
         height: auto !important;
         overflow-y: auto !important;
@@ -176,10 +176,10 @@ body {
         width: 100%;
         height: auto !important;
         overflow: visible !important;
-        padding: 16px 16px 48px 16px; /* Extra Luft unten */
+        padding: 16px 16px 48px 16px; /* gives extra space below */
     }
 
-    /* Header bleibt oben sauber fixiert */
+    /* header stays fixed on top */
     .global-header {
         position: sticky;
         top: 0;
@@ -226,9 +226,7 @@ body {
         z-index: 999;
     }
 }
-
-
-
+/* End Mobile Container */
 
 /* Right: Main Content Area */
 .main-content {

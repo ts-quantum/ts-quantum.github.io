@@ -198,7 +198,7 @@ Standalone binaries for <b>macOS</b>, <b>Linux (x86_64 &amp; ARM64)</b>, and <b>
                         for (let i = 1; i < parts.length; i++) {
                             let chunk = parts[i]; 
                             let endIdx = -1;
-                            let depth = 1; // weil "[smiles:" bereits geöffnet hat
+                            let depth = 1; // because "[smiles:" has already been opened
                             for (let c = 0; c < chunk.length; c++) {
                                 if (chunk[c] === "[") {
                                     depth++;

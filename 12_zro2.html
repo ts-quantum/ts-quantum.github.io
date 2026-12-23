@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{TS-Quantum}</title>
+    <title>TS-Quantum - Electronic Structure</title>
     <link rel="stylesheet" href="./src/style.css">
     
     <!-- Local Prism.js CSS core library for code theme visualization -->
@@ -21,18 +21,20 @@
     <script id="MathJax-script" async src="./src/tex-chtml.js"></script>
     <!-- Include SmilesDrawer for inline molecule rendering -->
     <script src="./src/smiles-drawer.js"></script>
+    <!-- Include 3Dmol.js for interactive 3D molecular visualization -->
+    <script src="./src/3Dmol-min.js"></script>
 
 </head>
 <body>
 
     <!-- Global Layout Top Header Bar -->
-    <div class="global-header">
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menü öffnen">☰</button>
-        <!-- ++++++++ Site Logo +++++++++++++++++++ -->
-        <img src="./media/logo.png" alt="Site Logo" class="app-logo">
-        <!-- ++++++++ Site Main Title +++++++++++++++++++ -->
-        <span class="app-title">Bringing Chemistry To Life</span>
-    </div>
+        <div class="global-header">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Menu">☰</button>
+            <!-- ++++++++ Site Logo +++++++++++++++++++ -->
+            <img src="./media/logo.png" alt="Site Logo" class="app-logo">
+            <!-- ++++++++ Site Main Title +++++++++++++++++++ -->
+            <span class="app-title">Bringing Chemistry To Life</span>
+        </div>
 
     <!-- Main Viewport Layout Component Flex Grid -->
     <div class="app-layout">
@@ -152,10 +154,320 @@ Below you will find a 3D electrostatic potential (ESP) isosurface mapping for th
 
     <!-- Core asset runtime engine script components execution -->
     <script src="./src/prism_coy.js"></script>
-
     
     <!-- UI State Navigation Menu Interactivity Handling Engine -->
     <script>
+
+        
+        // define global variables
+        var active3DViewers = {};
+        var initial3DViews = {};
+        var viewerCubeVolumes = {};
+        var viewerSpinState = {};
+
+        var viewerAnimState = {};
+        var viewerAnimTimers = {};
+
+        var viewerCubeShapes = {};
+        var viewerEspData = {};
+
+        // Animation of multiframe xyz files //
+        // reset 'play' button 
+        // called in 'toggle3DAnim' and 'set3DFrame'
+        function stop3DAnimHelper(id) {
+            var v = active3DViewers[id];
+            if (v) v.stopAnimate();
+            viewerAnimState[id] = false;
+            if (viewerAnimTimers[id]) {
+                clearInterval(viewerAnimTimers[id]);
+                viewerAnimTimers[id] = null;
+            }
+            var playBtn = document.getElementById(id + '-play-btn');
+            if (playBtn) playBtn.textContent = '▶ Play';
+        }
+        // start Animation
+        // connected in 'traj_controls'
+        function toggle3DAnim(id, btn) {
+            var v = active3DViewers[id];
+            if (!v) return;
+            if (viewerAnimState[id]) {
+                stop3DAnimHelper(id);
+            } else {
+                v.animate({ loop: 'backAndForth', interval: 100 });
+                viewerAnimState[id] = true;
+                if (btn) btn.textContent = '⏸ Pause';
+
+                var total = v.getNumFrames();
+                var slider = document.getElementById(id + '-frame-slider');
+                var label = document.getElementById(id + '-frame-label');
+
+                viewerAnimTimers[id] = setInterval(function() {
+                    if (!viewerAnimState[id]) return;
+                    var cur = v.getFrame();
+                    if (slider) slider.value = cur;
+                    if (label) label.textContent = (cur + 1) + '/' + total;
+                }, 80);
+            }
+        }
+        // called whenever the user drags the frame slider manually
+        // connected in 'traj_controls'
+        function set3DFrame(id, frameIdx) {
+            var v = active3DViewers[id];
+            if (!v) return;
+            var idx = parseInt(frameIdx, 10);
+            var total = v.getNumFrames();
+            if (viewerAnimState[id]) {
+                stop3DAnimHelper(id);
+            }
+            v.setFrame(idx).then(function() {
+                v.render();
+                var label = document.getElementById(id + '-frame-label');
+                if (label) label.textContent = (idx + 1) + '/' + total;
+            });
+        }
+
+        // General viewer controls, connected in 'plotter_actions'
+        // Restore initial camera orientation, position, and zoom level (onclick="reset3DViewer(...)")
+        function reset3DViewer(id) {
+            var v = active3DViewers[id];
+            if (v && initial3DViews[id]) {
+                if (viewerSpinState[id]) {
+                    v.spin(false);
+                    viewerSpinState[id] = false;
+                }
+                v.setView(initial3DViews[id]);
+                v.render();
+            }
+        }
+        // Switch molecular representation style (onchange="set3DStyle(...)")
+        // Also reused during startup in 'initAll3DViewers' so style definitions live in one place
+        function set3DStyle(id, mode) {
+            var v = active3DViewers[id];
+            if (!v) return;
+            if (mode === 'sphere') {
+                v.setStyle({}, { sphere: { scale: 1.0 } });          // Full Van-der-Waals spacefill spheres
+            } else if (mode === 'stick') {
+                v.setStyle({}, { stick: { radius: 0.18 } });         // Cylinder bonds only
+            } else if (mode === 'line') {
+                v.setStyle({}, { line: { linewidth: 2 } });          // Lightweight wireframe lines
+            } else {
+                v.setStyle({}, { stick: { radius: 0.15 }, sphere: { scale: 0.28 } }); // Default: Ball & Stick
+            }
+            v.render();
+        }
+
+        // Toggle continuous Y-axis turntable rotation and button highlight (onclick="toggle3DSpin(...)")
+        function toggle3DSpin(id, btn) {
+            var v = active3DViewers[id];
+            if (!v) return;
+            viewerSpinState[id] = !viewerSpinState[id];
+            v.spin(viewerSpinState[id] ? 'y' : false, 1);
+            if (btn) btn.classList.toggle('active', viewerSpinState[id]);
+        }
+        
+        // =====================================================================
+        // Volumetric Cube & Electrostatic Potential (ESP) Functions
+        // =====================================================================
+
+        // Live slider handler for volumetric isovalue changes (oninput="update3DIsoval(...)")
+        function update3DIsoval(id, val) {
+            var iso = parseFloat(val);
+            var label = document.getElementById(id + '-isoval-label');
+            if (label) label.textContent = iso.toFixed(4);
+            if (!isNaN(iso)) {
+                renderCubeSurface(id, iso);
+            }
+        }
+
+        // Sample actual ESP values across all generated isosurface mesh vertices
+        // to determine the true [min, max] data range (crucial for solid-state potentials)
+        function getAutoEspRange(shape, espVol) {
+            var minVal = Infinity;
+            var maxVal = -Infinity;
+            shape.geo.geometryGroups.forEach(function(g) {
+                var vArr = g.vertexArray;
+                for (var i = 0; i < g.vertices * 3; i += 3) {
+                    var val = espVol.getVal(vArr[i], vArr[i + 1], vArr[i + 2]);
+                    if (isFinite(val)) {
+                        if (val < minVal) minVal = val;
+                        if (val > maxVal) maxVal = val;
+                    }
+                }
+            });
+            // Fallback range if the surface is empty or completely uniform
+            if (!isFinite(minVal) || !isFinite(maxVal) || minVal === maxVal) {
+                return [-0.05, 0.05];
+            }
+            return [minVal, maxVal];
+        }
+
+        // Rebuild and render volumetric isosurfaces (called on init and on slider move)
+        function renderCubeSurface(id, iso) {
+            var v = active3DViewers[id];
+            var vol = viewerCubeVolumes[id];
+            var esp = viewerEspData[id];
+            if (!v || !vol) return;
+
+            // 1. Clear previously rendered isosurface shapes to prevent overlapping meshes
+            if (viewerCubeShapes[id]) {
+                viewerCubeShapes[id].forEach(function(s) { v.removeShape(s); });
+            }
+            v.removeAllSurfaces();
+            v.removeAllShapes();
+
+            if (esp) {
+                // 2A. 2-File ESP Mode: Map ESP cube values onto the electron density isosurface
+                var useManual = !isNaN(esp.min) && !isNaN(esp.max);
+                var sEsp = v.addIsosurface(vol, {
+                    isoval: iso,
+                    opacity: 0.85,
+                    voldata: esp.data,
+                    volscheme: {
+                        gradient: esp.cmap,
+                        min: useManual ? esp.min : -0.05,
+                        max: useManual ? esp.max : 0.05
+                    }
+                });
+                
+                // Re-color surface vertices using auto-detected [min, max] unless fixed via JSON
+                var activeRange = useManual ? [esp.min, esp.max] : getAutoEspRange(sEsp, esp.data);
+                if (!useManual) {
+                    sEsp.updateStyle({
+                        voldata: esp.data,
+                        volscheme: { gradient: esp.cmap, min: activeRange[0], max: activeRange[1] }
+                    });
+                }
+
+                // Sync numeric bounds and CSS gradient bar in the ESP legend below the canvas
+                var minEl = document.getElementById(id + '-esp-min');
+                var maxEl = document.getElementById(id + '-esp-max');
+                var barEl = document.getElementById(id + '-esp-bar');
+                if (minEl) minEl.textContent = activeRange[0].toFixed(3);
+                if (maxEl) maxEl.textContent = activeRange[1].toFixed(3);
+                if (barEl) {
+                    var cm = (esp.cmap || 'rwb').toLowerCase();
+                    var gradCss = 'linear-gradient(to right, #ff0000, #ffffff, #0000ff)'; // Default: rwb
+                    if (cm === 'roygb') {
+                        gradCss = 'linear-gradient(to right, #ff0000, #ffa500, #ffff00, #00ff00, #0000ff)';
+                    } else if (cm === 'sinebow') {
+                        gradCss = 'linear-gradient(to right, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff)';
+                    } else if (cm.startsWith('linear_')) {
+                        // Parse custom 'linear_<color1>_<color2>_...' specifications
+                        var stops = cm.replace('linear_', '').split('_');
+                        if (stops.length >= 2) gradCss = 'linear-gradient(to right, ' + stops.join(', ') + ')';
+                    }
+                    barEl.style.background = gradCss;
+                }
+
+                viewerCubeShapes[id] = [sEsp];
+            } else {
+                // 2B. Standard 1-File Mode: Render positive (blue) and negative (red) MO/spin lobes
+                var s1 = v.addIsosurface(vol, { isoval: iso, color: '#3b82f6', opacity: 0.75 });
+                var s2 = v.addIsosurface(vol, { isoval: -iso, color: '#ef4444', opacity: 0.75 });
+                viewerCubeShapes[id] = [s1, s2];
+            }
+            v.render();
+        }
+
+        // =====================================================================
+        // Main Initialization Entry Point (called on DOMContentLoaded)
+        // =====================================================================
+        function initAll3DViewers() {
+            if (typeof $3Dmol === 'undefined') return;
+
+            document.querySelectorAll('.mol3d-container').forEach(function(container) {
+                try {
+                    // 1. Read configuration attributes injected by generator.py
+                    var dataId = container.getAttribute('data-mol-source');
+                    var format = (container.getAttribute('data-mol-format') || 'xyz').toLowerCase();
+                    var styleMode = container.getAttribute('data-mol-style') || 'ballstick';
+                    var bgrColor = container.getAttribute('data-bgr_color') || '#ffffff';
+                    var isoVal = parseFloat(container.getAttribute('data-mol-isoval') || '0.03');
+                    var numFrames = parseInt(container.getAttribute('data-mol-frames') || '1', 10);
+                    var startFrame = parseInt(container.getAttribute('data-mol-frame') || '0', 10);
+                    var dataEl = document.getElementById(dataId);
+
+                    if (!dataEl || dataEl.textContent.trim().length === 0) return;
+                    var molData = dataEl.textContent.trim();
+
+                    // 2. Customize element colors (Jmol palette with custom Sodium override)
+                    var customAtomColors = Object.assign({}, $3Dmol.elementColors.Jmol, {
+                        Na: 0xf2e55c   // Bright yellow for Sodium
+                    });
+
+                    // 3. Create WebGL viewer instance and register globally
+                    var viewer = $3Dmol.createViewer(container, { 
+                        backgroundColor: bgrColor,
+                        defaultcolors: customAtomColors
+                    });
+                    active3DViewers[container.id] = viewer;
+
+                    // 4. Load molecular geometry (multi-frame trajectory vs. single model)
+                    if (format === 'xyz' && numFrames > 1) {
+                        viewer.addModelsAsFrames(molData, 'xyz');
+                    } else {
+                        viewer.addModel(molData, format);
+                    }
+
+                    // 5. Apply initial molecular representation style
+                    set3DStyle(container.id, styleMode);
+
+                    // 6. Parse and render volumetric surfaces (1-file MO/spin or 2-file ESP)
+                    if (format === 'cube') {
+                        var volData = new $3Dmol.VolumeData(molData, 'cube');
+                        viewerCubeVolumes[container.id] = volData;
+
+                        var espId = container.getAttribute('data-esp-source');
+                        var espEl = espId ? document.getElementById(espId) : null;
+                        if (espEl && espEl.textContent.trim().length > 0) {
+                            var minAttr = container.getAttribute('data-esp-min');
+                            var maxAttr = container.getAttribute('data-esp-max');
+                            viewerEspData[container.id] = {
+                                data: new $3Dmol.VolumeData(espEl.textContent.trim(), 'cube'),
+                                cmap: container.getAttribute('data-esp-cmap') || 'rwb',
+                                min: minAttr !== null ? parseFloat(minAttr) : NaN,
+                                max: maxAttr !== null ? parseFloat(maxAttr) : NaN
+                            };
+                        }
+                        renderCubeSurface(container.id, isoVal);
+                    }
+
+                    // 7. Center camera, render scene, and store initial view for Reset button
+                    viewer.zoomTo();
+                    viewer.render();
+                    initial3DViews[container.id] = viewer.getView();
+
+                    // Helper: Convert WebGL canvas to static <img> for headless PDF export
+                    function replaceWithPdfSnapshot() {
+                        if (document.body.classList.contains('pdf-export-mode')) {
+                            var snapshotImg = document.createElement('img');
+                            snapshotImg.src = viewer.pngURI();
+                            snapshotImg.style.width = '100%';
+                            snapshotImg.style.height = '100%';
+                            snapshotImg.style.objectFit = 'contain';
+                            container.innerHTML = '';
+                            container.appendChild(snapshotImg);
+                        }
+                    }
+
+                    // 8. Select initial frame for trajectories, then capture PDF snapshot if active
+                    if (numFrames > 1) {
+                        viewer.setFrame(startFrame).then(function() {
+                            viewer.render();
+                            replaceWithPdfSnapshot();
+                        });
+                    } else {
+                        replaceWithPdfSnapshot();
+                    }
+
+                } catch (err) {
+                    console.error("3Dmol Error in " + container.id + ":", err);
+                }
+            });
+        }
+
+        
+
         function toggleCategory(id) {
             var submenu = document.getElementById(id);
             var currentDisplay = window.getComputedStyle(submenu).display;
@@ -331,9 +643,12 @@ Below you will find a 3D electrostatic potential (ESP) isosurface mapping for th
                         localDrawer.draw(tree, canvas.id, 'light', false);
                     });
                 });
-
             }
-        });
+
+            // 4. Initialize all 3Dmol.js Interactive Viewers
+            initAll3DViewers();
+
+            });
     </script>
 </body>
 </html>

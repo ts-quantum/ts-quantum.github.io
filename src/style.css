@@ -9,7 +9,7 @@ body {
     flex-direction: column;
     height: 100vh;
     overflow: hidden;
-    background-color: #f4eff7e7;
+    background-color: #f4eff7e7; /* gloabl background color */
     color: #09042c;  /* global text color */
 }
 
@@ -17,7 +17,7 @@ body {
 .global-header {
     height: 60px;
     background-color: #1a252f; 
-    color: #ffffff;
+    color: #ffffff;  /* header text color */
     display: flex;
     align-items: center;
     padding: 0 20px;
@@ -81,7 +81,6 @@ body {
     display: flex;
     flex-direction: column;
 }
-
 
 .sidebar-title {
     padding: 0 20px 15px 20px;
@@ -157,7 +156,6 @@ body {
 .sidebar-backdrop {
     display: none;
 }
-
 
 @media (max-width: 768px) {
     /* Overrides the fixed desktop height to allow normal scrolling on mobile */
@@ -498,3 +496,204 @@ pre.code-box code {
 .science-table tbody tr:last-child td {
     border-bottom: none;
 }
+
+/**************************/
+/* Interactive 3D Viewer  */
+/**************************/
+.plotter-wrapper {
+    margin: 20px 0;
+    border: 1px solid #dcdde1;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #f5f6fa;  /* Caption Background */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.mol3d-container {
+    position: relative;
+    width: 100%;
+    height: 320px;
+}
+
+.plotter-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 14px;
+    background-color: #f5f6fa; /* Toolbar background */
+    border-top: 1px solid #e1e2e6;
+    font-size: 0.82rem;
+    color: #57606f;
+}
+
+.plotter-reset-btn {
+    background-color: #19135B;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.plotter-reset-btn:hover {
+    background-color: #2c238a;
+}
+
+.plotter-caption {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    color: #2f3542;
+    border-top: 1px solid #f1f2f6;
+}
+
+@media (max-width: 768px) {
+    .mol3d-container {
+        height: 300px;
+    }
+}
+/** **/
+.plotter-select {
+    background-color: #ffffff;
+    color: #19135B;
+    border: 1px solid #c8cce0;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.plotter-select:hover {
+    border-color: #19135B;
+}
+
+.plotter-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.plotter-btn {
+    background-color: #ffffff;
+    color: #19135B;
+    border: 1px solid #c8cce0;
+    border-radius: 4px;
+    padding: 4px 9px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.plotter-btn:hover {
+    background-color: #e8eaf6;
+}
+
+.plotter-btn.active {
+    background-color: #3498db;
+    color: #ffffff;
+    border-color: #2980b9;
+}
+
+.plotter-iso-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: #2f3542;
+    background: #ffffff;
+    border: 1px solid #c8cce0;
+    border-radius: 4px;
+    padding: 2px 8px;
+}
+
+.plotter-iso-control input[type="range"] {
+    width: 85px;
+    cursor: pointer;
+}
+
+.plotter-esp-legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #e1e2e6;
+    font-size: 0.78rem;
+    font-family: monospace;
+    color: #2f3542;
+}
+
+.esp-colorbar {
+    flex-grow: 1;
+    height: 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/*********************************/
+/* PDF Export Overrides          */
+/*********************************/
+@page {
+    size: A4 portrait;
+    margin: 18mm 18mm 20mm 18mm;
+
+    @bottom-left {
+        content: "Defaul Footer 20yy-mm-dd";
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 8pt;
+        color: #666666;
+    }
+
+    @bottom-right {
+        content: "Page " counter(page);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 8pt;
+        color: #666666;
+    }
+}
+
+body.pdf-export-mode {
+    background-color: #ffffff;
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body.pdf-export-mode .app-layout {
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+}
+
+body.pdf-export-mode .main-content {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+body.pdf-export-mode .global-header,
+body.pdf-export-mode .sidebar,
+body.pdf-export-mode .mobile-menu-btn,
+body.pdf-export-mode .sidebar-backdrop,
+body.pdf-export-mode .plotter-toolbar,
+body.pdf-export-mode .code-download-btn,
+body.pdf-export-mode .script-download-btn {
+    display: none !important;
+}
+
+body.pdf-export-mode .plotter-wrapper,
+body.pdf-export-mode .code-container,
+body.pdf-export-mode .script-container,
+body.pdf-export-mode .table-container {
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+

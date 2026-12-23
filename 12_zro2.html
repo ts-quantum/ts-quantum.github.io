@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TS-Quantum - Electronic Structure</title>
+    <title>Default Title – Electronic Structure</title>
     <link rel="stylesheet" href="./src/style.css">
     
     <!-- Local Prism.js CSS core library for code theme visualization -->
@@ -33,7 +33,7 @@
             <!-- ++++++++ Site Logo +++++++++++++++++++ -->
             <img src="./media/logo.png" alt="Site Logo" class="app-logo">
             <!-- ++++++++ Site Main Title +++++++++++++++++++ -->
-            <span class="app-title">Bringing Chemistry To Life</span>
+            <span class="app-title">Default Title</span>
         </div>
 
     <!-- Main Viewport Layout Component Flex Grid -->
@@ -189,11 +189,15 @@ Below you will find a 3D electrostatic potential (ESP) isosurface mapping for th
         // connected in 'traj_controls'
         function toggle3DAnim(id, btn) {
             var v = active3DViewers[id];
+            var container = document.getElementById(id);
             if (!v) return;
             if (viewerAnimState[id]) {
                 stop3DAnimHelper(id);
             } else {
-                v.animate({ loop: 'backAndForth', interval: 100 });
+                var fps = container ? parseFloat(container.getAttribute('data-mol-fps') || '10') : 10;
+                var intervalMs = Math.max(10, Math.round(1000 / (fps > 0 ? fps : 10)));
+
+                v.animate({ loop: 'backAndForth', interval: intervalMs });
                 viewerAnimState[id] = true;
                 if (btn) btn.textContent = '⏸ Pause';
 
@@ -206,7 +210,7 @@ Below you will find a 3D electrostatic potential (ESP) isosurface mapping for th
                     var cur = v.getFrame();
                     if (slider) slider.value = cur;
                     if (label) label.textContent = (cur + 1) + '/' + total;
-                }, 80);
+                }, Math.min(80, intervalMs));
             }
         }
         // called whenever the user drags the frame slider manually

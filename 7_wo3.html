@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TS-Quantum - Structure Optimization</title>
+    <title>Default Title – Structure Optimization</title>
     <link rel="stylesheet" href="./src/style.css">
     
     <!-- Local Prism.js CSS core library for code theme visualization -->
@@ -33,7 +33,7 @@
             <!-- ++++++++ Site Logo +++++++++++++++++++ -->
             <img src="./media/logo.png" alt="Site Logo" class="app-logo">
             <!-- ++++++++ Site Main Title +++++++++++++++++++ -->
-            <span class="app-title">Bringing Chemistry To Life</span>
+            <span class="app-title">Default Title</span>
         </div>
 
     <!-- Main Viewport Layout Component Flex Grid -->
@@ -168,8 +168,72 @@ print(&#x27;Triclinic/monoclinic WO3 supercell successfully optimized&#x27;)
 
 </code></pre>
                 </div>
-    <p class="fliess-text">Optimized tungsten oxide structure:</p>
-    <img src="./media/7_wo3.png" alt="wo3" class="responsive-img">
+
+                <div class="plotter-wrapper">
+                    <div id="mol3d-viewer-2" class="mol3d-container" 
+                        data-mol-source="mol3d-data-2" 
+                        data-mol-format="xyz" 
+                        data-mol-style="ballstick" 
+                        data-bgr_color="#57606f"
+                        data-mol-isoval="0.03"
+                        
+                        data-mol-frames="1"
+                        data-mol-frame="0"
+                        data-mol-fps="20"></div>
+                    <script type="text/plain" id="mol3d-data-2">32
+Lattice="7.569647441957796 1.9335773503444252e-05 -1.4838792553425646e-05 1.940993233410197e-05 7.562368671057145 0.004494871462133577 -1.4898009577980975e-05 0.004494425518387597 7.560789058192844" Properties=species:S:1:pos:R:3:forces:R:3 energy=-281.6475405298782 pbc="T T T"
+W        0.16469119      -0.12354783      -0.11676554       0.00018133       0.00091029      -0.00791069
+O        1.94381920       0.02800834       0.01674654       0.00638287      -0.00851312      -0.00335800
+O       -0.01533178       1.87856339       0.01502302       0.01273583      -0.01386054      -0.00732199
+O        0.01577705       0.03156170       1.87685069       0.00092097       0.00196034      -0.00966000
+W        0.16207425      -0.12169474       3.66236309       0.00822621       0.00021741      -0.00311216
+O        1.94340268       0.01358217       3.80039536       0.01221595      -0.01223199      -0.00264776
+O        0.00298128       1.87995520       3.81292401       0.00955652      -0.00979901       0.00371484
+O        0.01111992       0.01726337       5.65810961       0.00942027      -0.01616304      -0.01854214
+W       -0.16265974       3.65963599      -0.11864526      -0.02206341      -0.01433980       0.00737153
+O        1.83991732       3.81092353       0.03083952      -0.00656843      -0.00200246      -0.00252506
+O        0.00880545       5.65877884       0.03470445       0.02059963       0.00404620       0.00403916
+O       -0.02614402       3.79590205       1.87942006      -0.00176929      -0.01477925      -0.02299521
+W       -0.16524817       3.65785248       3.66522740       0.00295131       0.00738868      -0.00630423
+O        1.84026163       3.82975593       3.79116796      -0.01544687       0.00217545      -0.01345805
+O       -0.00139834       5.66145412       3.79706142      -0.02380805      -0.01698202      -0.00026927
+O       -0.00576147       3.81514332       5.65766148       0.00658239       0.00252776       0.00629203
+W        3.95054546      -0.12110139      -0.11925053      -0.01514112      -0.01779186       0.00458305
+O        5.72955596       0.02985666       0.02013341      -0.01200267       0.00023740      -0.00410203
+O        3.76743968       1.87686098       0.03030345       0.00856761       0.00994412       0.00245658
+O        3.79776079       0.01685792       1.87729592      -0.00070440      -0.00908370      -0.01824213
+W        3.94923396      -0.12047571       3.66270395       0.00630087       0.00390416      -0.00732306
+O        5.72822283       0.04826091       3.79770402       0.01125550       0.00383796      -0.00521729
+O        3.75422116       1.88077745       3.79806314      -0.01296379      -0.01830896      -0.01189843
+O        3.79906207       0.03187341       5.65631777       0.01301479      -0.00136323       0.00052102
+W        3.62049153       3.65770447      -0.11510321      -0.01952762       0.01015714      -0.01104103
+O        5.62513150       3.80855112       0.01129409      -0.01126267      -0.00148126      -0.01704001
+O        3.79653753       5.66116923       0.02049390       0.01380964      -0.03839407      -0.01242670
+O        3.77791347       3.81056466       1.87705417       0.01404144      -0.00131536       0.01249316
+W        3.61895826       3.66233886       3.66145119      -0.00740621      -0.00586274       0.01528909
+O        5.62403220       3.79531406       3.81049087      -0.00157474      -0.01647442       0.00166930
+O        3.81642061       5.66020614       3.81269701       0.00706188       0.00047935       0.00214012
+O        3.75907846       3.79981440       5.65992388      -0.00324327      -0.00667578      -0.02564271
+</script>
+                    
+                    
+                    <div class="plotter-toolbar">
+                        <span class="plotter-hint">🖱️ Left: Rotate &bull; Scroll/Right: Zoom &bull; Ctrl+Left: Move</span>
+                        <div class="plotter-actions">
+                            
+                            
+                            <select class="plotter-select" aria-label="Molecule Style" onchange="set3DStyle('mol3d-viewer-2', this.value)">
+                                <option value="ballstick" selected>Ball &amp; Stick</option>
+                                <option value="stick" >Sticks</option>
+                                <option value="sphere" >Spacefill (VdW)</option>
+                                <option value="line" >Wireframe</option>
+                            </select>
+                            <button type="button" class="plotter-btn" onclick="toggle3DSpin('mol3d-viewer-2', this)">⟳ Spin</button>
+                            <button type="button" class="plotter-reset-btn" onclick="reset3DViewer('mol3d-viewer-2')">↺ Reset</button>
+                        </div>
+                    </div>
+                    <div class="plotter-caption">Optimized WO<sub>3</sub> structure</div>
+                </div>
     <p class="running-text"><b>2. Intercalation Stoichiometry &amp; Configurational Sampling (build.py):</b>
 The <b>2 &times; 2 &times; 2 WO<sub>3</sub></b> supercell provides <i>n = 8</i> interstitial cage sites available for alkali metal intercalation (<b>M = Li, Na, K</b>), yielding discrete stoichiometries from <i>x = 0.125</i> (<i>m = 1</i>) up to full saturation at <i>x = 1.000</i> (<i>m = 8</i>) in increments of <i>&Delta;x = 0.125</i>.
 
@@ -321,8 +385,74 @@ print(&#x27;Intercalated Na_x_WO3 structure successfully optimized and saved.&#x
 
 </code></pre>
                 </div>
-    <p class="fliess-text">Optimized Na<sub>0.25</sub>WO<sub>3</sub> structure (body-diagonal arrangement):</p>
-    <img src="./media/7_na_025.png" alt="na_025_wo3" class="responsive-img">
+
+                <div class="plotter-wrapper">
+                    <div id="mol3d-viewer-3" class="mol3d-container" 
+                        data-mol-source="mol3d-data-3" 
+                        data-mol-format="xyz" 
+                        data-mol-style="ballstick" 
+                        data-bgr_color="#57606f"
+                        data-mol-isoval="0.03"
+                        
+                        data-mol-frames="1"
+                        data-mol-frame="0"
+                        data-mol-fps="20"></div>
+                    <script type="text/plain" id="mol3d-data-3">34
+Lattice="7.317800504120928 0.000180736804432344 -0.0001911476360945521 0.00018042194800014968 7.356544390976431 -0.00014573117162156518 -0.00019073897362828837 -0.00016388377407716698 7.386406708835897" Properties=species:S:1:pos:R:3:forces:R:3 energy=-288.0451397206507 pbc="T T T"
+W        0.06154100       0.09026589       0.05992573       0.00255409       0.00291783      -0.00217844
+O        1.83325738      -0.50661624       0.36552744       0.00027896      -0.00304846       0.00027527
+O        0.47964809       1.80495901      -0.23889266       0.00315680       0.00465457      -0.00268120
+O       -0.18364208       0.32087556       1.93756039       0.00407370       0.00260578       0.00087826
+W        0.07499313       0.09122124       3.80772122      -0.00401240       0.00258601      -0.00157619
+O        1.83862881      -0.50907272       3.51000384      -0.00011151      -0.00200766       0.00025211
+O        0.48449491       1.80531420       4.11609568       0.00119899       0.00101768      -0.00211290
+O        0.22040792      -0.47351234       5.62998567      -0.00038035      -0.00141308       0.00078192
+W       -0.05512603       3.76950689       0.12197646      -0.00136157      -0.00248594      -0.00152058
+O        1.81616687       4.04846579       0.36312408       0.00002093      -0.00019799       0.00525229
+O       -0.47373946       5.48376963       0.42356030      -0.00005951      -0.00263020      -0.00230502
+O       -0.21088176       3.20511689       1.93878080       0.00012903      -0.00084959       0.00309282
+W       -0.06359607       3.76918063       3.76047195       0.00028283      -0.00054570       0.00040077
+O        1.81352616       4.04664455       3.51100496       0.00005465       0.00116426      -0.00417445
+O       -0.47335962       5.48352566       3.45474713      -0.00224068       0.00028400      -0.00455114
+O        0.19019283       3.99990533       5.63182353      -0.00018505      -0.00008729       0.00124511
+W        3.69442212      -0.12729552       0.09120448       0.00194619      -0.00196463       0.00062244
+O        5.50872197       0.36960214      -0.18326100       0.00353793       0.00139079      -0.00025917
+O        3.31612781       1.72987455       0.45881099       0.00125168      -0.00130578       0.00037632
+O        4.06215720      -0.38913224       1.93788798      -0.00063265      -0.00170224      -0.00217968
+W        3.70868378      -0.13048566       3.79067051      -0.00534662       0.00266918       0.00000469
+O        5.51445573       0.36896425       4.05866044      -0.00165864      -0.00094732       0.00349139
+O        3.31762130       1.72631716       3.41488458       0.00099714      -0.00150697       0.00094562
+O        3.32226721       0.16106286       5.63065502      -0.00168115      -0.00192116       0.00015918
+W        3.62971561       3.55097021       0.08959681      -0.00144334      -0.00139088       0.00246718
+O        5.49194754       3.17175532      -0.18250710      -0.00033901      -0.00278265      -0.00107915
+O        4.00827253       5.40804682      -0.27790437      -0.00061718      -0.00021757       0.00011734
+O        4.00277767       3.83981402       1.93628987       0.00443863      -0.00105360       0.00129247
+W        3.62111985       3.54735299       3.77652115      -0.00038365       0.00306121       0.00332687
+O        5.48954668       3.16799090       4.05652021      -0.00239089       0.00192940       0.00285618
+O        4.01101621       5.40453211       4.15166367      -0.00242456       0.00016992       0.00280861
+O        3.26620947       3.28818936       5.62911616      -0.00565826      -0.00001192       0.00201001
+Na       5.32528847       1.75896580       1.93495807      -0.00116010       0.00287300       0.00487876
+Na       2.00229259       5.43639546       5.62992042      -0.00270372       0.00360403      -0.00166238
+</script>
+                    
+                    
+                    <div class="plotter-toolbar">
+                        <span class="plotter-hint">🖱️ Left: Rotate &bull; Scroll/Right: Zoom &bull; Ctrl+Left: Move</span>
+                        <div class="plotter-actions">
+                            
+                            
+                            <select class="plotter-select" aria-label="Molecule Style" onchange="set3DStyle('mol3d-viewer-3', this.value)">
+                                <option value="ballstick" selected>Ball &amp; Stick</option>
+                                <option value="stick" >Sticks</option>
+                                <option value="sphere" >Spacefill (VdW)</option>
+                                <option value="line" >Wireframe</option>
+                            </select>
+                            <button type="button" class="plotter-btn" onclick="toggle3DSpin('mol3d-viewer-3', this)">⟳ Spin</button>
+                            <button type="button" class="plotter-reset-btn" onclick="reset3DViewer('mol3d-viewer-3')">↺ Reset</button>
+                        </div>
+                    </div>
+                    <div class="plotter-caption">Optimized Na<sub>0.25</sub>WO<sub>3</sub> structure (body-diagonal arrangement)</div>
+                </div>
     <p class="running-text"><b>4. Preparing the Displaced Endpoint Structure for NEB Migration Studies:</b>
 To investigate alkali-ion hopping between adjacent perovskite cages via Nudged Elastic Band (NEB) calculations, a second local-minimum endpoint geometry is required:
 - Starting from the converged <i>*.gpw</i> checkpoint of the ground-state optimization (where two Na<sup>+</sup> ions occupy body-diagonal cages at <i>x = 0.25</i>), one alkali ion is displaced by <b>0.5 fractional supercell units</b> along the <i>z</i>-axis into a neighboring cage, placing the two cations in a closer face-diagonal arrangement.
@@ -393,13 +523,78 @@ print(f&quot;Successfully optimized and saved &#x27;{name}.gpw&#x27; for NEB cal
 
 </code></pre>
                 </div>
-    <p class="fliess-text">Displaced endpoint geometry Na<sub>0.25</sub>WO<sub>3</sub> (face-diagonal arrangement):</p>
-    <img src="./media/7_na_025_displ.png" alt="displ structure" class="responsive-img">
+
+                <div class="plotter-wrapper">
+                    <div id="mol3d-viewer-4" class="mol3d-container" 
+                        data-mol-source="mol3d-data-4" 
+                        data-mol-format="xyz" 
+                        data-mol-style="ballstick" 
+                        data-bgr_color="#57606f"
+                        data-mol-isoval="0.03"
+                        
+                        data-mol-frames="1"
+                        data-mol-frame="0"
+                        data-mol-fps="20"></div>
+                    <script type="text/plain" id="mol3d-data-4">34
+Lattice="7.317800504120928 0.000180736804432344 -0.0001911476360945521 0.00018042194800014968 7.356544390976431 -0.00014573117162156518 -0.00019073897362828837 -0.00016388377407716698 7.386406708835897" Properties=species:S:1:pos:R:3:forces:R:3 energy=-287.81391024910585 pbc="T T T"
+W        0.06601909       0.09654201       0.03755761       0.00477058       0.00883503      -0.00431542
+O        1.84503260      -0.44986967       0.32096322      -0.00075056      -0.01472598      -0.00575679
+O        0.45789883       1.81574411      -0.27753458       0.01183251       0.00853822      -0.00009309
+O       -0.14600032       0.33315422       1.93750608       0.00488778       0.00773795       0.00096345
+W        0.06675565       0.09920920       3.83464287       0.00748525       0.00548849       0.00543565
+O        1.84537157      -0.45060014       3.55490006      -0.00005415      -0.01480172       0.00564141
+O        0.45942794       1.81646007       4.15368321       0.01100004       0.00709350      -0.00030147
+O        0.18470484      -0.48241310       5.63011954      -0.00166725       0.00247130       0.00095224
+W       -0.06346265       3.76234384       0.09350376       0.00098692       0.01140359       0.00201380
+O        1.81371369       3.98669426       0.33092980       0.00071859       0.01170001      -0.00428993
+O       -0.41601562       5.48842522       0.46884059      -0.01000137       0.00331216      -0.00645814
+O       -0.19989963       3.22026743       1.93858026      -0.00472787      -0.00288922      -0.00079608
+W       -0.06374488       3.76480473       3.78514497      -0.00165307       0.00747237      -0.00224240
+O        1.81382107       3.98675427       3.54538812      -0.00045107       0.01144426       0.00385603
+O       -0.41661106       5.48887944       3.40617732      -0.00960218       0.00289869       0.00807602
+O        0.15376085       4.03833573       5.63160769       0.00072778       0.00330612       0.00015796
+W        3.71390521      -0.14063183       0.05618920       0.00182119      -0.01601366       0.00060203
+O        5.51707743       0.36188912      -0.16802982       0.00246023       0.00185906       0.01025786
+O        3.35237553       1.72311576       0.47329634      -0.00294503      -0.00296159      -0.00161156
+O        4.00594872      -0.44123509       1.93799517       0.00022966       0.00382669      -0.00024507
+W        3.71511835      -0.14536248       3.82148158       0.00424492      -0.01102229      -0.00029593
+O        5.51736851       0.36178049       4.04311290       0.00301209       0.00179400      -0.00939657
+O        3.35210671       1.72125675       3.40211081      -0.00239313      -0.00165917       0.00221648
+O        3.36985323       0.21685123       5.63096713       0.00586897      -0.01408864       0.00054494
+W        3.62640012       3.53376317       0.06541528       0.00020235      -0.00303218       0.00195476
+O        5.49074121       3.17938225      -0.17975188       0.00262392      -0.00669885       0.00777823
+O        3.99991269       5.40091211      -0.28993506       0.01192603      -0.01015923      -0.00167352
+O        3.94974574       3.87648421       1.93805701       0.00274985      -0.01975054       0.00012917
+W        3.62580901       3.52907392       3.80863510      -0.00238398       0.00253531      -0.00102677
+O        5.49101158       3.17839477       4.05556427       0.00144459      -0.00650872      -0.00744462
+O        4.00106884       5.39907844       4.16619998       0.01095754      -0.00770305       0.00138084
+O        3.29403222       3.21921531       5.63095596       0.00128942       0.00141834       0.00001104
+Na       5.32810108       1.75727645       1.93745711       0.00737239      -0.00075842       0.00000836
+Na       1.92403335       5.45967467       1.93766932      -0.02941655      -0.00235429       0.00041127
+</script>
+                    
+                    
+                    <div class="plotter-toolbar">
+                        <span class="plotter-hint">🖱️ Left: Rotate &bull; Scroll/Right: Zoom &bull; Ctrl+Left: Move</span>
+                        <div class="plotter-actions">
+                            
+                            
+                            <select class="plotter-select" aria-label="Molecule Style" onchange="set3DStyle('mol3d-viewer-4', this.value)">
+                                <option value="ballstick" selected>Ball &amp; Stick</option>
+                                <option value="stick" >Sticks</option>
+                                <option value="sphere" >Spacefill (VdW)</option>
+                                <option value="line" >Wireframe</option>
+                            </select>
+                            <button type="button" class="plotter-btn" onclick="toggle3DSpin('mol3d-viewer-4', this)">⟳ Spin</button>
+                            <button type="button" class="plotter-reset-btn" onclick="reset3DViewer('mol3d-viewer-4')">↺ Reset</button>
+                        </div>
+                    </div>
+                    <div class="plotter-caption">Displaced endpoint geometry Na<sub>0.25</sub>WO<sub>3</sub> (face-diagonal arrangement)</div>
+                </div>
     <p class="running-text"><b>5. Lattice Expansion Trends Across Li<sub>x</sub>WO<sub>3</sub>, Na<sub>x</sub>WO<sub>3</sub>, and K<sub>x</sub>WO<sub>3</sub>:</b>
 Across all three alkali series, the equilibrium supercell volume expands systematically with increasing intercalation concentration <i>x</i> and increasing ionic radius (<b>Li<sup>+</sup> &lt; Na<sup>+</sup> &lt; K<sup>+</sup></b>):
 - <b>Small-Ion Contraction vs. Pure WO<sub>3</sub>:</b> Pure distorted tetragonal <b>WO<sub>3</sub></b> exhibits a calculated supercell volume of <b>432.813 &Aring;<sup>3</sup></b> due to cooperative octahedral tilting and second-order Jahn&ndash;Teller off-center W displacements. Upon <b>Li<sup>+</sup></b> intercalation, electron donation into the W <i>5d</i> conduction band suppresses octahedral distortion toward higher cubic symmetry, while strong electrostatic attraction between the compact Li<sup>+</sup> cations and surrounding O<sup>2&minus;</sup> anions pulls the corner-sharing octahedra inward—yielding slightly smaller cell volumes than pure <b>WO<sub>3</sub></b> with minimal structural distortion.
-- <b>Steric Expansion for Na<sup>+</sup> and K<sup>+</sup>:</b> Larger cations progressively expand the perovskite cages, reaching <b>471.185 &Aring;<sup>3</sup></b> for nearly saturated <b>K<sub>0.875</sub>WO<sub>3</sub></b>.
-</p>
+- <b>Steric Expansion for Na<sup>+</sup> and K<sup>+</sup>:</b> Larger cations progressively expand the perovskite cages, reaching <b>471.185 &Aring;<sup>3</sup></b> for nearly saturated <b>K<sub>0.875</sub>WO<sub>3</sub></b>.</p>
     <div class="table-container">
         <div class="tab-caption">M<sub>x</sub>WO<sub>3</sub> Cell Volume [&Aring;<sup>3</sup>]</div>
         <table class="science-table">
@@ -482,11 +677,15 @@ Across all three alkali series, the equilibrium supercell volume expands systema
         // connected in 'traj_controls'
         function toggle3DAnim(id, btn) {
             var v = active3DViewers[id];
+            var container = document.getElementById(id);
             if (!v) return;
             if (viewerAnimState[id]) {
                 stop3DAnimHelper(id);
             } else {
-                v.animate({ loop: 'backAndForth', interval: 100 });
+                var fps = container ? parseFloat(container.getAttribute('data-mol-fps') || '10') : 10;
+                var intervalMs = Math.max(10, Math.round(1000 / (fps > 0 ? fps : 10)));
+
+                v.animate({ loop: 'backAndForth', interval: intervalMs });
                 viewerAnimState[id] = true;
                 if (btn) btn.textContent = '⏸ Pause';
 
@@ -499,7 +698,7 @@ Across all three alkali series, the equilibrium supercell volume expands systema
                     var cur = v.getFrame();
                     if (slider) slider.value = cur;
                     if (label) label.textContent = (cur + 1) + '/' + total;
-                }, 80);
+                }, Math.min(80, intervalMs));
             }
         }
         // called whenever the user drags the frame slider manually

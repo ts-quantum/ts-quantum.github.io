@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bringing Chemistry to Life – MolAlign</title>
+    <title>TS-Quantum – MolAlign</title>
     <link rel="stylesheet" href="./src/style.css">
     
     <!-- Local Prism.js CSS core library for code theme visualization -->
@@ -139,6 +139,11 @@ Standalone binaries for <b>macOS</b>, <b>Linux (x86_64 &amp; ARM64)</b>, and <b>
         var viewerCubeShapes = {};
         var viewerEspData = {};
 
+        var viewerCubeList = {};   // Caches parsed VolumeData arrays per viewer: viewerCubeList[id][idx]
+        var viewerCurrentIso = {}; // Remembers current slider isovalue per viewer
+
+        var viewerOrbColors = {};
+
         // Animation of multiframe xyz files //
         // reset 'play' button 
         // called in 'toggle3DAnim' and 'set3DFrame'
@@ -241,9 +246,37 @@ Standalone binaries for <b>macOS</b>, <b>Linux (x86_64 &amp; ARM64)</b>, and <b>
         // Volumetric Cube & Electrostatic Potential (ESP) Functions
         // =====================================================================
 
+        // Switch positive or negative orbital phase color from dropdown
+        function setOrbColor(id, phase, colorHex) {
+            if (!viewerOrbColors[id]) {
+                viewerOrbColors[id] = { pos: '#3b82f6', neg: '#ef4444' };
+            }
+            viewerOrbColors[id][phase] = colorHex;
+            var iso = viewerCurrentIso[id] || 0.03;
+            renderCubeSurface(id, iso);
+        }
+
+        // Switch ESP colormap from dropdown (onchange="set_cmap(...)")
+        function set_cmap(id, newCmap) {
+            if (!viewerEspData[id]) return;
+            viewerEspData[id].cmap = newCmap;
+            var iso = viewerCurrentIso[id] || 0.03;
+            renderCubeSurface(id, iso);
+        }
+  
+        function select3DCube(id, idxStr) {
+            var idx = parseInt(idxStr, 10);
+            var list = viewerCubeList[id];
+            if (!list || !list[idx]) return;
+            viewerCubeVolumes[id] = list[idx];
+            var iso = viewerCurrentIso[id] || 0.03;
+            renderCubeSurface(id, iso);
+        }
+
         // Live slider handler for volumetric isovalue changes (oninput="update3DIsoval(...)")
         function update3DIsoval(id, val) {
             var iso = parseFloat(val);
+            viewerCurrentIso[id] = iso;
             var label = document.getElementById(id + '-isoval-label');
             if (label) label.textContent = iso.toFixed(4);
             if (!isNaN(iso)) {
@@ -333,11 +366,13 @@ Standalone binaries for <b>macOS</b>, <b>Linux (x86_64 &amp; ARM64)</b>, and <b>
 
                 viewerCubeShapes[id] = [sEsp];
             } else {
-                // 2B. Standard 1-File Mode: Render positive (blue) and negative (red) MO/spin lobes
-                var s1 = v.addIsosurface(vol, { isoval: iso, color: '#3b82f6', opacity: 0.75 });
-                var s2 = v.addIsosurface(vol, { isoval: -iso, color: '#ef4444', opacity: 0.75 });
+                // 2B. Standard 1-File Mode: Render positive and negative MO/spin lobes
+                var orbCol = viewerOrbColors[id] || { pos: '#3b82f6', neg: '#ef4444' };
+                var s1 = v.addIsosurface(vol, { isoval: iso, color: orbCol.pos, opacity: 0.75 });
+                var s2 = v.addIsosurface(vol, { isoval: -iso, color: orbCol.neg, opacity: 0.75 });
                 viewerCubeShapes[id] = [s1, s2];
             }
+
             v.render();
         }
 
@@ -357,7 +392,9 @@ Standalone binaries for <b>macOS</b>, <b>Linux (x86_64 &amp; ARM64)</b>, and <b>
                     var isoVal = parseFloat(container.getAttribute('data-mol-isoval') || '0.03');
                     var numFrames = parseInt(container.getAttribute('data-mol-frames') || '1', 10);
                     var startFrame = parseInt(container.getAttribute('data-mol-frame') || '0', 10);
-                    var dataEl = document.getElementById(dataId);
+                    // prepare for multiple cubes files
+                    var dataEl = document.getElementById(dataId + '-0');
+                    var molCount = parseInt(container.getAttribute('data-mol-count') || '1', 10);
 
                     if (!dataEl || dataEl.textContent.trim().length === 0) return;
                     var molData = dataEl.textContent.trim();
@@ -367,11 +404,24 @@ Standalone binaries for <b>macOS</b>, <b>Linux (x86_64 &amp; ARM64)</b>, and <b>
                         Na: 0xf2e55c   // Bright yellow for Sodium
                     });
 
-                    // 3. Create WebGL viewer instance and register globally
+                    // 3. Create WebGL viewer (supports both solid hex colors and CSS gradients)
+                    var isGradient = bgrColor.includes('gradient');
+                    var isPdfMode = document.body.classList.contains('pdf-export-mode');
+
+                    // Use solid background color in PDF mode; transparent WebGL over CSS gradient in Web mode
+                    var effectiveBg = isPdfMode ? '#57606f' : (isGradient ? '#000000' : bgrColor);
+                    var effectiveAlpha = (isGradient && !isPdfMode) ? 0 : 1;
+
+                    if (isGradient && !isPdfMode) {
+                        container.style.background = bgrColor;
+                    }
+
                     var viewer = $3Dmol.createViewer(container, { 
-                        backgroundColor: bgrColor,
+                        backgroundColor: effectiveBg,
+                        backgroundAlpha: effectiveAlpha,
                         defaultcolors: customAtomColors
                     });
+                    viewer.setBackgroundColor(effectiveBg, effectiveAlpha);
                     active3DViewers[container.id] = viewer;
 
                     // 4. Load molecular geometry (multi-frame trajectory vs. single model)
@@ -386,8 +436,20 @@ Standalone binaries for <b>macOS</b>, <b>Linux (x86_64 &amp; ARM64)</b>, and <b>
 
                     // 6. Parse and render volumetric surfaces (1-file MO/spin or 2-file ESP)
                     if (format === 'cube') {
-                        var volData = new $3Dmol.VolumeData(molData, 'cube');
-                        viewerCubeVolumes[container.id] = volData;
+                        viewerOrbColors[container.id] = {
+                            pos: container.getAttribute('data-orb-pos') || '#3b82f6',
+                            neg: container.getAttribute('data-orb-neg') || '#ef4444'
+                        };
+
+                        viewerCubeList[container.id] = [];
+                        for (var k = 0; k < molCount; k++) {
+                            var elK = document.getElementById(dataId + '-' + k);
+                            if (elK && elK.textContent.trim().length > 0) {
+                                viewerCubeList[container.id].push(new $3Dmol.VolumeData(elK.textContent.trim(), 'cube'));
+                            }
+                        }
+                        viewerCubeVolumes[container.id] = viewerCubeList[container.id][0];
+                        viewerCurrentIso[container.id] = isoVal;
 
                         var espId = container.getAttribute('data-esp-source');
                         var espEl = espId ? document.getElementById(espId) : null;

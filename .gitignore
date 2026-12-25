@@ -11,6 +11,6 @@
 .vscode/
 
 # dev files
-**.py
+generator.py
 **.jsonc
 **.cube

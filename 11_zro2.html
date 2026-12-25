@@ -79,12 +79,6 @@ To quantify the oxygen-ion ($\text{O}^{2-}$) hopping barriers across the three l
 
 <b>1. CI-NEB Pathway Setup &amp; Transition-State Convergence:</b>
 - <b>Input &amp; Band Discretization:</b> The script loads the relaxed initial and final defect endpoint structures (<i>*_initial.traj</i> and <i>*_final.traj</i>) and interpolates a <b>6-image</b> reaction band (4 intermediate images plus the 2 fixed endpoints), parallelized across <b>2 CPU cores per image</b>.
-- <b>Direct Climbing-Image Optimization:</b> Because the linear oxygen hop between adjacent tetrahedral sites in the cubic fluorite lattice follows a straightforward trajectory, CI-NEB can be launched directly to converge onto the exact first-order saddle point:<b><span style="font-size: 1.25em;">Yttrium-Stabilized Zirconia (YSZ) — Reaction Path Modelling (CI-NEB)</span></b>
-
-To quantify the oxygen-ion ($\text{O}^{2-}$) hopping barriers across the three local $\text{Y}^{3+}$&ndash;vacancy arrangements (<i>c_nn</i>, <i>c_nnn</i>, and <i>s_nn</i>), direct <b>Climbing-Image Nudged Elastic Band (CI-NEB)</b> calculations are executed in <b>ASE / GPAW</b>.
-
-<b>1. CI-NEB Pathway Setup &amp; Transition-State Convergence:</b>
-- <b>Input &amp; Band Discretization:</b> The script loads the relaxed initial and final defect endpoint structures (<i>*_initial.traj</i> and <i>*_final.traj</i>) and interpolates a <b>6-image</b> reaction band (4 intermediate images plus the 2 fixed endpoints), parallelized across <b>2 CPU cores per image</b>.
 - <b>Direct Climbing-Image Optimization:</b> Because the linear oxygen hop between adjacent tetrahedral sites in the cubic fluorite lattice follows a straightforward trajectory, CI-NEB can be launched directly to converge onto the exact first-order saddle point:</p>
 
                 <div class="code-container">

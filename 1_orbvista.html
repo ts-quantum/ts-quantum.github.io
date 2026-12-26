@@ -378,7 +378,8 @@ A ready-to-run application bundle for <b>macOS</b> can be obtained from the Rele
 
                     // 2. Customize element colors (Jmol palette with custom Sodium override)
                     var customAtomColors = Object.assign({}, $3Dmol.elementColors.Jmol, {
-                        Na: 0xf2e55c   // Bright yellow for Sodium
+                        Na: 0xf2e55c,   // Bright yellow for Sodium
+                        Y: 0x4634e4    // deep blue for Yttrium
                     });
 
                     // 3. Create WebGL viewer (supports both solid hex colors and CSS gradients)
